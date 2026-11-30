@@ -2747,17 +2747,98 @@ Please share delivery confirmation and payment link.
       window.open(url, '_blank');
     }
 
-    function triggerMockPayment() {
+    const WC_PRODUCT_MAP = {
+      "bodhi-buddha": 49,
+      "crescent-buddha": 51,
+      "cosmic-shiva": 53,
+      "ganesha-lotus": 55,
+      "blessing-mudra": 57,
+      "wine-holder": 59,
+      "honeycomb-wine": 61,
+      "horn-decanter": 63,
+      "marble-coasters": 65,
+      "amber-hurricane": 67,
+      "dancing-couple": 69,
+      "infinity-loop": 71,
+      "minimalist-thinker": 73,
+      "balance-monolith": 75,
+      "embrace-torso": 77,
+      "golden-owl": 79,
+      "nordic-reindeer": 81,
+      "nordic-crane": 83,
+      "stride-panther": 85,
+      "polar-bear": 87,
+      "donut-vase": 89,
+      "ribbed-amphora": 91
+    };
+
+    async function triggerMockPayment() {
       if (cart.length === 0) {
-        alert('Your bag is empty.');
+        alert('Your shopping bag is empty.');
         return;
       }
+
       const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
-      alert(`[Online Payment Gateway Mock]
+      const custName = prompt('Enter Buyer Name for Live WooCommerce Order:', 'Rahul Verma') || 'Rahul Verma';
+      const custPhone = prompt('Enter WhatsApp / Phone Number:', '+91 98765 43210') || '+91 98765 43210';
+      const custCity = prompt('Enter Delivery City:', 'Bengaluru') || 'Bengaluru';
 
-Initiating secure Razorpay / UPI checkout for ₹${total.toLocaleString('en-IN')}.
+      const lineItems = cart.map(item => ({
+        product_id: WC_PRODUCT_MAP[item.id] || 49,
+        quantity: item.qty
+      }));
 
-In the final live launch, this connects directly to Macliva's business bank account with zero platform commission.`);
+      const btn = document.querySelector('.checkout-btn');
+      const originalText = btn ? btn.innerHTML : '';
+      if (btn) btn.innerHTML = '<span>Transmitting Order to WooCommerce...</span>';
+
+      try {
+        const auth = 'Basic ' + btoa('ck_0741a8c936d25f592b8c06ef190d3326e22df9e8:cs_a7be1223872322ef2b13536388696700cdc4782e');
+        const res = await fetch('https://even-cornflowerblue-alpaca-40.hostingersite.com/wp-json/wc/v3/orders', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': auth
+          },
+          body: JSON.stringify({
+            payment_method: 'razorpay',
+            payment_method_title: 'Razorpay UPI & Cards (Mock)',
+            set_paid: true,
+            status: 'processing',
+            transaction_id: 'pay_live_' + Date.now(),
+            billing: {
+              first_name: custName.split(' ')[0] || custName,
+              last_name: custName.split(' ').slice(1).join(' ') || 'Customer',
+              phone: custPhone,
+              city: custCity,
+              country: 'IN',
+              email: 'orders@macliva.com'
+            },
+            shipping: {
+              first_name: custName.split(' ')[0] || custName,
+              last_name: custName.split(' ').slice(1).join(' ') || 'Customer',
+              city: custCity,
+              country: 'IN'
+            },
+            line_items: lineItems
+          })
+        });
+
+        const data = await res.json();
+        if (data.id) {
+          cart = [];
+          updateCartUI();
+          toggleCartDrawer(false);
+          alert(`🎉 LIVE WOOCOMMERCE ORDER #${data.id} CONFIRMED!\n\nTotal Amount: ₹${parseFloat(data.total).toLocaleString('en-IN')}\nCustomer: ${custName}\nCity: ${custCity}\n\n✅ Transmitted in real-time to your WooCommerce Backend & Mobile App!\n\nCheck your phone or /wp-admin to see it live!`);
+        } else {
+          alert('Order received locally. Error syncing to WooCommerce: ' + JSON.stringify(data));
+        }
+      } catch (err) {
+        console.error(err);
+        alert('Network error connecting to WooCommerce: ' + err.message);
+      } finally {
+        if (btn) btn.innerHTML = originalText;
+      }
     }
 
     function checkPincodePrompt() {
