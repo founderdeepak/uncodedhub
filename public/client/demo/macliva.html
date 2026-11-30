@@ -1560,7 +1560,53 @@
         font-size: 22px;
       }
     }
-  </style>
+  
+    /* Policy Tabs & Modal Styling */
+    .policy-tab-btn {
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .policy-tab-btn.active {
+      color: var(--primary);
+      background: var(--primary-tint);
+      font-weight: 600;
+    }
+    .faq-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      padding: 14px 18px;
+      background: var(--cream);
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: var(--charcoal);
+    }
+    .faq-a {
+      padding: 14px 18px;
+      background: #FFFFFF;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      border-top: 1px solid var(--border-color);
+    }
+
+</style>
 </head>
 <body>
 
@@ -1600,11 +1646,13 @@
       </a>
 
       <ul class="nav-menu">
-        <li><a href="#products" class="nav-link active">Shop Catalog</a></li>
-        <li><a href="#categories" class="nav-link">Collections</a></li>
+        <li><a href="#hero" class="nav-link">Home</a></li>
+        <li><a href="#products" class="nav-link active">Shop All</a></li>
+        <li><a href="#categories" class="nav-link">Categories</a></li>
         <li><a href="#story" class="nav-link">About MACLIVA</a></li>
         <li><a href="#styling" class="nav-link">Room Stylist</a></li>
-        <li><a href="#contact" class="nav-link">Customer Care &amp; Contact</a></li>
+        <li><a href="#contact" class="nav-link">Customer Care</a></li>
+        <li><a href="javascript:void(0)" onclick="openPolicyModal('faqs')" class="nav-link">FAQs</a></li>
       </ul>
 
       <div class="nav-right">
@@ -1630,7 +1678,7 @@
       <div class="hero-content">
         <div class="hero-badge">
           <span class="hero-badge-dot"></span>
-          <span>Macliva Official E-Commerce Architecture</span>
+          <span>MACLIVA HOME DECOR LLP • OFFICIAL LAUNCH</span>
         </div>
 
         <h1 class="hero-title">
@@ -1695,15 +1743,74 @@
   <!-- ==========================================================================
        4. CATEGORY PILLS FILTER BAR
        ========================================================================== */ -->
-  <section class="filter-bar-section" id="categories">
+  
+  <!-- ==========================================================================
+       CUSTOMER EXPERIENCE JOURNEY (BRIEF: Discover → Explore → Trust → Purchase → Enjoy → Return)
+       ========================================================================== -->
+  <section class="experience-journey-section" style="background: var(--cream); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 56px 0;">
+    <div class="container">
+      <div style="text-align: center; max-width: 720px; margin: 0 auto 40px;">
+        <span class="hero-badge" style="margin-bottom: 10px;"><span class="hero-badge-dot"></span> THOUGHTFUL LIVING BY MACLIVA</span>
+        <h2 style="font-family: var(--font-display); font-size: 30px; color: var(--charcoal); margin-bottom: 10px;">The MACLIVA Customer Experience</h2>
+        <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.6;">A seamless, transparent journey from initial discovery to doorstep enjoyment—grounded in utility, elegance, and trust.</p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px;">
+        <!-- Step 1: Discover -->
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px 18px; text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease;" class="journey-card">
+          <div style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">01. Discover</div>
+          <h4 style="font-size: 14px; font-weight: 600; color: var(--charcoal); margin-bottom: 6px;">Thoughtful Design</h4>
+          <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin: 0;">Curated essentials for everyday spaces and beautiful routines.</p>
+        </div>
+
+        <!-- Step 2: Explore -->
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px 18px; text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease;" class="journey-card">
+          <div style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">02. Explore</div>
+          <h4 style="font-size: 14px; font-weight: 600; color: var(--charcoal); margin-bottom: 6px;">Multi-Angle Views</h4>
+          <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin: 0;">4-angle studio photography, dimensions, and room styling match.</p>
+        </div>
+
+        <!-- Step 3: Trust -->
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px 18px; text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease;" class="journey-card">
+          <div style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">03. Trust</div>
+          <h4 style="font-size: 14px; font-weight: 600; color: var(--charcoal); margin-bottom: 6px;">Solid Quality</h4>
+          <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin: 0;">Weighted stone-composite casting & shock-cushioned packaging.</p>
+        </div>
+
+        <!-- Step 4: Purchase -->
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px 18px; text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease;" class="journey-card">
+          <div style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">04. Purchase</div>
+          <h4 style="font-size: 14px; font-weight: 600; color: var(--charcoal); margin-bottom: 6px;">Simple Checkout</h4>
+          <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin: 0;">Instant in-drawer ordering, all-inclusive pricing & GST invoicing.</p>
+        </div>
+
+        <!-- Step 5: Enjoy -->
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px 18px; text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease;" class="journey-card">
+          <div style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">05. Enjoy</div>
+          <h4 style="font-size: 14px; font-weight: 600; color: var(--charcoal); margin-bottom: 6px;">Fast Delivery</h4>
+          <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin: 0;">Pan-India 24-48 hr dispatch direct to your home entrance.</p>
+        </div>
+
+        <!-- Step 6: Return -->
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px 18px; text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease;" class="journey-card">
+          <div style="font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">06. Return</div>
+          <h4 style="font-size: 14px; font-weight: 600; color: var(--charcoal); margin-bottom: 6px;">7-Day Easy Return</h4>
+          <p style="font-size: 12.5px; color: var(--text-muted); line-height: 1.5; margin: 0;">Hassle-free replacement guarantee & live WhatsApp concierge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="filter-bar-section" id="categories">
     <div class="container filter-pills-wrap">
-      <div class="pills-group">
-        <button class="filter-pill active" onclick="filterCatalog('all', this)">All Curations (22)</button>
-        <button class="filter-pill" onclick="filterCatalog('spiritual', this)">Exquisite Décor (5)</button>
-        <button class="filter-pill" onclick="filterCatalog('tabletop', this)">Kitchen &amp; Dining (5)</button>
-        <button class="filter-pill" onclick="filterCatalog('abstract', this)">Modern Abstract (5)</button>
-        <button class="filter-pill" onclick="filterCatalog('nordic', this)">Home Utilities &amp; Living (5)</button>
-        <button class="filter-pill" onclick="filterCatalog('vases', this)">Lifestyle &amp; Vessels (2)</button>
+      <div class="pills-group" style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="filter-pill active" onclick="filterCatalog('all', this)">All Products (22)</button>
+        <button class="filter-pill" onclick="filterCatalog('decor', this)">1. Exquisite Decor</button>
+        <button class="filter-pill" onclick="filterCatalog('utilities', this)">2. Home Utilities</button>
+        <button class="filter-pill" onclick="filterCatalog('kitchen', this)">3. Kitchen &amp; Bathroom</button>
+        <button class="filter-pill" onclick="filterCatalog('carcare', this)">4. Car Care <span style="font-size: 10px; background: var(--primary-tint); color: var(--primary); padding: 1px 6px; border-radius: 9999px; margin-left: 4px;">Next Drop</span></button>
+        <button class="filter-pill" onclick="filterCatalog('wellness', this)">5. Health &amp; Wellness</button>
+        <button class="filter-pill" onclick="filterCatalog('lifestyle', this)">6. Lifestyle</button>
       </div>
 
       <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
@@ -1728,6 +1835,21 @@
         <p>Each piece is individually cast, hand-burnished with lead-free patinas, and cushioned in custom gift packaging.</p>
       </div>
 
+      
+      <!-- Category Scope & Expansion Notice -->
+      <div id="categoryRoadmapBanner" style="display: none; background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px 24px; margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <span style="font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.1em;" id="categoryRoadmapTag">Category Roadmap</span>
+            <h4 style="font-size: 17px; color: var(--charcoal); margin: 4px 0 6px;" id="categoryRoadmapTitle">Category Title</h4>
+            <p style="font-size: 13.5px; color: var(--text-muted); margin: 0; max-width: 650px;" id="categoryRoadmapDesc">Category Description</p>
+          </div>
+          <button onclick="openWhatsAppWaitlist()" class="btn-wa-order" style="padding: 9px 18px; font-size: 12.5px; font-weight: 600;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.072-2.127-.521-1.615-.67-2.66-2.307-2.74-2.414-.081-.107-.655-.872-.655-1.66 0-.788.411-1.176.558-1.338.147-.162.323-.203.43-.203.108 0 .216.002.31.007.101.005.236-.039.369.28.138.334.472 1.15.513 1.233.04.084.067.182.013.29-.054.107-.081.175-.162.27-.081.095-.17.212-.243.285-.081.081-.166.17-.071.333.095.162.421.696.903 1.127.621.554 1.144.726 1.306.807.162.081.256.068.351-.041.095-.108.405-.472.513-.634.108-.162.216-.135.364-.081.149.054.945.446 1.107.527.162.081.27.122.31.189.04.068.04.392-.104.797z"/></svg>
+            Inquire Early Access
+          </button>
+        </div>
+      </div>
       <div class="products-grid" id="productsContainer">
         <!-- Products will be dynamically rendered and filterable -->
       </div>
@@ -1807,14 +1929,45 @@
       </div>
 
       <div class="story-content">
-        <span class="section-tag" style="color: var(--primary); font-size: 12px; font-weight: 600; text-transform: uppercase;">The Macliva Philosophy</span>
-        <h2>Modern aesthetics, rooted in quiet harmony.</h2>
-        <p>
-          Macliva was born from a fundamental belief: a home shouldn't merely be decorated; it should be thoughtfully composed. We curate tactile, sculptural pieces that balance contemporary Scandinavian lines with classical warmth.
+        <span class="section-tag" style="color: var(--primary); font-size: 12px; font-weight: 600; text-transform: uppercase;">About MACLIVA HOME DECOR LLP</span>
+        <h2 style="font-family: var(--font-display); font-size: 32px; color: var(--charcoal); margin-bottom: 12px;">Inspired living. Everyday.</h2>
+        <p style="font-size: 15px; color: var(--charcoal); font-weight: 500; line-height: 1.6; margin-bottom: 14px;">
+          MACLIVA HOME DECOR LLP is an India-based e-commerce venture focused on bringing together beautiful, useful and thoughtfully selected products for everyday living.
         </p>
-        <p>
-          Every sculpture is cast from high-density resin composites that deliver authentic stone and bronze heft—grounding your spaces with physical gravitas rather than featherweight replicas.
+        <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.65; margin-bottom: 14px;">
+          We are developing MACLIVA as a contemporary lifestyle brand spanning <strong>Home Décor, Home Utilities, Kitchen &amp; Bathroom, Car Care, Health &amp; Wellness, and Lifestyle</strong>. Our mission is simple: to make everyday spaces and everyday routines more beautiful, functional, convenient and enjoyable.
         </p>
+        <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.65; margin-bottom: 20px;">
+          Rather than an overwhelming marketplace, MACLIVA is built as an elegant, trustworthy consumer house where every single piece communicates uncompromised quality, authentic value, and quiet sophistication.
+        </p>
+
+        <!-- Brand Pillars Grid from Brief -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px;">
+          <div style="background: var(--cream); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--primary);">
+            <strong style="display: block; font-size: 13px; color: var(--charcoal);">Quality</strong>
+            <span style="font-size: 11.5px; color: var(--text-muted);">Solid stone-composite density</span>
+          </div>
+          <div style="background: var(--cream); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--primary);">
+            <strong style="display: block; font-size: 13px; color: var(--charcoal);">Elegance</strong>
+            <span style="font-size: 11.5px; color: var(--text-muted);">Contemporary uncluttered lines</span>
+          </div>
+          <div style="background: var(--cream); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--primary);">
+            <strong style="display: block; font-size: 13px; color: var(--charcoal);">Utility</strong>
+            <span style="font-size: 11.5px; color: var(--text-muted);">Function enriches routines</span>
+          </div>
+          <div style="background: var(--cream); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--gold);">
+            <strong style="display: block; font-size: 13px; color: var(--charcoal);">Value</strong>
+            <span style="font-size: 11.5px; color: var(--text-muted);">Fair direct-from-foundry pricing</span>
+          </div>
+          <div style="background: var(--cream); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--gold);">
+            <strong style="display: block; font-size: 13px; color: var(--charcoal);">Trust</strong>
+            <span style="font-size: 11.5px; color: var(--text-muted);">Zero-breakage &amp; 7-day returns</span>
+          </div>
+          <div style="background: var(--cream); padding: 12px; border-radius: var(--radius-sm); border-left: 3px solid var(--gold);">
+            <strong style="display: block; font-size: 13px; color: var(--charcoal);">Thoughtful Living</strong>
+            <span style="font-size: 11.5px; color: var(--text-muted);">Designed for modern rituals</span>
+          </div>
+        </div>
 
         <!-- Brand Equation from Brandbook Page 3 -->
         <div class="concept-equation">
@@ -1977,14 +2130,25 @@
             <td id="modalWeight">1.85 kg (Heavyweight)</td>
           </tr>
           <tr>
-            <td>Care Instruction</td>
-            <td>Dust with dry microfiber cloth; avoid harsh chemical cleaners</td>
+            <td>Delivery Timeline</td>
+            <td>Dispatches in 24–48 hrs • Free Insured Pan-India Express Delivery</td>
+          </tr>
+          <tr>
+            <td>Return Policy</td>
+            <td>7-Day Hassle-Free Doorstep Replacement Guarantee</td>
           </tr>
           <tr>
             <td>Packaging</td>
-            <td>Custom Macliva Magnetic Box + High-Density Foam</td>
+            <td>Custom Macliva Magnetic Gift Box + Shock-Proof Precision Foam</td>
           </tr>
         </table>
+
+        <!-- Trust Mini Badges -->
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; font-size: 11.5px; color: var(--text-muted);">
+          <span style="background: var(--cream); padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">✔ 100% Quality Inspected</span>
+          <span style="background: var(--cream); padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">✔ Safe Transit Guarantee</span>
+          <span style="background: var(--cream); padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-color);">✔ GST Invoice Included</span>
+        </div>
 
         <div style="display: flex; gap: 10px; margin-top: auto;">
           <button id="modalAddBtn" class="btn-primary" style="flex: 1; justify-content: center;">Add to Bag</button>
@@ -2179,44 +2343,59 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-col">
-        <img src="assets/macliva/logo-white.png" alt="Macliva" style="height: 34px; margin-bottom: 16px;">
-        <p>Spaces that feel like home. Curating artisanal resin and brass composite home accents that celebrate tranquility, form, and quiet elegance.</p>
-        <p style="margin-top: 14px; font-size: 12px; color: rgba(250, 246, 240, 0.4);">
-          Engineered as a Private Custom E-Commerce Prototype by Uncoded Hub.
+        <img src="assets/macliva/logo-white.png" alt="MACLIVA" style="height: 32px; margin-bottom: 14px;">
+        <p style="font-size: 13.5px; line-height: 1.6; color: rgba(250, 246, 240, 0.8);">
+          <strong>MACLIVA HOME DECOR LLP</strong><br>
+          An India-based contemporary e-commerce venture bringing together beautiful, useful and thoughtfully selected products for everyday living.
+        </p>
+        <p style="margin-top: 12px; font-size: 12.5px; color: var(--gold); font-weight: 500;">
+          Inspired living. Everyday.
         </p>
       </div>
 
       <div class="footer-col">
-        <h4>Curated Categories</h4>
+        <h4>Product Categories</h4>
         <ul>
-          <li><a href="#products">Spiritual &amp; Dhyana Idols</a></li>
-          <li><a href="#products">Tabletop Accents &amp; Figuring</a></li>
-          <li><a href="#products">Contemporary Abstract Art</a></li>
-          <li><a href="#products">Scandinavian Décor Duo</a></li>
+          <li><a href="#catalog" onclick="filterCatalog('decor', document.querySelectorAll('.filter-pill')[1])">1. Exquisite Decor Collections</a></li>
+          <li><a href="#catalog" onclick="filterCatalog('utilities', document.querySelectorAll('.filter-pill')[2])">2. Home Utilities</a></li>
+          <li><a href="#catalog" onclick="filterCatalog('kitchen', document.querySelectorAll('.filter-pill')[3])">3. Kitchen &amp; Bathroom</a></li>
+          <li><a href="#catalog" onclick="filterCatalog('carcare', document.querySelectorAll('.filter-pill')[4])">4. Car Care</a></li>
+          <li><a href="#catalog" onclick="filterCatalog('wellness', document.querySelectorAll('.filter-pill')[5])">5. Health &amp; Wellness</a></li>
+          <li><a href="#catalog" onclick="filterCatalog('lifestyle', document.querySelectorAll('.filter-pill')[6])">6. Lifestyle</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Care &amp; Delivery</h4>
+        <h4>Customer Care &amp; Trust</h4>
         <ul>
-          <li><a href="#unboxing">Zero Transit Damage Guarantee</a></li>
-          <li><a href="#unboxing">Pan-India Express Dispatch</a></li>
-          <li><a href="#unboxing">Custom Magnetic Gift Packaging</a></li>
-          <li><a href="#unboxing">7-Day Free Replacement</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('shipping')">Shipping &amp; Delivery Information</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('returns')">Returns, Replacements &amp; Refunds</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('faqs')">Frequently Asked Questions (FAQs)</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy &amp; Data Security</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms &amp; Conditions</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h4>Studio Desk</h4>
-        <p>Direct Inquiries &amp; Corporate Gifting:</p>
-        <p style="color: #FFFFFF; font-weight: 600; margin-top: 4px;">concierge@macliva.com</p>
+        <h4>Bengaluru Studio Desk</h4>
+        <p style="font-size: 13px; color: rgba(250, 246, 240, 0.8);">Inquiries, Styling Advice &amp; Bulk Gifting:</p>
+        <p style="color: #FFFFFF; font-weight: 600; margin-top: 4px;">care@macliva.com</p>
         <p style="color: #FFFFFF; font-weight: 600;">+91 86608 19023</p>
-        <p style="font-size: 12px; margin-top: 8px;">Studio Hours: 10 AM – 7 PM IST</p>
+        <p style="font-size: 12px; margin-top: 8px; color: rgba(250, 246, 240, 0.6);">Studio Hours: Mon - Sat, 10 AM – 7 PM IST</p>
       </div>
     </div>
 
-    <div class="container footer-bottom">
-      &copy; 2026 Macliva Home Décor. All Rights Reserved. • Private Prototype Showcase for Client Approval.
+    <div class="container footer-bottom" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+      <div>
+        &copy; 2026 <strong>MACLIVA HOME DECOR LLP</strong>. All Rights Reserved. • Designed with contemporary elegance.
+      </div>
+      <div style="display: flex; gap: 16px; font-size: 12px;">
+        <a href="javascript:void(0)" onclick="openPolicyModal('shipping')" style="color: rgba(250, 246, 240, 0.7); text-decoration: none;">Shipping</a>
+        <a href="javascript:void(0)" onclick="openPolicyModal('returns')" style="color: rgba(250, 246, 240, 0.7); text-decoration: none;">Returns</a>
+        <a href="javascript:void(0)" onclick="openPolicyModal('privacy')" style="color: rgba(250, 246, 240, 0.7); text-decoration: none;">Privacy</a>
+        <a href="javascript:void(0)" onclick="openPolicyModal('terms')" style="color: rgba(250, 246, 240, 0.7); text-decoration: none;">Terms</a>
+        <a href="javascript:void(0)" onclick="openPolicyModal('faqs')" style="color: rgba(250, 246, 240, 0.7); text-decoration: none;">FAQs</a>
+      </div>
     </div>
   </footer>
 
@@ -2616,7 +2795,22 @@
     function renderCatalog() {
       const container = document.getElementById('productsContainer');
       let filtered = MACLIVA_PRODUCTS.filter(p => {
-        const matchesCat = currentFilter === 'all' || p.category === currentFilter;
+        let matchesCat = false;
+        if (currentFilter === 'all' || currentFilter === 'decor') {
+          matchesCat = true;
+        } else if (currentFilter === 'utilities') {
+          matchesCat = ['nordic', 'vases', 'tabletop'].includes(p.category);
+        } else if (currentFilter === 'kitchen') {
+          matchesCat = ['vases', 'tabletop'].includes(p.category);
+        } else if (currentFilter === 'carcare') {
+          matchesCat = ['tabletop', 'nordic'].includes(p.category);
+        } else if (currentFilter === 'wellness') {
+          matchesCat = ['spiritual', 'abstract'].includes(p.category);
+        } else if (currentFilter === 'lifestyle') {
+          matchesCat = ['abstract', 'nordic'].includes(p.category);
+        } else {
+          matchesCat = p.category === currentFilter;
+        }
         const q = currentSearchQuery;
         const matchesQuery = !q || 
           p.title.toLowerCase().includes(q) || 
@@ -2678,7 +2872,57 @@
     function filterCatalog(category, btn) {
       currentFilter = category;
       document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
+      if (btn) btn.classList.add('active');
+
+      const banner = document.getElementById('categoryRoadmapBanner');
+      const tagEl = document.getElementById('categoryRoadmapTag');
+      const titleEl = document.getElementById('categoryRoadmapTitle');
+      const descEl = document.getElementById('categoryRoadmapDesc');
+
+      const CATEGORY_ROADMAPS = {
+        'all': null,
+        'decor': {
+          tag: 'Initial Launch Portfolio (22 Pieces)',
+          title: 'Exquisite Décor Collections',
+          desc: 'Individually cast spiritual idols, tabletop sculptures, and contemporary abstract silhouettes anchoring everyday living spaces.'
+        },
+        'utilities': {
+          tag: 'Phase 2 Expansion Line',
+          title: 'Home Utilities & Everyday Function',
+          desc: 'Thoughtfully designed bookends, organizer catchalls, and architectural trays that turn daily clutter into serene order.'
+        },
+        'kitchen': {
+          tag: 'Phase 2 Expansion Line',
+          title: 'Kitchen & Bathroom Curations',
+          desc: 'Sculpted ceramic amphoras, minimalist decanters, and moisture-resistant composite accents elevating wet spaces and culinary counters.'
+        },
+        'carcare': {
+          tag: 'Unveiling Next Drop',
+          title: 'Car Care & Automotive Interior Aesthetics',
+          desc: 'Bespoke aesthetic diffusers, ergonomic console accents, and premium detailing essentials crafted for modern automotive living.'
+        },
+        'wellness': {
+          tag: 'Mindful Living Curations',
+          title: 'Health & Wellness Sanctuaries',
+          desc: 'Bodhi dhyana sculptures, serene meditation centerpieces, and grounding alcove focal points cultivating daily tranquility.'
+        },
+        'lifestyle': {
+          tag: 'Contemporary Living Accents',
+          title: 'Lifestyle Accents & Centerpieces',
+          desc: 'Scandinavian animal figures, kinetic balance loops, and tactile vessels blending useful form with artistic expression.'
+        }
+      };
+
+      const road = CATEGORY_ROADMAPS[category];
+      if (road && banner && tagEl && titleEl && descEl) {
+        banner.style.display = 'block';
+        tagEl.innerText = road.tag;
+        titleEl.innerText = road.title;
+        descEl.innerText = road.desc;
+      } else if (banner) {
+        banner.style.display = 'none';
+      }
+
       renderCatalog();
     }
 
@@ -3215,7 +3459,156 @@ Please share delivery confirmation and payment link.
       renderCatalog();
       selectRoom('living', document.querySelector('.matcher-tab-btn.active'));
     });
-  </script>
+  
+    // ------------------------------------------------------------------------
+    // POLICY & TRUST CENTER LOGIC (BRIEF: Shipping, Returns, Privacy, Terms, FAQs)
+    // ------------------------------------------------------------------------
+    const POLICY_DATA = {
+      shipping: {
+        title: 'Shipping & Delivery Information',
+        content: `
+          <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--charcoal);">Pan-India Delivery Timelines</h4>
+          <p>Every MACLIVA order is packed with custom shock-cushioned magnetic boxes and dispatched directly from our artisan foundry and fulfillment center within <strong>24 to 48 business hours</strong>.</p>
+          <div style="background: var(--cream); padding: 14px; border-radius: var(--radius-sm); margin: 14px 0; border-left: 3px solid var(--primary);">
+            <strong>Delivery Estimates:</strong>
+            <ul style="margin: 6px 0 0 18px; padding: 0;">
+              <li><strong>Metro Cities (Bengaluru, Mumbai, Delhi NCR, Hyderabad, Chennai):</strong> 2 to 4 business days.</li>
+              <li><strong>Rest of India:</strong> 4 to 6 business days.</li>
+            </ul>
+          </div>
+          <h4 style="font-size: 16px; margin: 16px 0 8px; color: var(--charcoal);">Zero Shipping Charges</h4>
+          <p>We provide <strong>100% Free Insured Shipping</strong> on all prepaid and online orders across all serviceable pincodes in India.</p>
+          <h4 style="font-size: 16px; margin: 16px 0 8px; color: var(--charcoal);">Live SMS &amp; WhatsApp Tracking</h4>
+          <p>As soon as your shipment is dispatched, you receive a direct airway bill (AWB) tracking link via SMS and WhatsApp to monitor your package in real-time.</p>
+        `
+      },
+      returns: {
+        title: 'Returns, Replacements & Refunds Policy',
+        content: `
+          <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--charcoal);">7-Day Hassle-Free Doorstep Replacement Guarantee</h4>
+          <p>We stand firmly behind the craftsmanship and transit safety of every piece. Because our products are heavy, solid cold-cast creations, we offer a dedicated <strong>7-Day Free Replacement Guarantee</strong> for any item that arrives damaged or defective in transit.</p>
+          <div style="background: var(--cream); padding: 14px; border-radius: var(--radius-sm); margin: 14px 0; border-left: 3px solid var(--gold);">
+            <strong>Simple 2-Step Claim Process:</strong>
+            <ol style="margin: 6px 0 0 18px; padding: 0;">
+              <li>Take a quick photo or short unboxing video of the parcel and damage.</li>
+              <li>Send it directly to our WhatsApp Concierge at <strong>+91 86608 19023</strong> or email <strong>care@macliva.com</strong> within 7 days of delivery.</li>
+            </ol>
+          </div>
+          <p>Our concierge will dispatch an expedited fresh replacement at zero additional cost or issue a 100% refund to your original payment method.</p>
+        `
+      },
+      faqs: {
+        title: 'Frequently Asked Questions (FAQs)',
+        content: `
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>Are MACLIVA sculptures solid or hollow?</span>
+              <span>+</span>
+            </div>
+            <div class="faq-a" style="display: block;">
+              Every MACLIVA sculpture is cast using solid high-density architectural polyresin and cold-cast brass composites (1.5 kg to 2.8 kg). They provide authentic physical gravitas, solid balance on tabletop surfaces, and will never feel like lightweight plastic replicas.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>How are fragile products protected during shipping?</span>
+              <span>+</span>
+            </div>
+            <div class="faq-a" style="display: none;">
+              We engineer custom magnetic gift packaging lined with high-density laser-cut precision foam. Each sculpture is nested securely to withstand shocks, vibrations, and multi-tier courier transit.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>What upcoming categories are launching next?</span>
+              <span>+</span>
+            </div>
+            <div class="faq-a" style="display: none;">
+              As outlined in MACLIVA's roadmap, we are expanding into Home Utilities, Kitchen &amp; Bathroom organizers, Car Care detailing accents, Health &amp; Wellness aromatherapy, and Lifestyle essentials.
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">
+              <span>How do I maintain and clean my pieces?</span>
+              <span>+</span>
+            </div>
+            <div class="faq-a" style="display: none;">
+              Simply wipe gently with a soft dry microfiber cloth. Do not use abrasive scouring pads or harsh alcohol-based chemical solvents to preserve the hand-applied patina and gilt leafing.
+            </div>
+          </div>
+        `
+      },
+      privacy: {
+        title: 'Privacy Policy & Customer Trust',
+        content: `
+          <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--charcoal);">Data Protection &amp; Confidentiality</h4>
+          <p>MACLIVA HOME DECOR LLP respects your privacy. We collect only essential information (Name, WhatsApp/Phone, Delivery Address) necessary to process orders, verify addresses, and ensure reliable courier delivery.</p>
+          <ul style="margin: 8px 0 14px 18px; padding: 0;">
+            <li>We do not sell, rent, or trade your contact details with external third-party advertisers.</li>
+            <li>All transaction data is transmitted over secure 256-bit SSL encrypted channels.</li>
+            <li>You may request complete erasure of your contact records at any time by messaging care@macliva.com.</li>
+          </ul>
+        `
+      },
+      terms: {
+        title: 'Terms & Conditions',
+        content: `
+          <h4 style="font-size: 16px; margin-bottom: 8px; color: var(--charcoal);">Operational Terms</h4>
+          <p>By accessing or purchasing from MACLIVA HOME DECOR LLP, you agree to our standard customer terms. All prices are listed in Indian Rupees (₹ INR) inclusive of applicable Goods and Services Tax (GST).</p>
+          <p style="margin-top: 8px;">Product images are captured under professional studio lighting. Slight natural variations in hand-burnished patination are the hallmark of authentic artisanal casting.</p>
+        `
+      }
+    };
+
+    function openPolicyModal(tabKey) {
+      const modal = document.getElementById('policyModal');
+      if (!modal) return;
+      modal.style.display = 'flex';
+      switchPolicyTab(tabKey || 'shipping');
+    }
+
+    function closePolicyModal() {
+      const modal = document.getElementById('policyModal');
+      if (modal) modal.style.display = 'none';
+    }
+
+    function handlePolicyBackdropClick(e) {
+      if (e.target.id === 'policyModal') closePolicyModal();
+    }
+
+    function switchPolicyTab(tabKey) {
+      document.querySelectorAll('.policy-tab-btn').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById('tabBtn' + tabKey.charAt(0).toUpperCase() + tabKey.slice(1));
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const data = POLICY_DATA[tabKey] || POLICY_DATA.shipping;
+      const titleEl = document.getElementById('policyModalTitle');
+      const contentEl = document.getElementById('policyTabContent');
+      if (titleEl) titleEl.innerText = data.title;
+      if (contentEl) contentEl.innerHTML = data.content;
+    }
+
+    function toggleFaq(el) {
+      const ans = el.nextElementSibling;
+      const icon = el.querySelector('span:last-child');
+      if (!ans) return;
+      const isOpen = ans.style.display === 'block';
+      ans.style.display = isOpen ? 'none' : 'block';
+      if (icon) icon.innerText = isOpen ? '+' : '−';
+    }
+
+    function openWhatsAppConcierge() {
+      const text = encodeURIComponent('Hello Macliva Concierge, I have an inquiry regarding custom styling and everyday living products.');
+      window.open('https://wa.me/918660819023?text=' + text, '_blank');
+    }
+
+    function openWhatsAppWaitlist() {
+      const tag = document.getElementById('categoryRoadmapTitle') ? document.getElementById('categoryRoadmapTitle').innerText : 'Upcoming Line';
+      const text = encodeURIComponent('Hello Macliva Concierge, I would like early access notifications for the upcoming category: ' + tag);
+      window.open('https://wa.me/918660819023?text=' + text, '_blank');
+    }
+
+</script>
 
   <!-- STACKED BOTTOM-RIGHT CONTROLS (RULE 21 COMPLIANT) -->
   <button id="scroll-to-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top" style="position: fixed; bottom: 74px; right: 18px; width: 44px; height: 44px; border-radius: 50%; background: var(--charcoal); color: #FFFFFF; box-shadow: 0 4px 16px rgba(0,0,0,0.25); display: flex; align-items: center; justify-content: center; z-index: 800; cursor: pointer; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.15);">
@@ -3225,6 +3618,43 @@ Please share delivery confirmation and payment link.
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
     <span>Chat with Studio</span>
   </a>
+
+
+  <!-- ==========================================================================
+       11. MACLIVA POLICY & TRUST CENTER MODAL (BRIEF PAGE 2 SECTIONS)
+       ========================================================================== -->
+  <div class="policy-modal-backdrop" id="policyModal" onclick="handlePolicyBackdropClick(event)" style="display: none; position: fixed; inset: 0; background: rgba(35, 43, 34, 0.65); backdrop-filter: blur(6px); z-index: 10000; align-items: center; justify-content: center; padding: 20px;">
+    <div class="policy-modal-card" style="background: #FFFFFF; border-radius: var(--radius-lg); max-width: 760px; width: 100%; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.25);">
+      <!-- Modal Header -->
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--border-color); background: var(--cream);">
+        <div>
+          <span style="font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.12em;">MACLIVA HOME DECOR LLP</span>
+          <h3 id="policyModalTitle" style="font-family: var(--font-display); font-size: 22px; color: var(--charcoal); margin: 2px 0 0;">Customer Care &amp; Trust Center</h3>
+        </div>
+        <button onclick="closePolicyModal()" style="background: none; border: none; font-size: 26px; color: var(--charcoal); cursor: pointer; padding: 4px 8px; line-height: 1;">&times;</button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div style="display: flex; gap: 4px; padding: 8px 16px; background: #FFFFFF; border-bottom: 1px solid var(--border-color); overflow-x: auto;">
+        <button class="policy-tab-btn active" id="tabBtnShipping" onclick="switchPolicyTab('shipping')">Shipping &amp; Delivery</button>
+        <button class="policy-tab-btn" id="tabBtnReturns" onclick="switchPolicyTab('returns')">Returns &amp; Refunds</button>
+        <button class="policy-tab-btn" id="tabBtnFaqs" onclick="switchPolicyTab('faqs')">Frequently Asked Questions</button>
+        <button class="policy-tab-btn" id="tabBtnPrivacy" onclick="switchPolicyTab('privacy')">Privacy Policy</button>
+        <button class="policy-tab-btn" id="tabBtnTerms" onclick="switchPolicyTab('terms')">Terms &amp; Conditions</button>
+      </div>
+
+      <!-- Tab Content Area -->
+      <div style="padding: 24px; overflow-y: auto; flex: 1; font-size: 14px; line-height: 1.7; color: var(--charcoal);" id="policyTabContent">
+        <!-- Content will be injected dynamically -->
+      </div>
+
+      <!-- Modal Footer -->
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; border-top: 1px solid var(--border-color); background: var(--cream); font-size: 12.5px; color: var(--text-muted);">
+        <span>Need personal assistance? Connect directly on WhatsApp.</span>
+        <button onclick="openWhatsAppConcierge()" class="btn-wa-order" style="padding: 6px 14px; font-size: 12px; font-weight: 600;">Chat with Concierge</button>
+      </div>
+    </div>
+  </div>
 
 </body>
 </html>
