@@ -584,6 +584,11 @@
       transform: scale(0.98);
     }
 
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
     .product-media-wrap {
       position: relative;
       background: #F8F5EE;
@@ -1711,34 +1716,37 @@
     <!-- Checkout Form -->
     <div id="cartCheckoutForm" style="display: none; padding: 18px 22px; background: #FFFFFF; border-top: 1px solid var(--border-color); overflow-y: auto; max-height: 480px;">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-        <h4 style="font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--charcoal); margin: 0;">Delivery Details</h4>
+        <div>
+          <h4 style="font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--charcoal); margin: 0;">Delivery Details</h4>
+          <span style="font-size: 11px; color: var(--text-muted);">Takes ~30 seconds</span>
+        </div>
         <button type="button" onclick="toggleCheckoutForm(false)" style="background: none; border: none; color: var(--primary); font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: underline;">Back to Bag</button>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 10px;">
         <div>
-          <label style="font-size: 11.5px; font-weight: 600; color: var(--charcoal); display: block; margin-bottom: 4px;">Full Name *</label>
-          <input type="text" id="orderCustName" placeholder="e.g. Rahul Sharma" style="width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 13px; font-family: inherit; outline: none; background: #FAF6F0;">
+          <label for="orderCustName" style="font-size: 11.5px; font-weight: 600; color: var(--charcoal); display: block; margin-bottom: 4px;">Full Name *</label>
+          <input type="text" id="orderCustName" autocomplete="name" oninput="saveCheckoutDraft()" placeholder="e.g. Rahul Sharma" style="width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 13px; font-family: inherit; outline: none; background: #FAF6F0;">
         </div>
 
         <div>
-          <label style="font-size: 11.5px; font-weight: 600; color: var(--charcoal); display: block; margin-bottom: 4px;">WhatsApp / Mobile Number *</label>
-          <input type="tel" id="orderCustPhone" placeholder="+91 98765 43210" style="width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 13px; font-family: inherit; outline: none; background: #FAF6F0;">
+          <label for="orderCustPhone" style="font-size: 11.5px; font-weight: 600; color: var(--charcoal); display: block; margin-bottom: 4px;">WhatsApp / Mobile Number *</label>
+          <input type="tel" id="orderCustPhone" autocomplete="tel" oninput="saveCheckoutDraft()" placeholder="+91 98765 43210" style="width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 13px; font-family: inherit; outline: none; background: #FAF6F0;">
         </div>
 
         <div>
-          <label style="font-size: 11.5px; font-weight: 600; color: var(--charcoal); display: block; margin-bottom: 4px;">Delivery Address (House / Street / Area) *</label>
-          <input type="text" id="orderCustAddress" placeholder="Flat 402, 100ft Road, Indiranagar" style="width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 13px; font-family: inherit; outline: none; background: #FAF6F0;">
+          <label for="orderCustAddress" style="font-size: 11.5px; font-weight: 600; color: var(--charcoal); display: block; margin-bottom: 4px;">Delivery Address (House / Street / Area) *</label>
+          <input type="text" id="orderCustAddress" autocomplete="street-address" oninput="saveCheckoutDraft()" placeholder="Flat 402, 100ft Road, Indiranagar" style="width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 13px; font-family: inherit; outline: none; background: #FAF6F0;">
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
           <div>
-            <label style="font-size: 11.5px; font-weight: 600; color: var(--charcoal); display: block; margin-bottom: 4px;">City *</label>
-            <input type="text" id="orderCustCity" value="Bengaluru" style="width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 13px; font-family: inherit; outline: none; background: #FAF6F0;">
+            <label for="orderCustCity" style="font-size: 11.5px; font-weight: 600; color: var(--charcoal); display: block; margin-bottom: 4px;">City *</label>
+            <input type="text" id="orderCustCity" autocomplete="address-level2" oninput="saveCheckoutDraft()" placeholder="e.g. Bengaluru" style="width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 13px; font-family: inherit; outline: none; background: #FAF6F0;">
           </div>
           <div>
-            <label style="font-size: 11.5px; font-weight: 600; color: var(--charcoal); display: block; margin-bottom: 4px;">Pincode *</label>
-            <input type="text" id="orderCustPincode" value="560038" style="width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 13px; font-family: inherit; outline: none; background: #FAF6F0;">
+            <label for="orderCustPincode" style="font-size: 11.5px; font-weight: 600; color: var(--charcoal); display: block; margin-bottom: 4px;">Pincode *</label>
+            <input type="text" id="orderCustPincode" autocomplete="postal-code" inputmode="numeric" oninput="saveCheckoutDraft()" placeholder="e.g. 560038" style="width: 100%; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-size: 13px; font-family: inherit; outline: none; background: #FAF6F0;">
           </div>
         </div>
 
@@ -2425,8 +2433,50 @@
   }
 ];
 
-    // 2. SHOPPING BAG STATE
+    // 2. SHOPPING BAG STATE (Persisted via localStorage)
     let cart = [];
+    try {
+      const savedCart = localStorage.getItem('macliva_cart_v1');
+      if (savedCart) cart = JSON.parse(savedCart);
+    } catch (e) {}
+
+    function saveCheckoutDraft() {
+      try {
+        localStorage.setItem('macliva_checkout_draft_v1', JSON.stringify({
+          name: document.getElementById('orderCustName')?.value || '',
+          phone: document.getElementById('orderCustPhone')?.value || '',
+          addr: document.getElementById('orderCustAddress')?.value || '',
+          city: document.getElementById('orderCustCity')?.value || '',
+          pin: document.getElementById('orderCustPincode')?.value || ''
+        }));
+      } catch (e) {}
+    }
+
+    function loadCheckoutDraft() {
+      try {
+        const raw = localStorage.getItem('macliva_checkout_draft_v1');
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.name && document.getElementById('orderCustName')) document.getElementById('orderCustName').value = d.name;
+        if (d.phone && document.getElementById('orderCustPhone')) document.getElementById('orderCustPhone').value = d.phone;
+        if (d.addr && document.getElementById('orderCustAddress')) document.getElementById('orderCustAddress').value = d.addr;
+        if (d.city && document.getElementById('orderCustCity')) document.getElementById('orderCustCity').value = d.city;
+        if (d.pin && document.getElementById('orderCustPincode')) document.getElementById('orderCustPincode').value = d.pin;
+      } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCartUI();
+      loadCheckoutDraft();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeQuickModal();
+        closePolicyModal();
+        toggleCartDrawer(false);
+      }
+    });
     let currentFilter = 'all';
     let currentSearchQuery = '';
 
@@ -2616,15 +2666,20 @@
       document.getElementById('cartSubtotal').innerText = '₹' + subtotal.toLocaleString('en-IN');
       document.getElementById('cartTotal').innerText = '₹' + subtotal.toLocaleString('en-IN');
 
-      // Free shipping threshold ₹2,999
+      // Persist cart (Zeigarnik effect: resume where user left off)
+      try { localStorage.setItem('macliva_cart_v1', JSON.stringify(cart)); } catch (e) {}
+
+      // Free shipping threshold ₹2,999 with Goal-Gradient progress bar
       const banner = document.getElementById('freeShippingBanner');
+      const pct = Math.min(100, Math.round((subtotal / 2999) * 100));
+      const barHtml = `<div style="width:100%;height:4px;background:rgba(92,112,87,0.18);border-radius:99px;margin-top:6px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:${subtotal >= 2999 ? '#2E7D32' : 'var(--primary)'};transition:width 0.3s ease;"></div></div>`;
       if (subtotal >= 2999) {
-        banner.innerHTML = '<strong>Free Insured Express Delivery</strong> unlocked for this order.';
+        banner.innerHTML = '<strong>Free Insured Express Delivery</strong> unlocked for this order.' + barHtml;
         banner.style.background = '#E8F5E9';
         banner.style.color = '#2E7D32';
       } else if (subtotal > 0) {
         const remaining = 2999 - subtotal;
-        banner.innerHTML = `Add <strong>₹${remaining.toLocaleString('en-IN')}</strong> more for Free Pan-India Shipping.`;
+        banner.innerHTML = `Add <strong>₹${remaining.toLocaleString('en-IN')}</strong> more for Free Pan-India Shipping.` + barHtml;
         banner.style.background = 'var(--primary-tint)';
         banner.style.color = 'var(--primary-dark)';
       } else {

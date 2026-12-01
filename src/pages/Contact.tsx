@@ -546,17 +546,31 @@ export default function Contact() {
 /* ═══════════════════════════════════════════════════════════════════ */
 
 function BriefForm() {
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    dial: '+91',
-    phone: '',
-    business: '',
-    details: '',
+  const DRAFT_KEY = 'uh_brief_draft_v1';
+  const [form, setForm] = useState(() => {
+    try {
+      const saved = localStorage.getItem(DRAFT_KEY);
+      if (saved) return JSON.parse(saved);
+    } catch {}
+    return {
+      name: '',
+      email: '',
+      dial: '+91',
+      phone: '',
+      business: '',
+      details: '',
+    };
   });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [trap, setTrap] = useState('');
   const startedAt = useRef(Date.now());
+
+  useEffect(() => {
+    if (status === 'sent') return;
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(form));
+    } catch {}
+  }, [form, status]);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -571,6 +585,11 @@ function BriefForm() {
       business_type: form.business,
       project_details: form.details,
     });
+    if (ok) {
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch {}
+    }
     setStatus(ok ? 'sent' : 'error');
   };
 
@@ -584,6 +603,14 @@ function BriefForm() {
         <p className="text-muted leading-relaxed mt-4 max-w-md mx-auto text-sm">
           Deepak & Geetha read every brief personally. You will hear back within one working day with either a detailed scope and fixed price, or a specific question we need clarified first.
         </p>
+        <div className="mt-6">
+          <Link
+            to="/portfolio/"
+            className="inline-flex items-center gap-2 bg-ink text-paper px-6 py-2.5 rounded-full text-xs font-medium hover:opacity-90 transition-opacity"
+          >
+            Explore Live Client Demos →
+          </Link>
+        </div>
       </div>
     );
   }
@@ -614,6 +641,7 @@ function BriefForm() {
             <input
               id="brief-phone"
               type="tel"
+              autoComplete="tel-national"
               required
               placeholder="98765 43210"
               value={form.phone}
@@ -683,7 +711,7 @@ function BriefForm() {
           {status === 'sending' ? 'Transmitting…' : 'Send Project Brief →'}
         </button>
         <span className="text-[11px] font-mono text-muted">
-          ● Replies guaranteed within 1 working day
+          Takes ~1 min · Replies guaranteed within 1 working day
         </span>
       </div>
     </form>
@@ -718,6 +746,7 @@ function BriefField({
         id={id}
         name={name}
         type={type}
+        autoComplete={name === 'name' ? 'name' : name === 'email' ? 'email' : undefined}
         required={required}
         placeholder={placeholder}
         value={value}
