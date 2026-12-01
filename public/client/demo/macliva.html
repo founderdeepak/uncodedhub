@@ -581,7 +581,72 @@
     }
 
     button:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
+    }
+
+    /* 20 UI Animation Rules: GPU-composited, fast, hover-safe, enlarged tap areas */
+    @media (hover: hover) {
+      .product-card:hover {
+        box-shadow: var(--shadow-md);
+        border-color: rgba(92, 112, 87, 0.35);
+      }
+      .product-card:hover .product-img {
+        transform: scale(1.03);
+      }
+      .product-card:hover .quick-view-btn {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .product-img {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+
+    .quick-modal-card {
+      transform: scale(0.95);
+      opacity: 0;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease-out;
+      transform-origin: center center;
+    }
+
+    .quick-modal-backdrop.open .quick-modal-card {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .cart-drawer {
+      transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+      will-change: transform;
+    }
+
+    .modal-close-btn, .cart-close-btn {
+      min-width: 40px;
+      min-height: 40px;
+    }
+
+    .qty-btn {
+      min-width: 34px;
+      min-height: 34px;
+    }
+
+    @keyframes rollNumberIn {
+      0% { transform: translateY(4px); opacity: 0.5; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    .num-roll {
+      display: inline-block;
+      animation: rollNumberIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
     }
 
     :focus-visible {
@@ -2067,12 +2132,12 @@
       <div class="footer-col">
         <h4>Product Categories</h4>
         <ul>
-          <li><a href="#catalog" onclick="filterCatalog('decor', document.querySelectorAll('.filter-pill')[1])">1. Exquisite Decor Collections</a></li>
-          <li><a href="#catalog" onclick="filterCatalog('utilities', document.querySelectorAll('.filter-pill')[2])">2. Home Utilities</a></li>
-          <li><a href="#catalog" onclick="filterCatalog('kitchen', document.querySelectorAll('.filter-pill')[3])">3. Kitchen &amp; Bathroom</a></li>
-          <li><a href="#catalog" onclick="filterCatalog('carcare', document.querySelectorAll('.filter-pill')[4])">4. Car Care</a></li>
-          <li><a href="#catalog" onclick="filterCatalog('wellness', document.querySelectorAll('.filter-pill')[5])">5. Health &amp; Wellness</a></li>
-          <li><a href="#catalog" onclick="filterCatalog('lifestyle', document.querySelectorAll('.filter-pill')[6])">6. Lifestyle</a></li>
+          <li><a href="#products" onclick="filterCatalog('decor', document.querySelectorAll('.filter-pill')[1])">Exquisite Decor Collections</a></li>
+          <li><a href="#products" onclick="filterCatalog('utilities', document.querySelectorAll('.filter-pill')[2])">Home Utilities</a></li>
+          <li><a href="#products" onclick="filterCatalog('kitchen', document.querySelectorAll('.filter-pill')[3])">Kitchen &amp; Bathroom</a></li>
+          <li><a href="#products" onclick="filterCatalog('carcare', document.querySelectorAll('.filter-pill')[4])">Car Care</a></li>
+          <li><a href="#products" onclick="filterCatalog('wellness', document.querySelectorAll('.filter-pill')[5])">Health &amp; Wellness</a></li>
+          <li><a href="#products" onclick="filterCatalog('lifestyle', document.querySelectorAll('.filter-pill')[6])">Lifestyle</a></li>
         </ul>
       </div>
 
@@ -2720,7 +2785,13 @@
       const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
       const subtotal = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
       
-      document.getElementById('navCartCount').innerText = totalItems;
+      const navBadge = document.getElementById('navCartCount');
+      if (navBadge.innerText !== String(totalItems)) {
+        navBadge.innerText = totalItems;
+        navBadge.classList.remove('num-roll');
+        void navBadge.offsetWidth;
+        navBadge.classList.add('num-roll');
+      }
       document.getElementById('cartItemCount').innerText = totalItems;
       document.getElementById('cartSubtotal').innerText = '₹' + subtotal.toLocaleString('en-IN');
       document.getElementById('cartTotal').innerText = '₹' + subtotal.toLocaleString('en-IN');
