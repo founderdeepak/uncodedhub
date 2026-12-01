@@ -1204,6 +1204,7 @@
       border-radius: var(--radius-sm);
       overflow: hidden;
       background: #FAF6F0;
+      cursor: crosshair;
     }
 
     .modal-media-main img {
@@ -1211,6 +1212,33 @@
       height: 390px;
       object-fit: cover;
       display: block;
+    }
+
+    /* Amazon-style Square Zoom Lens & Detail Preview Pane */
+    .zoom-lens {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      background: rgba(92, 112, 87, 0.22);
+      box-shadow: 0 0 0 1px rgba(35, 43, 34, 0.25);
+      pointer-events: none;
+      display: none;
+      z-index: 4;
+    }
+
+    .zoom-hint-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--charcoal);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 9999px;
+      pointer-events: none;
+      backdrop-filter: blur(4px);
     }
 
     .modal-angle-thumbs {
@@ -1224,6 +1252,34 @@
       padding: 28px 32px;
       display: flex;
       flex-direction: column;
+      position: relative;
+    }
+
+    .zoom-preview-pane {
+      position: absolute;
+      inset: 16px;
+      background-color: #FAF6F0;
+      background-repeat: no-repeat;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      z-index: 15;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+    }
+
+    .zoom-preview-pane.active {
+      opacity: 1;
+    }
+
+    @media (hover: none), (max-width: 768px) {
+      .zoom-lens, .zoom-preview-pane, .zoom-hint-pill {
+        display: none !important;
+      }
+      .modal-media-main {
+        cursor: default;
+      }
     }
 
     .modal-title {
@@ -1810,9 +1866,11 @@
       <button class="modal-close-btn" onclick="closeQuickModal()">&times;</button>
       
       <div class="modal-media">
-        <div class="modal-media-main">
+        <div class="modal-media-main" id="modalMediaMain" onmousemove="moveZoomLens(event)" onmouseenter="showZoomLens(true)" onmouseleave="showZoomLens(false)">
           <img id="modalImg" src="" alt="Product View" style="transition: opacity 0.2s ease;">
-          <span id="modalAngleBadge" style="position: absolute; bottom: 12px; left: 12px; background: rgba(35, 43, 34, 0.85); color: #FFFFFF; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 9999px; backdrop-filter: blur(4px);">Angle 1: Front Studio View</span>
+          <div id="zoomLens" class="zoom-lens"></div>
+          <span id="modalAngleBadge" style="position: absolute; bottom: 12px; left: 12px; background: rgba(35, 43, 34, 0.85); color: #FFFFFF; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 9999px; backdrop-filter: blur(4px); pointer-events: none;">Angle 1: Front Studio View</span>
+          <span class="zoom-hint-pill">Hover to zoom</span>
         </div>
         <div id="modalAngleGallery" class="modal-angle-thumbs">
           <!-- Multi-angle thumbnails generated dynamically via JS -->
@@ -1820,6 +1878,7 @@
       </div>
 
       <div class="modal-body">
+        <div id="zoomPreviewPane" class="zoom-preview-pane"></div>
         <span id="modalCategory" style="font-size: 11.5px; color: var(--primary); font-weight: 600; text-transform: uppercase;"></span>
         <h3 id="modalTitle" class="modal-title"></h3>
         <div id="modalPrice" class="modal-price"></div>
@@ -2755,13 +2814,45 @@
 
       // Populate 4 Dynamic Angles in Gallery
       const angleGallery = document.getElementById('modalAngleGallery');
-      const baseImg = p.image;
-      const angles = [
+      const baseImg = p.image + '?v=2';
+      const CUSTOM_ANGLES = {
+        'bodhi-buddha': [
+          { name: 'Angle 1: Front Studio View', img: 'assets/macliva/product-bodhi-buddha.jpg?v=2' },
+          { name: 'Angle 2: 45° Perspective', img: 'assets/macliva/product-bodhi-buddha-angle2.jpg?v=2' },
+          { name: 'Angle 3: Material Texture Close-Up', img: 'assets/macliva/product-bodhi-buddha-angle3.jpg?v=2' },
+          { name: 'Angle 4: In-Room Living Staging', img: 'assets/macliva/product-bodhi-buddha-angle4.jpg?v=2' }
+        ],
+        'crescent-buddha': [
+          { name: 'Angle 1: Front Studio View', img: 'assets/macliva/product-crescent-buddha.jpg?v=2' },
+          { name: 'Angle 2: 45° Perspective', img: 'assets/macliva/product-crescent-buddha-angle2.jpg?v=2' },
+          { name: 'Angle 3: Material Texture Close-Up', img: 'assets/macliva/product-crescent-buddha-angle3.jpg?v=2' },
+          { name: 'Angle 4: In-Room Living Staging', img: 'assets/macliva/product-crescent-buddha-angle4.jpg?v=2' }
+        ],
+        'cosmic-shiva': [
+          { name: 'Angle 1: Front Studio View', img: 'assets/macliva/product-cosmic-shiva.jpg?v=2' },
+          { name: 'Angle 2: 45° Perspective', img: 'assets/macliva/product-cosmic-shiva-angle2.jpg?v=2' },
+          { name: 'Angle 3: Material Texture Close-Up', img: 'assets/macliva/product-cosmic-shiva-angle3.jpg?v=2' },
+          { name: 'Angle 4: In-Room Living Staging', img: 'assets/macliva/product-cosmic-shiva-angle4.jpg?v=2' }
+        ],
+        'ganesha-lotus': [
+          { name: 'Angle 1: Front Studio View', img: 'assets/macliva/product-ganesha-lotus.jpg?v=2' },
+          { name: 'Angle 2: 45° Perspective', img: 'assets/macliva/product-ganesha-lotus-angle2.jpg?v=2' },
+          { name: 'Angle 3: Material Texture Close-Up', img: 'assets/macliva/product-ganesha-lotus-angle3.jpg?v=2' },
+          { name: 'Angle 4: In-Room Living Staging', img: 'assets/macliva/product-ganesha-lotus-angle4.jpg?v=2' }
+        ]
+      };
+      const angles = CUSTOM_ANGLES[p.id] || [
         { name: 'Angle 1: Front Studio View', img: baseImg },
         { name: 'Angle 2: 45° Perspective', img: baseImg },
         { name: 'Angle 3: Material Texture Close-Up', img: baseImg },
         { name: 'Angle 4: In-Room Living Staging', img: 'assets/macliva/hero-lifestyle-staging.jpg?v=2' }
       ];
+
+      // Initialize Zoom Preview Pane Image
+      const zoomPane = document.getElementById('zoomPreviewPane');
+      if (zoomPane) {
+        zoomPane.style.backgroundImage = `url('${angles[0].img}')`;
+      }
 
       if (angleGallery) {
         angleGallery.innerHTML = angles.map((a, idx) => `
@@ -2832,22 +2923,65 @@ Please share delivery confirmation and payment link.
       window.open(url, '_blank');
     }
 
-    // MULTI-ANGLE GALLERY LOGIC
+    // MULTI-ANGLE GALLERY & AMAZON-STYLE SQUARE HOVER ZOOM
     function setModalAngle(imgUrl, angleName, btnEl) {
       const img = document.getElementById('modalImg');
       const badge = document.getElementById('modalAngleBadge');
+      const zoomPane = document.getElementById('zoomPreviewPane');
       if (img) img.src = imgUrl;
       if (badge) badge.innerText = angleName;
+      if (zoomPane) zoomPane.style.backgroundImage = `url('${imgUrl}')`;
 
       // Update active thumbnail borders
       document.querySelectorAll('.modal-thumb-btn').forEach(b => {
         b.style.borderColor = 'transparent';
-        b.style.opacity = '0.6';
+        b.style.opacity = '0.65';
       });
       if (btnEl) {
         btnEl.style.borderColor = 'var(--primary)';
         btnEl.style.opacity = '1';
       }
+    }
+
+    function showZoomLens(active) {
+      if (window.innerWidth <= 768) return;
+      const lens = document.getElementById('zoomLens');
+      const pane = document.getElementById('zoomPreviewPane');
+      const img = document.getElementById('modalImg');
+      if (!lens || !pane || !img) return;
+      if (active) {
+        pane.style.backgroundImage = `url('${img.src}')`;
+        pane.style.backgroundSize = '240%';
+        lens.style.display = 'block';
+        pane.classList.add('active');
+      } else {
+        lens.style.display = 'none';
+        pane.classList.remove('active');
+      }
+    }
+
+    function moveZoomLens(e) {
+      if (window.innerWidth <= 768) return;
+      const box = document.getElementById('modalMediaMain');
+      const lens = document.getElementById('zoomLens');
+      const pane = document.getElementById('zoomPreviewPane');
+      if (!box || !lens || !pane) return;
+
+      const rect = box.getBoundingClientRect();
+      const lw = lens.offsetWidth || 120;
+      const lh = lens.offsetHeight || 120;
+
+      let x = e.clientX - rect.left - lw / 2;
+      let y = e.clientY - rect.top - lh / 2;
+      x = Math.max(0, Math.min(x, rect.width - lw));
+      y = Math.max(0, Math.min(y, rect.height - lh));
+
+      lens.style.left = x + 'px';
+      lens.style.top = y + 'px';
+
+      const pctX = (rect.width - lw) > 0 ? (x / (rect.width - lw)) * 100 : 50;
+      const pctY = (rect.height - lh) > 0 ? (y / (rect.height - lh)) * 100 : 50;
+      pane.style.backgroundPosition = `${pctX.toFixed(1)}% ${pctY.toFixed(1)}%`;
     }
 
     function toggleCheckoutForm(showForm) {
@@ -3043,7 +3177,7 @@ Please share delivery confirmation and payment link.
         title: 'Living Room Foyer & Console Harmony',
         desc: 'Foyer consoles set the sensory baseline for your entire residence. Low-profile horizontal consoles benefit from balanced vertical silhouettes that draw the eye without cluttering sightlines.',
         recommended: 'The Nordic Origami Reindeer Duo or The Bodhi Serenity Buddha',
-        img: 'assets/macliva/product-nordic-reindeer.jpg',
+        img: 'assets/macliva/room-living-console.jpg?v=2',
         specs: [
           'Ideal Console Depth: 12" to 16"',
           'Recommended Placement: Centered on travertine/marble or flanked by warm 2700K lamp lighting',
@@ -3054,7 +3188,7 @@ Please share delivery confirmation and payment link.
         title: 'Meditation & Sacred Pooja Alcove',
         desc: 'Sacred alcoves require authentic physical gravitas. Unlike hollow stamped metal idols, cold-cast resin and brass cores absorb ambient vibration and glow warmly under traditional oil lamps (diyas).',
         recommended: 'The Bodhi Serenity Buddha or Crescent Dhyana Buddha',
-        img: 'assets/macliva/product-bodhi-buddha.jpg',
+        img: 'assets/macliva/room-meditation-alcove.jpg?v=2',
         specs: [
           'Non-Tarnish Brass Finish: Safe near non-direct flame',
           'Vastu / Energy Alignment: North-East or East facing placement',
@@ -3065,7 +3199,7 @@ Please share delivery confirmation and payment link.
         title: 'Dining Credenza & Bespoke Home Bar',
         desc: 'Bar stations and dining consoles demand conversational centerpieces that blend playful elegance with practical utility.',
         recommended: 'The Parisian Haute Wine Cradle',
-        img: 'assets/macliva/product-wine-holder.jpg',
+        img: 'assets/macliva/room-dining-bar.jpg?v=2',
         specs: [
           'Bottle Compatibility: Holds 750ml wine, champagne, and single malt silhouettes',
           'Surface Protection: Non-scratch felt-padded weighted base',
@@ -3076,7 +3210,7 @@ Please share delivery confirmation and payment link.
         title: 'Executive Study & Architectural Desk',
         desc: 'Executive workspaces thrive when adorned with tactile reminders of wisdom, focus, and organic form that provide visual relief during intense focus sessions.',
         recommended: 'The Golden Athenian Owl or Eternal Rhythm Dancing Duo',
-        img: 'assets/macliva/product-golden-owl.jpg',
+        img: 'assets/macliva/room-study-desk.jpg?v=2',
         specs: [
           'Desk Footprint: Compact 7.8" footprint fits beside monitor setups without crowding',
           'Tactile Texture: Stippled featherwork provides pleasing tactile feedback',
