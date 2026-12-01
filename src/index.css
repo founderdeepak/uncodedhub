@@ -222,27 +222,37 @@ body {
   border: 1px solid transparent;
   cursor: pointer;
   text-align: center;
-  transition: background-color 0.25s var(--ease-out-quint),
-              color 0.25s var(--ease-out-quint),
-              border-color 0.25s var(--ease-out-quint),
-              transform 0.2s var(--ease-out-quint);
+  transition: background-color 0.2s var(--ease-out-quint),
+              color 0.2s var(--ease-out-quint),
+              border-color 0.2s var(--ease-out-quint),
+              transform 0.16s var(--ease-out-quint);
 }
-/* A one-pixel lift on hover, released on press — tactile feedback with
-   no added weight; it's the existing transition, just given a transform
-   to animate. */
-.btn:hover:not(:disabled),
-.btn-primary:hover:not(:disabled),
-.btn-ghost:hover:not(:disabled),
-.btn-primary-inv:hover:not(:disabled),
-.btn-ghost-inv:hover:not(:disabled) {
-  transform: translateY(-1px);
+/* Tactile 0.97 press scale + hover-only lift (no sticky hover on touchscreens) */
+@media (hover: hover) {
+  .btn:hover:not(:disabled),
+  .btn-primary:hover:not(:disabled),
+  .btn-ghost:hover:not(:disabled),
+  .btn-primary-inv:hover:not(:disabled),
+  .btn-ghost-inv:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
 }
 .btn:active:not(:disabled),
 .btn-primary:active:not(:disabled),
 .btn-ghost:active:not(:disabled),
 .btn-primary-inv:active:not(:disabled),
 .btn-ghost-inv:active:not(:disabled) {
-  transform: translateY(0);
+  transform: scale(0.97);
+}
+
+@media (pointer: coarse) {
+  .btn,
+  .btn-primary,
+  .btn-ghost,
+  .btn-primary-inv,
+  .btn-ghost-inv {
+    min-height: 44px;
+  }
 }
 
 .btn-primary {
@@ -313,76 +323,64 @@ body {
       it's actually the interactive surface (many of these cards
       wrap a link or sit above a button). ─────────────────────── */
 .card-lift {
-  transition: border-color 0.3s var(--ease-out-quint),
-              transform 0.3s var(--ease-out-quint);
-}
-.card-lift:hover {
-  border-color: var(--color-signal);
-  transform: translateY(-2px);
+  transition: border-color 0.2s var(--ease-out-quint),
+              transform 0.2s var(--ease-out-quint);
+  will-change: transform;
 }
 .card-lift-inv {
-  transition: border-color 0.3s var(--ease-out-quint),
-              transform 0.3s var(--ease-out-quint);
+  transition: border-color 0.2s var(--ease-out-quint),
+              transform 0.2s var(--ease-out-quint);
+  will-change: transform;
 }
-.card-lift-inv:hover {
-  border-color: var(--color-signal-bright);
-  transform: translateY(-2px);
-}
-
-/* ── Tile hover. For borderless mosaic-grid cells (stat tiles, budget
-      tiles) sharing hairlines via gap-px + bg-rule — card-lift's
-      translateY would misalign those shared lines, so this shifts
-      background and accent colour only. ─────────────────────────── */
 .tile-hover {
-  transition: background-color 0.3s var(--ease-out-quint);
-}
-.tile-hover:hover {
-  background-color: var(--color-paper-sunk);
+  transition: background-color 0.2s var(--ease-out-quint);
 }
 .tile-hover .tile-hover-accent {
-  transition: color 0.3s var(--ease-out-quint);
+  transition: color 0.2s var(--ease-out-quint);
 }
-.tile-hover:hover .tile-hover-accent {
-  color: var(--color-signal);
-}
-
-/* ── Row hover. Plain list rows (no border of their own, just a shared
-      bottom rule) that should still signal they carry information worth
-      pausing on — a quiet background tint, nothing structural. ────── */
 .row-hover {
-  transition: background-color 0.3s var(--ease-out-quint);
+  transition: background-color 0.2s var(--ease-out-quint);
 }
-.row-hover:hover {
-  background-color: var(--color-paper-sunk);
-}
-
-/* ── Photo hover. The site's portrait photography ships desaturated by
-      default (see About.tsx / Home.tsx); hovering brings it to colour,
-      the classic editorial gesture of a photo "waking up" under
-      attention rather than a static ID-card treatment. ────────────── */
 .photo-hover {
-  transition: filter 0.5s var(--ease-out-quint);
-}
-.photo-hover:hover {
-  filter: grayscale(0);
+  transition: filter 0.35s var(--ease-out-quint);
 }
 
-/* ── Pop-in. For content that replaces itself on state change rather
-      than scrolling into view — a form's success state, a booking
-      confirmation — where Reveal's IntersectionObserver would find the
-      element already in the viewport and skip straight to "shown",
-      producing no visible transition at all. Plays once on mount. ─── */
+@media (hover: hover) {
+  .card-lift:hover {
+    border-color: var(--color-signal);
+    transform: translateY(-2px);
+  }
+  .card-lift-inv:hover {
+    border-color: var(--color-signal-bright);
+    transform: translateY(-2px);
+  }
+  .tile-hover:hover {
+    background-color: var(--color-paper-sunk);
+  }
+  .tile-hover:hover .tile-hover-accent {
+    color: var(--color-signal);
+  }
+  .row-hover:hover {
+    background-color: var(--color-paper-sunk);
+  }
+  .photo-hover:hover {
+    filter: grayscale(0);
+  }
+}
+
+/* ── Pop-in. Fast, non-zero scale entrance (0.96 -> 1) ─────────── */
 .pop-in {
-  animation: pop-in 0.45s var(--ease-out-quint) both;
+  animation: pop-in 0.24s var(--ease-out-quint) both;
+  will-change: transform, opacity;
 }
 @keyframes pop-in {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: scale(0.96) translateY(6px);
   }
   to {
     opacity: 1;
-    transform: none;
+    transform: scale(1) translateY(0);
   }
 }
 
@@ -738,8 +736,8 @@ body {
 .reveal-in {
   opacity: 1;
   transform: none;
-  transition: opacity 0.7s var(--ease-out-quint),
-              transform 0.7s var(--ease-out-quint);
+  transition: opacity 0.42s var(--ease-out-quint),
+              transform 0.42s var(--ease-out-quint);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -796,18 +794,25 @@ body {
     transform 0.22s var(--ease-out-quint);
 }
 
-.btn-hero-cta:hover {
-  background: linear-gradient(180deg, #1d1d1b 0%, var(--color-ink) 100%);
-  border-color: var(--color-ink);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 0 0 5px rgba(199, 7, 75, 0.22),
-    0 18px 38px -6px rgba(17, 17, 16, 0.36);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .btn-hero-cta:hover {
+    background: linear-gradient(180deg, #1d1d1b 0%, var(--color-ink) 100%);
+    border-color: var(--color-ink);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      0 0 0 5px rgba(199, 7, 75, 0.22),
+      0 18px 38px -6px rgba(17, 17, 16, 0.36);
+    transform: translateY(-2px);
+  }
+  .btn-hero-cta:hover .btn-hero-cta-badge {
+    background: var(--color-signal);
+    color: var(--color-paper);
+    transform: translateX(2px);
+  }
 }
 
 .btn-hero-cta:active {
-  transform: translateY(0);
+  transform: scale(0.97);
 }
 
 .btn-hero-cta-badge {
@@ -820,15 +825,9 @@ body {
   background: var(--color-ink);
   color: var(--color-paper);
   transition:
-    background-color 0.28s var(--ease-out-quint),
-    color 0.28s var(--ease-out-quint),
-    transform 0.28s var(--ease-out-quint);
-}
-
-.btn-hero-cta:hover .btn-hero-cta-badge {
-  background: var(--color-signal);
-  color: var(--color-paper);
-  transform: translateX(2px);
+    background-color 0.2s var(--ease-out-quint),
+    color 0.2s var(--ease-out-quint),
+    transform 0.2s var(--ease-out-quint);
 }
 
 /* Defer layout and paint of below-the-fold light sections until scrolled near */
