@@ -3062,12 +3062,13 @@ Please share delivery confirmation and payment link.
       }));
 
       try {
-        const auth = 'Basic ' + btoa('ck_0741a8c936d25f592b8c06ef190d3326e22df9e8:cs_a7be1223872322ef2b13536388696700cdc4782e');
-        const res = await fetch('https://even-cornflowerblue-alpaca-40.hostingersite.com/wp-json/wc/v3/orders', {
+        const ck = 'ck_0741a8c936d25f592b8c06ef190d3326e22df9e8';
+        const cs = 'cs_a7be1223872322ef2b13536388696700cdc4782e';
+        const res = await fetch(`https://even-cornflowerblue-alpaca-40.hostingersite.com/wp-json/wc/v3/orders?consumer_key=${ck}&consumer_secret=${cs}`, {
           method: 'POST',
+          credentials: 'omit',
           headers: {
-            'Content-Type': 'application/json',
-            'Authorization': auth
+            'Content-Type': 'application/json'
           },
           body: JSON.stringify({
             payment_method: 'razorpay',
