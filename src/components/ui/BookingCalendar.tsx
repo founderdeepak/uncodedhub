@@ -447,14 +447,14 @@ export function BookingCalendar({ host }: { host: Host }) {
                   onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1))}
                   disabled={atFirstMonth}
                   aria-label="Previous month"
-                  className="w-9 h-9 border border-rule-strong hover:border-ink disabled:opacity-30 disabled:hover:border-rule-strong transition-colors"
+                  className="w-11 h-11 sm:w-9 sm:h-9 border border-rule-strong hover:border-ink disabled:opacity-30 disabled:hover:border-rule-strong transition-colors active:scale-[0.97]"
                 >
                   ←
                 </button>
                 <button
                   onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))}
                   aria-label="Next month"
-                  className="w-9 h-9 border border-rule-strong hover:border-ink transition-colors"
+                  className="w-11 h-11 sm:w-9 sm:h-9 border border-rule-strong hover:border-ink transition-colors active:scale-[0.97]"
                 >
                   →
                 </button>
@@ -731,6 +731,7 @@ function BookingField({
         id={id}
         name={name}
         type={type}
+        autoComplete={name === 'name' ? 'name' : name === 'email' ? 'email' : name === 'phone' ? 'tel-national' : undefined}
         required={required}
         value={value}
         onChange={(e) => onChange(e.target.value)}

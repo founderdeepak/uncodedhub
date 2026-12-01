@@ -108,7 +108,7 @@ export function FloatingLeadMagnetBanner() {
         <button
           type="button"
           onClick={goToLeadMagnet}
-          className="bg-signal hover:bg-signal-bright text-paper font-sans font-medium text-xs py-2 px-4 rounded-full transition-colors shrink-0 shadow-sm cursor-pointer flex items-center gap-1"
+          className="bg-signal hover:bg-signal-bright text-paper font-sans font-medium text-xs py-2.5 px-4 rounded-full transition-colors shrink-0 shadow-sm cursor-pointer flex items-center gap-1 active:scale-[0.97]"
         >
           <span>Get Audit</span>
           <span className="hidden sm:inline">→</span>
@@ -118,7 +118,7 @@ export function FloatingLeadMagnetBanner() {
           type="button"
           onClick={dismiss}
           aria-label="Dismiss"
-          className="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white/70 hover:text-white transition-colors flex items-center justify-center shrink-0 cursor-pointer ml-0.5"
+          className="w-10 h-10 sm:w-8 sm:h-8 rounded-full bg-white/10 hover:bg-white/20 text-white/70 hover:text-white transition-colors flex items-center justify-center shrink-0 cursor-pointer ml-0.5 active:scale-[0.97]"
         >
           <IconClose className="w-3.5 h-3.5" />
         </button>

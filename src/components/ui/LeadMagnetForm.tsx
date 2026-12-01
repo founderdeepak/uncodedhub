@@ -142,6 +142,7 @@ export function LeadMagnetForm({ embedded }: LeadMagnetFormProps) {
             <input
               id="lm-first-name"
               type="text"
+              autoComplete="given-name"
               placeholder="e.g. Deepak"
               aria-label="First Name"
               value={firstName}
@@ -154,6 +155,7 @@ export function LeadMagnetForm({ embedded }: LeadMagnetFormProps) {
             <input
               id="lm-email"
               type="email"
+              autoComplete="email"
               placeholder="you@example.com"
               aria-label="Email Address"
               required
