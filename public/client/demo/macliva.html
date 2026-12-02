@@ -1885,7 +1885,7 @@
       position: relative;
       border-radius: 18px;
       overflow: hidden;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1 / 1;
       margin-bottom: 14px;
       background: var(--cream-soft);
     }
@@ -1893,6 +1893,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       transition: transform 0.35s ease;
     }
     .space-card:hover .space-img-wrap img {
@@ -2005,7 +2006,7 @@
       border-radius: 22px;
       padding: 28px 32px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 24px;
     }
     .help-item h5 {
@@ -2406,7 +2407,6 @@
         <li><a href="#hero" class="nav-link active">Home</a></li>
         <li><a href="#products" class="nav-link">Collection</a></li>
         <li><a href="#materials" class="nav-link">Materials</a></li>
-        <li><a href="#compare" class="nav-link">Size Guide</a></li>
         <li><a href="#faq" class="nav-link">FAQs</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
@@ -2430,7 +2430,7 @@
        3. HERO SECTION (FORMREST-INSPIRED FULLSCREEN SLIDER + PINNED PRODUCT)
        ========================================================================== -->
   <section class="hero-section" id="hero">
-    <img id="heroBgImg" src="assets/macliva/hero-lifestyle-staging.jpg?v=3" alt="Macliva Home Decor Living Console" class="hero-bg-img">
+    <img id="heroBgImg" src="assets/macliva/Product 1 Angle 4 Golden Buddha Console Still Life.png" alt="Macliva Home Decor Living Console" class="hero-bg-img">
     <div class="hero-scrim"></div>
     <div class="container">
       <div class="hero-content">
@@ -2652,11 +2652,6 @@
     <div class="container">
       <div class="help-bar-card">
         <div class="help-item">
-          <h5>A little clarity.</h5>
-          <p>See exact heights, widths &amp; weights side by side before choosing.</p>
-          <a href="#compare" class="editorial-link-pill">Compare sizes &rarr;</a>
-        </div>
-        <div class="help-item">
           <h5>Closer to the details.</h5>
           <p>Explore mineral resin casting, hand patinas, and transit foam boxes.</p>
           <a href="#materials" class="editorial-link-pill">Explore materials &rarr;</a>
@@ -2769,83 +2764,6 @@
               <span style="font-size: 12.5px; color: var(--text-muted);">₹2,199 &middot; 9" Study Desk</span>
             </div>
             <span class="space-arrow-btn" style="position: static; width: 30px; height: 30px; border: 1px solid var(--border-color);">&rarr;</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==========================================================================
-       5F. A CLEARER VIEW. A BETTER FIT. (INTERACTIVE SIZE COMPARISON TOOL)
-       ========================================================================== -->
-  <section class="compare-section" id="compare">
-    <div class="container">
-      <div class="compare-tool-card">
-        <div class="editorial-head" style="margin-bottom: 0;">
-          <div>
-            <span class="editorial-eyebrow">Size &amp; Space</span>
-            <h2 class="editorial-title">A clearer view.<br>A better fit.</h2>
-          </div>
-          <p style="font-size: 13.5px; color: var(--text-muted); max-width: 300px;">Compare any two Macliva pieces side-by-side to check shelf height, footprint, and weight before ordering.</p>
-        </div>
-
-        <div class="compare-grid">
-          <div class="compare-selectors">
-            <div class="compare-select-box">
-              <label for="comparePieceA">Piece A</label>
-              <select id="comparePieceA" onchange="updateCompareTool()">
-                <option value="bodhi-buddha" selected>Bodhi Tree Serenity Buddha (14" H)</option>
-                <option value="crescent-buddha">Crescent Moon Dhyana Buddha (11" H)</option>
-                <option value="dancing-couple">Eternal Embrace Dancing Couple (15" H)</option>
-                <option value="golden-owl">Nordic Textured Golden Owl (9" H)</option>
-                <option value="nordic-reindeer">Nordic Geometric Reindeer Pair (12" H)</option>
-                <option value="wine-holder">Art Deco Wine Bottle Holder (13.5" H)</option>
-              </select>
-            </div>
-
-            <div class="compare-select-box">
-              <label for="comparePieceB">Piece B</label>
-              <select id="comparePieceB" onchange="updateCompareTool()">
-                <option value="bodhi-buddha">Bodhi Tree Serenity Buddha (14" H)</option>
-                <option value="crescent-buddha" selected>Crescent Moon Dhyana Buddha (11" H)</option>
-                <option value="dancing-couple">Eternal Embrace Dancing Couple (15" H)</option>
-                <option value="golden-owl">Nordic Textured Golden Owl (9" H)</option>
-                <option value="nordic-reindeer">Nordic Geometric Reindeer Pair (12" H)</option>
-                <option value="wine-holder">Art Deco Wine Bottle Holder (13.5" H)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="compare-stage">
-            <div class="compare-bars">
-              <div class="compare-piece-col">
-                <div class="compare-rect" id="compareBoxA" style="height: 135px;">
-                  <img id="compareImgA" src="assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png" alt="Piece A">
-                </div>
-                <strong id="compareNameA" style="font-size: 12.5px; text-align: center;">Bodhi Buddha</strong>
-              </div>
-              <div class="compare-piece-col">
-                <div class="compare-rect" id="compareBoxB" style="height: 105px;">
-                  <img id="compareImgB" src="assets/macliva/Product 2 Angle 1 Ornate Buddha with Crescent Moon Arc.png" alt="Piece B">
-                </div>
-                <strong id="compareNameB" style="font-size: 12.5px; text-align: center;">Crescent Buddha</strong>
-              </div>
-            </div>
-
-            <div class="compare-stats-row">
-              <div class="compare-stat-box">
-                <strong id="compareHeightDiff">+3.0 in</strong>
-                <span>Height difference</span>
-              </div>
-              <div class="compare-stat-box">
-                <strong id="compareWeightA">2.10 kg</strong>
-                <span>Piece A weight</span>
-              </div>
-              <div class="compare-stat-box">
-                <strong id="compareWeightB">1.50 kg</strong>
-                <span>Piece B weight</span>
-              </div>
-            </div>
           </div>
         </div>
       </div>
@@ -3299,7 +3217,6 @@
             <h4>Explore</h4>
             <ul>
               <li><a href="#materials">Materials &amp; Patina</a></li>
-              <li><a href="#compare">Size Comparison</a></li>
               <li><a href="#styling">Placement by Room</a></li>
               <li><a href="#story">About Macliva</a></li>
             </ul>
@@ -4362,7 +4279,7 @@ Please share delivery confirmation and payment link.
         eyebrow: 'MACLIVA HOME DECOR',
         title: 'Inspired living.<br>Everyday.',
         subtitle: 'Beautiful, useful, and thoughtfully selected home decor crafted to make everyday spaces feel warm, calm, and contemporary.',
-        bg: 'assets/macliva/hero-lifestyle-staging.jpg?v=3',
+        bg: 'assets/macliva/Product 1 Angle 4 Golden Buddha Console Still Life.png',
         productId: 'bodhi-buddha',
         thumb: 'assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png',
         name: 'Bodhi Tree Buddha',
@@ -4372,7 +4289,7 @@ Please share delivery confirmation and payment link.
         eyebrow: 'SCULPTURAL PRESENCE',
         title: 'Make room for<br>a calmer corner.',
         subtitle: 'Solid cold-cast silhouettes finished with hand-applied bronze and metallic gold accents.',
-        bg: 'assets/macliva/room-living-console.jpg',
+        bg: 'assets/macliva/Product 3 Angle 2 Dancing Couple Sculpture in Warm Living Room.png',
         productId: 'dancing-couple',
         thumb: 'assets/macliva/Product 3 Angle 1 Golden Figures on Chic Stays Books.png',
         name: 'Dancing Couple Sculpture',
@@ -4382,7 +4299,7 @@ Please share delivery confirmation and payment link.
         eyebrow: 'SACRED SERENITY',
         title: 'Crafted to anchor<br>quiet spaces.',
         subtitle: 'Heavyweight tabletop accents packed in precision-molded foam gift boxes for safe India-wide delivery.',
-        bg: 'assets/macliva/room-meditation-alcove.jpg',
+        bg: 'assets/macliva/Product 2 Angle 4 Serene Buddha Meditation Vignette.png',
         productId: 'crescent-buddha',
         thumb: 'assets/macliva/Product 2 Angle 1 Ornate Buddha with Crescent Moon Arc.png',
         name: 'Crescent Moon Buddha',
@@ -4439,33 +4356,6 @@ Please share delivery confirmation and payment link.
       document.querySelectorAll('.together-item').forEach((item, i) => {
         item.classList.toggle('active', i === idx);
       });
-    }
-
-    const COMPARE_SPECS = {
-      'bodhi-buddha': { name: 'Bodhi Buddha', h: 14, wKg: '2.10 kg', img: 'assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png' },
-      'crescent-buddha': { name: 'Crescent Buddha', h: 11, wKg: '1.50 kg', img: 'assets/macliva/Product 2 Angle 1 Ornate Buddha with Crescent Moon Arc.png' },
-      'dancing-couple': { name: 'Dancing Couple', h: 15, wKg: '1.95 kg', img: 'assets/macliva/Product 3 Angle 1 Golden Figures on Chic Stays Books.png' },
-      'golden-owl': { name: 'Golden Owl', h: 9, wKg: '1.30 kg', img: 'assets/macliva/Product 4 Angle 1 Opulent Golden Owl Still Life.png' },
-      'nordic-reindeer': { name: 'Reindeer Pair', h: 12, wKg: '1.65 kg', img: 'assets/macliva/Product 5 Angle 1 Elegant Gold-Accented Deer Vignette.png' },
-      'wine-holder': { name: 'Wine Holder', h: 13.5, wKg: '1.40 kg', img: 'assets/macliva/Product 6 Angle 1 Teal Gown Wine Bottle Holder.png' }
-    };
-
-    function updateCompareTool() {
-      const idA = document.getElementById('comparePieceA').value;
-      const idB = document.getElementById('comparePieceB').value;
-      const a = COMPARE_SPECS[idA];
-      const b = COMPARE_SPECS[idB];
-      if (!a || !b) return;
-      document.getElementById('compareImgA').src = a.img;
-      document.getElementById('compareImgB').src = b.img;
-      document.getElementById('compareNameA').innerText = a.name + ' (' + a.h + '")';
-      document.getElementById('compareNameB').innerText = b.name + ' (' + b.h + '")';
-      document.getElementById('compareBoxA').style.height = Math.round(70 + (a.h / 15) * 75) + 'px';
-      document.getElementById('compareBoxB').style.height = Math.round(70 + (b.h / 15) * 75) + 'px';
-      const diff = (a.h - b.h).toFixed(1);
-      document.getElementById('compareHeightDiff').innerText = (diff > 0 ? '+' : '') + diff + ' in';
-      document.getElementById('compareWeightA').innerText = a.wKg;
-      document.getElementById('compareWeightB').innerText = b.wKg;
     }
 
     function toggleSplitFaq(el) {
