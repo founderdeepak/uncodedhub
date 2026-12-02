@@ -559,8 +559,8 @@
 
     @media (max-width: 520px) {
       .products-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
       }
     }
 
@@ -1498,9 +1498,89 @@
         grid-template-columns: 1fr !important;
       }
 
+      .container {
+        padding: 0 12px !important;
+      }
+
       .products-grid {
-        grid-template-columns: 1fr !important;
-        gap: 24px !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+      }
+
+      .product-media-wrap {
+        aspect-ratio: 1 / 1.05;
+      }
+
+      .product-img {
+        height: 100% !important;
+      }
+
+      .product-body {
+        padding: 10px 10px 12px !important;
+      }
+
+      .product-category {
+        font-size: 9.5px !important;
+        margin-bottom: 3px !important;
+      }
+
+      .product-title {
+        font-size: 13px !important;
+        line-height: 1.3 !important;
+        margin-bottom: 4px !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .product-spec-row {
+        font-size: 10.5px !important;
+        margin-bottom: 6px !important;
+        gap: 4px !important;
+      }
+
+      .product-price-row {
+        gap: 6px !important;
+        margin-bottom: 10px !important;
+      }
+
+      .current-price {
+        font-size: 16px !important;
+      }
+
+      .original-price {
+        font-size: 11px !important;
+      }
+
+      .save-tag {
+        display: none !important;
+      }
+
+      .product-actions-grid {
+        grid-template-columns: 1fr auto !important;
+        gap: 6px !important;
+      }
+
+      .btn-add-bag {
+        padding: 8px 6px !important;
+        font-size: 11.5px !important;
+        min-height: 36px !important;
+      }
+
+      .btn-wa-order {
+        padding: 8px 8px !important;
+        min-height: 36px !important;
+      }
+
+      .quick-view-btn {
+        font-size: 10px !important;
+        padding: 5px 8px !important;
+      }
+
+      .badge-pill {
+        font-size: 9px !important;
+        padding: 2px 6px !important;
       }
 
       .footer-grid {
@@ -1782,7 +1862,7 @@
         <img src="assets/macliva/storefront-mockup.png" alt="Macliva Boutique Storefront" class="mockup-card-img">
         <img src="assets/macliva/tote-mockup.png" alt="Macliva Organic Cotton Tote" class="mockup-card-img">
         <img src="assets/macliva/hangtag-mockup.png" alt="Macliva Luxury Hangtags" class="mockup-card-img">
-        <img src="assets/macliva/product-bodhi-buddha.jpg" alt="Artisan Bodhi Tree" class="mockup-card-img">
+        <img src="assets/macliva/client-bodhi-buddha.jpg" alt="Artisan Bodhi Tree" class="mockup-card-img">
       </div>
 
       <div class="story-content">
@@ -2185,375 +2265,103 @@
     "id": "bodhi-buddha",
     "category": "spiritual",
     "categoryLabel": "Spiritual & Sacred",
-    "title": "The Bodhi Serenity Buddha Idol",
+    "title": "Bodhi Tree Serenity Buddha Idol",
     "price": 2799,
     "originalPrice": 3799,
     "discount": "Save 26%",
     "badge": "Bestseller",
-    "image": "assets/macliva/product-bodhi-buddha.jpg",
-    "material": "High-Density Cold Cast Resin & Brass Inlay",
+    "image": "assets/macliva/client-bodhi-buddha.jpg",
+    "material": "High-Density Cold Cast Resin & Antique Gold Finish",
     "dimensions": "14\" H × 10\" W × 6\" D (35 × 25 × 15 cm)",
     "weight": "2.10 kg (Solid Weighted)",
-    "finish": "Antique Sage Olive with 24K Gilt Highlights",
+    "finish": "Antique Gold Canopy with Teal & Burgundy Draped Robe",
     "room": "Meditation Sanctuary & Entry Console",
-    "description": "Intricately sculpted under the radiating Bodhi tree canopy, featuring hand-applied antique sage patination and genuine gilt leaf accents. Cast with solid density to anchor living consoles and prayer alcoves with serene presence."
+    "description": "Intricately sculpted Buddha seated beneath a golden Bodhi tree canopy, hand-finished in rich antique gold with deep teal and burgundy robe detailing."
   },
   {
     "id": "crescent-buddha",
     "category": "spiritual",
     "categoryLabel": "Spiritual & Sacred",
-    "title": "The Crescent Dhyana Moon Buddha",
-    "price": 2199,
-    "originalPrice": 2999,
-    "discount": "Save 27%",
-    "badge": "Staff Pick",
-    "image": "assets/macliva/product-crescent-buddha.jpg",
-    "material": "Sand-Cast Stone Resin & Cobalt Inlay",
-    "dimensions": "11\" H × 7.5\" W × 4.5\" D (28 × 19 × 11 cm)",
-    "weight": "1.40 kg (Solid Core)",
-    "finish": "Cobalt Blue Mosaic Robe with Warm Sand Plinth",
-    "room": "Foyer Entrance & Reading Alcove",
-    "description": "A tranquil Buddha resting in meditative blessing upon an open palm, framed by a crescent moon adorned with vibrant celestial blue mosaic dot-work against unglazed tactile stone."
-  },
-  {
-    "id": "cosmic-shiva",
-    "category": "spiritual",
-    "categoryLabel": "Spiritual & Sacred",
-    "title": "Meditating Cosmic Shiva in Deep Dhyana",
-    "price": 3499,
-    "originalPrice": 4699,
-    "discount": "Save 25%",
-    "badge": "Limited Edition",
-    "image": "assets/macliva/product-cosmic-shiva.jpg",
-    "material": "Heavy Cast Brass & Antique Bronze Alloy",
-    "dimensions": "12\" H × 9\" W × 5.5\" D (30 × 23 × 14 cm)",
-    "weight": "2.80 kg (Solid Heavyweight)",
-    "finish": "Matte Antique Verdigris Bronze",
-    "room": "Puja Mandir & Executive Study",
-    "description": "Sculpted in deep dhyana mudra with detailed crescent moon and flowing jata. Cast in heavyweight brass with an ancient verdigris bronze finish that matures with distinguished patina over generations."
-  },
-  {
-    "id": "ganesha-lotus",
-    "category": "spiritual",
-    "categoryLabel": "Spiritual & Sacred",
-    "title": "Minimalist Ganesha on Sunburst Lotus",
+    "title": "Crescent Moon Dhyana Buddha on Palm",
     "price": 2499,
     "originalPrice": 3299,
     "discount": "Save 24%",
-    "badge": "Festive Choice",
-    "image": "assets/macliva/product-ganesha-lotus.jpg",
-    "material": "Cold-Cast White Marble Dust & Brass Inlay",
-    "dimensions": "9\" H × 7\" W × 5\" D (23 × 18 × 13 cm)",
-    "weight": "1.60 kg (Solid Weighted)",
-    "finish": "Matte Ivory Alabaster with Champagne Gold Trim",
-    "room": "Foyer Entrance & Gifting Showcase",
-    "description": "A contemporary architectural abstraction of Lord Ganesha seated upon an open sunburst lotus petal. Crafted from pure Italian marble dust and polymer resin, offering silky tactile warmth and spiritual serenity."
-  },
-  {
-    "id": "blessing-mudra",
-    "category": "spiritual",
-    "categoryLabel": "Spiritual & Sacred",
-    "title": "Serene Bodhisattva Blessing Mudra Hand",
-    "price": 2199,
-    "originalPrice": 2899,
-    "discount": "Save 24%",
-    "badge": "New Arrival",
-    "image": "assets/macliva/product-blessing-mudra.jpg",
-    "material": "Cast Bronze Resin on Nero Granite Base",
-    "dimensions": "10\" H × 5\" W × 5\" D (25 × 13 × 13 cm)",
-    "weight": "1.80 kg (Granite Plinth)",
-    "finish": "Antiqued Verdigris with Gold Leaf Lotus Carving",
-    "room": "Console Tabletop & Study Bookshelf",
-    "description": "An iconic Abhayamudra blessing sculpture symbolizing courage, stillness, and protection. Mounted upon a solid beveled black granite block with felt-padded underside to protect fine wood furniture."
-  },
-  {
-    "id": "wine-holder",
-    "category": "tabletop",
-    "categoryLabel": "Tabletop & Bar",
-    "title": "The Parisian Haute Wine Cradle",
-    "price": 2499,
-    "originalPrice": 3499,
-    "discount": "Save 29%",
-    "badge": "Trending",
-    "image": "assets/macliva/product-wine-holder.jpg",
-    "material": "Structural Polymer Resin & Counterbalance Base",
-    "dimensions": "13\" H × 7\" W × 6\" D (33 × 18 × 15 cm)",
-    "weight": "1.60 kg (Engineered Balance)",
-    "finish": "Sage Olive Velvet Gown & Brushed Champagne Gold",
-    "room": "Dining Credenza & Home Bar",
-    "description": "An evocative sculptural centerpiece engineered with physics-calculated counterbalance to hold standard 750ml wine and champagne bottles securely. Blends Parisian haute couture drapery with functional tabletop display."
-  },
-  {
-    "id": "honeycomb-wine",
-    "category": "tabletop",
-    "categoryLabel": "Tabletop & Bar",
-    "title": "Nordic Geometric Honeycomb Wine Display",
-    "price": 3299,
-    "originalPrice": 4299,
-    "discount": "Save 23%",
-    "badge": "Architectural",
-    "image": "assets/macliva/product-honeycomb-wine.jpg",
-    "material": "Heavy-Gauge Brushed Stainless Steel",
-    "dimensions": "14\" H × 15\" W × 7\" D (36 × 38 × 18 cm)",
-    "weight": "2.40 kg (Holds 6 Bottles)",
-    "finish": "Brushed Champagne Gilt Luster",
-    "room": "Home Bar & Kitchen Island",
-    "description": "Sculptural hexagonal cellular architecture that cradles six bottles horizontally to maintain cork moisture. Features seamless laser-welded joints and warm brushed metallic sheen."
-  },
-  {
-    "id": "horn-decanter",
-    "category": "tabletop",
-    "categoryLabel": "Tabletop & Bar",
-    "title": "Artisan Gilded Horn Decanter Stand",
-    "price": 2899,
-    "originalPrice": 3899,
-    "discount": "Save 26%",
-    "badge": "Luxury Bar",
-    "image": "assets/macliva/product-horn-decanter.jpg",
-    "material": "Solid Forged Brass & Oiled Walnut Base",
-    "dimensions": "11\" H × 9\" W × 5\" D (28 × 23 × 13 cm)",
-    "weight": "1.90 kg (Heavy Brass)",
-    "finish": "Polished Brass with Natural Grain Walnut",
-    "room": "Executive Bar & Gentlemen's Lounge",
-    "description": "Inspired by classical horn contours, this stand safely cradles crystal decanters or premium spirits bottles as a stately bar focal point. The solid oiled walnut base prevents tabletop scratches."
-  },
-  {
-    "id": "marble-coasters",
-    "category": "tabletop",
-    "categoryLabel": "Tabletop & Bar",
-    "title": "Hexagonal Forest Green Italian Marble Coasters",
-    "price": 2299,
-    "originalPrice": 2999,
-    "discount": "Save 23%",
-    "badge": "Set of 6",
-    "image": "assets/macliva/product-marble-coasters.jpg",
-    "material": "Verde Alpi Natural Marble & Brass Trim",
-    "dimensions": "4.5\" Diameter each (11.5 cm)",
-    "weight": "1.50 kg (Total Set with Brass Caddy)",
-    "finish": "Honed Matte Silk Finish with Solid Velvet Underlays",
-    "room": "Coffee Table & Entertaining Lounge",
-    "description": "Crafted from authentic Verde Alpi green marble with hand-inlaid brass line borders. Each coaster has a protective full-coverage velvet base and nests inside a custom matching brass caddy."
-  },
-  {
-    "id": "amber-hurricane",
-    "category": "tabletop",
-    "categoryLabel": "Tabletop & Bar",
-    "title": "Aura Brass & Fluted Amber Glass Candle Hurricane",
-    "price": 2699,
-    "originalPrice": 3499,
-    "discount": "Save 23%",
-    "badge": "Ambient Lighting",
-    "image": "assets/macliva/product-amber-hurricane.jpg",
-    "material": "Heavy Spun Brass & Optic Borosilicate Glass",
-    "dimensions": "12\" H × 6\" Diameter (30 × 15 cm)",
-    "weight": "1.70 kg",
-    "finish": "Warm Brushed Brass with Ribbed Amber Glass",
-    "room": "Dining Table & Living Hearth",
-    "description": "Cast in heavy-gauge spun brass with removable ribbed optic amber glass that diffuses pillar candlelight into soft rhythmic ripples across dining surfaces."
+    "badge": "Staff Pick",
+    "image": "assets/macliva/client-crescent-buddha.jpg",
+    "material": "Cold-Cast Stone Resin & Hand-Painted Mosaic",
+    "dimensions": "11\" H × 7.5\" W × 4.5\" D (28 × 19 × 11 cm)",
+    "weight": "1.50 kg (Solid Core)",
+    "finish": "Matte Obsidian Black with Cobalt Mosaic Crescent",
+    "room": "Foyer Entrance & Reading Alcove",
+    "description": "Meditating Buddha resting serenely in an open matte black palm framed by an ornate cobalt-blue and gold mosaic crescent moon."
   },
   {
     "id": "dancing-couple",
     "category": "abstract",
     "categoryLabel": "Modern Abstract",
-    "title": "The Eternal Embrace Kinetic Couple",
+    "title": "Eternal Embrace Dancing Couple Sculpture",
     "price": 3199,
-    "originalPrice": 4399,
-    "discount": "Save 27%",
-    "badge": "Collector's Choice",
-    "image": "assets/macliva/product-dancing-couple.jpg",
-    "material": "High-Density Structural Resin & Cold Steel Core",
-    "dimensions": "15.5\" H × 8.0\" W × 5.0\" D (39 × 20 × 13 cm)",
-    "weight": "1.95 kg (Solid Weighted Plinth)",
-    "finish": "Matte Charcoal Slate & Molten Gold Swirl",
-    "room": "Living Room Console & Master Suite",
-    "description": "Fluid dynamic contours representing eternal partnership and emotional balance. Hand-finished with stark dual-tone contrast between raw charcoal texture and reflective molten gilt curves."
-  },
-  {
-    "id": "infinity-loop",
-    "category": "abstract",
-    "categoryLabel": "Modern Abstract",
-    "title": "The Endless Ribbon Bronze Infinity Loop",
-    "price": 3899,
-    "originalPrice": 5199,
-    "discount": "Save 25%",
-    "badge": "Statement Piece",
-    "image": "assets/macliva/product-infinity-loop.jpg",
-    "material": "Lost-Wax Cast Bronze on Black Travertine",
-    "dimensions": "14\" H × 12\" W × 6\" D (35 × 30 × 15 cm)",
-    "weight": "2.60 kg (Heavy Travertine Base)",
-    "finish": "Brushed Satin Bronze with Raw Travertine Base",
-    "room": "Living Room Foyer & Architectural Pedestal",
-    "description": "A continuous Mobius ribbon that appears to defy gravity as viewing angles shift. Cast in authentic bronze alloy mounted upon a chiseled slab of natural unpolished black travertine."
-  },
-  {
-    "id": "minimalist-thinker",
-    "category": "abstract",
-    "categoryLabel": "Modern Abstract",
-    "title": "Solitude: Minimalist Thinker Silhouette",
-    "price": 2599,
-    "originalPrice": 3499,
+    "originalPrice": 4299,
     "discount": "Save 26%",
-    "badge": "Nordic Minimal",
-    "image": "assets/macliva/product-minimalist-thinker.jpg",
-    "material": "Coarse Sandstone Mineral Resin",
-    "dimensions": "12\" H × 6\" W × 4.5\" D (30 × 15 × 11 cm)",
-    "weight": "1.50 kg",
-    "finish": "Warm Sandstone Texture with Gilt Brow Line",
-    "room": "Home Library & Executive Workstation",
-    "description": "A modern Scandinavian reduction of Rodin's contemplative pose. Stripped of anatomical excess, focusing purely on architectural lines and contemplative posture."
-  },
-  {
-    "id": "balance-monolith",
-    "category": "abstract",
-    "categoryLabel": "Modern Abstract",
-    "title": "Harmony Balance Spheres & Arch Monolith",
-    "price": 3499,
-    "originalPrice": 4599,
-    "discount": "Save 24%",
-    "badge": "Editorial Modern",
-    "image": "assets/macliva/product-balance-monolith.jpg",
-    "material": "Solid Brass Spheres & Terracotta Composite",
-    "dimensions": "13\" H × 8\" W × 4\" D (33 × 20 × 10 cm)",
-    "weight": "2.20 kg",
-    "finish": "Satin Brass Sphere with Raw Warm Terracotta Arch",
-    "room": "Modern Fireplace Mantel & Console Shelf",
-    "description": "Geometric interplay between a perfect cantilevered brushed brass sphere and an open terracotta arch. Celebrates architectural equilibrium and calm spatial tension."
-  },
-  {
-    "id": "embrace-torso",
-    "category": "abstract",
-    "categoryLabel": "Modern Abstract",
-    "title": "The Embrace: Interlocking Dual Torso Sculpture",
-    "price": 2999,
-    "originalPrice": 3999,
-    "discount": "Save 25%",
-    "badge": "Sensual Minimal",
-    "image": "assets/macliva/product-embrace-torso.jpg",
-    "material": "Polymer Marble Stone with Satin Seal",
-    "dimensions": "11.5\" H × 7.5\" W × 5\" D (29 × 19 × 13 cm)",
-    "weight": "1.80 kg",
-    "finish": "Matte Warm Cream Ceramic Feel",
-    "room": "Master Suite & Intimate Salon",
-    "description": "Interlocking abstract torsos flowing seamlessly into a single unified sculpture. Tactile matte silk finish that catches natural window light with subtle shadows."
+    "badge": "Collector's Choice",
+    "image": "assets/macliva/client-dancing-couple.jpg",
+    "material": "High-Density Structural Resin on Weighted Plinth",
+    "dimensions": "15\" H × 8.5\" W × 5\" D (38 × 21 × 13 cm)",
+    "weight": "1.95 kg (Solid Weighted)",
+    "finish": "Matte Charcoal Black with Brushed Gold Accents",
+    "room": "Living Room Console & Coffee Table",
+    "description": "Fluid sculptural silhouette of a dancing couple crafted in matte charcoal black with warm brushed gold heads, anchored on a solid plinth."
   },
   {
     "id": "golden-owl",
     "category": "nordic",
-    "categoryLabel": "Scandinavian Animals",
-    "title": "The Nordic Nocturne Golden Owl",
-    "price": 2299,
-    "originalPrice": 3199,
-    "discount": "Save 28%",
-    "badge": "Symbol of Wisdom",
-    "image": "assets/macliva/product-golden-owl.jpg",
+    "categoryLabel": "Tabletop Accents",
+    "title": "Nordic Textured Golden Owl Figurine",
+    "price": 2199,
+    "originalPrice": 2899,
+    "discount": "Save 24%",
+    "badge": "Bestseller",
+    "image": "assets/macliva/client-golden-owl.jpg",
     "material": "Cold Cast Composite Polyresin",
     "dimensions": "9\" H × 5.5\" W × 5\" D (23 × 14 × 13 cm)",
     "weight": "1.30 kg (Solid Core)",
-    "finish": "Chiseled Faceted Antique Gold Texture",
+    "finish": "Hand-Dotted Textured Antique Gold",
     "room": "Study Desk & Bookshelf Accent",
-    "description": "Featuring chiseled geometric facets that play with indoor ambient lighting. Symbolizes discernment, focus, and quiet wisdom with a substantial solid-cast weight."
+    "description": "Compact textured golden owl figurine with detailed dotted plumage and glossy expressive eyes, weighted cleanly for study desks and shelves."
   },
   {
     "id": "nordic-reindeer",
     "category": "nordic",
-    "categoryLabel": "Scandinavian Animals",
+    "categoryLabel": "Tabletop Accents",
     "title": "Geometric Origami Reindeer Duo on Mirrored Tray",
     "price": 3899,
-    "originalPrice": 5299,
-    "discount": "Save 26%",
-    "badge": "Complete 3-Pc Set",
-    "image": "assets/macliva/product-nordic-reindeer.jpg",
-    "material": "Polyresin Low-Poly Duo with Beveled Brass Tray",
+    "originalPrice": 5199,
+    "discount": "Save 25%",
+    "badge": "Complete Set",
+    "image": "assets/macliva/client-nordic-reindeer.jpg",
+    "material": "Low-Poly Matte Resin with Brass Mirrored Tray",
     "dimensions": "Stag: 13\" H; Doe: 9\" H; Tray: 16\" × 8\"",
     "weight": "2.40 kg (Set Total)",
-    "finish": "Matte Nordic Cream & Polished Gilt Antlers",
+    "finish": "Matte Alabaster White with Brushed Gold Antlers",
     "room": "Dining Buffet & Living Room Centerpiece",
-    "description": "Low-poly origami contours capturing an elegant stag and seated doe upon a beveled mirror tray with brushed brass trim. Brings serene Nordic forest majesty to festive tables."
+    "description": "Standing stag and seated doe in crisp matte white faceted geometry with gold antlers, paired on a circular brass-rimmed mirrored display tray."
   },
   {
-    "id": "nordic-crane",
-    "category": "nordic",
-    "categoryLabel": "Scandinavian Animals",
-    "title": "Nordic Minimalist Ceramic Crane in Rest",
-    "price": 2399,
-    "originalPrice": 3099,
-    "discount": "Save 23%",
-    "badge": "Zen Garden",
-    "image": "assets/macliva/product-nordic-crane.jpg",
-    "material": "High-Fired Porcelain Ceramic & Gold Leaf Beak",
-    "dimensions": "13\" H × 4.5\" W × 4.5\" D (33 × 11 × 11 cm)",
-    "weight": "1.20 kg",
-    "finish": "Eggshell White Satin with 24K Gold Leaf Details",
-    "room": "Window Sill & Bathroom Vanity Sanctuary",
-    "description": "A slender minimalist Japanese crane rendered in graceful arched lines. The unglazed matte porcelain body contrasts with a hand-gilded beak tip."
-  },
-  {
-    "id": "stride-panther",
-    "category": "nordic",
-    "categoryLabel": "Scandinavian Animals",
-    "title": "Panther in Stride: Sleek Modernist Feline",
-    "price": 3799,
-    "originalPrice": 4999,
-    "discount": "Save 24%",
-    "badge": "Executive Power",
-    "image": "assets/macliva/product-stride-panther.jpg",
-    "material": "High-Density Cast Resin on Weighted Core",
-    "dimensions": "7.5\" H × 17\" L × 5\" D (19 × 43 × 13 cm)",
-    "weight": "2.50 kg (Substantial Length)",
-    "finish": "Matte Obsidian Black with Polished Gilt Collar",
-    "room": "Executive Credenza & Low Media Console",
-    "description": "Low, predatory, and impeccably streamlined. Stretching 43 cm in length with muscular geometric facets that project power and disciplined poise in modern interiors."
-  },
-  {
-    "id": "polar-bear",
-    "category": "nordic",
-    "categoryLabel": "Scandinavian Animals",
-    "title": "Arctic Polar Bear & Cub on Floating Iceberg",
-    "price": 2899,
-    "originalPrice": 3799,
-    "discount": "Save 24%",
-    "badge": "Heartfelt Gift",
-    "image": "assets/macliva/product-polar-bear.jpg",
-    "material": "Frosted Crystal Glass & Crushed Marble Resin",
-    "dimensions": "8\" H × 10\" W × 6\" D (20 × 25 × 15 cm)",
-    "weight": "2.10 kg",
-    "finish": "Translucent Ice Texture with Pure Alabaster White",
-    "room": "Nursery Corner & Living Room Bookshelf",
-    "description": "Captures maternal protective warmth in the icy wild. The translucent frosted crystal base mimics northern sea ice beneath solid marble-resin bear figures."
-  },
-  {
-    "id": "donut-vase",
-    "category": "vases",
-    "categoryLabel": "Vases & Vessels",
-    "title": "Wabi-Sabi Fluted Nordic Donut Vase",
-    "price": 2499,
-    "originalPrice": 3299,
-    "discount": "Save 24%",
-    "badge": "Modern Ceramic",
-    "image": "assets/macliva/product-donut-vase.jpg",
-    "material": "Coarse Sandstone Stoneware Ceramic",
-    "dimensions": "10\" H × 9\" W × 3.5\" D (25 × 23 × 9 cm)",
-    "weight": "1.60 kg (Watertight Glazed Interior)",
-    "finish": "Raw Warm Sandstone Exterior with Soft Fluting",
-    "room": "Coffee Table & Entry Foyer Pedestal",
-    "description": "Circular donut geometry with an open center that frames the space behind it. Features a watertight interior glaze for fresh botanicals or dried pampas plumes."
-  },
-  {
-    "id": "ribbed-amphora",
-    "category": "vases",
-    "categoryLabel": "Vases & Vessels",
-    "title": "Architectural Gilt Ribbed Amphora Urn",
-    "price": 3699,
-    "originalPrice": 4899,
+    "id": "wine-holder",
+    "category": "tabletop",
+    "categoryLabel": "Tabletop & Bar",
+    "title": "Haute Couture Lady Wine Bottle Holder",
+    "price": 2699,
+    "originalPrice": 3599,
     "discount": "Save 25%",
-    "badge": "Grand Scale",
-    "image": "assets/macliva/product-ribbed-amphora.jpg",
-    "material": "Double-Fired Ceramic with Cast Brass Handles",
-    "dimensions": "16\" H × 8\" W × 8\" D (40 × 20 × 20 cm)",
-    "weight": "2.70 kg",
-    "finish": "Sage Olive Earth Glaze with 24K Leaf Rim & Brass Handles",
-    "room": "Dining Console & Floor Display Corner",
-    "description": "Classical Mediterranean proportions scaled for contemporary Indian luxury villas. Double loop forged brass handles and hand-applied gilt rim framing deep olive ribbed glazing."
+    "badge": "Trending",
+    "image": "assets/macliva/client-wine-holder.jpg",
+    "material": "Structural Polymer Resin & Counterbalance Base",
+    "dimensions": "13\" H × 7\" W × 6\" D (33 × 18 × 15 cm)",
+    "weight": "1.65 kg (Engineered Balance)",
+    "finish": "Deep Cobalt & Antique Gold Draped Gown",
+    "room": "Dining Credenza & Home Bar",
+    "description": "Sculptural lady figurine in a deep blue and gold draped gown holding a hand fan, engineered to cradle standard 750ml wine bottles securely."
   }
 ];
 
@@ -2886,37 +2694,12 @@
       // Populate 4 Dynamic Angles in Gallery
       const angleGallery = document.getElementById('modalAngleGallery');
       const baseImg = p.image + '?v=2';
-      const CUSTOM_ANGLES = {
-        'bodhi-buddha': [
-          { name: 'Angle 1: Front Studio View', img: 'assets/macliva/product-bodhi-buddha.jpg?v=2' },
-          { name: 'Angle 2: 45° Perspective', img: 'assets/macliva/product-bodhi-buddha-angle2.jpg?v=2' },
-          { name: 'Angle 3: Material Texture Close-Up', img: 'assets/macliva/product-bodhi-buddha-angle3.jpg?v=2' },
-          { name: 'Angle 4: In-Room Living Staging', img: 'assets/macliva/product-bodhi-buddha-angle4.jpg?v=2' }
-        ],
-        'crescent-buddha': [
-          { name: 'Angle 1: Front Studio View', img: 'assets/macliva/product-crescent-buddha.jpg?v=2' },
-          { name: 'Angle 2: 45° Perspective', img: 'assets/macliva/product-crescent-buddha-angle2.jpg?v=2' },
-          { name: 'Angle 3: Material Texture Close-Up', img: 'assets/macliva/product-crescent-buddha-angle3.jpg?v=2' },
-          { name: 'Angle 4: In-Room Living Staging', img: 'assets/macliva/product-crescent-buddha-angle4.jpg?v=2' }
-        ],
-        'cosmic-shiva': [
-          { name: 'Angle 1: Front Studio View', img: 'assets/macliva/product-cosmic-shiva.jpg?v=2' },
-          { name: 'Angle 2: 45° Perspective', img: 'assets/macliva/product-cosmic-shiva-angle2.jpg?v=2' },
-          { name: 'Angle 3: Material Texture Close-Up', img: 'assets/macliva/product-cosmic-shiva-angle3.jpg?v=2' },
-          { name: 'Angle 4: In-Room Living Staging', img: 'assets/macliva/product-cosmic-shiva-angle4.jpg?v=2' }
-        ],
-        'ganesha-lotus': [
-          { name: 'Angle 1: Front Studio View', img: 'assets/macliva/product-ganesha-lotus.jpg?v=2' },
-          { name: 'Angle 2: 45° Perspective', img: 'assets/macliva/product-ganesha-lotus-angle2.jpg?v=2' },
-          { name: 'Angle 3: Material Texture Close-Up', img: 'assets/macliva/product-ganesha-lotus-angle3.jpg?v=2' },
-          { name: 'Angle 4: In-Room Living Staging', img: 'assets/macliva/product-ganesha-lotus-angle4.jpg?v=2' }
-        ]
-      };
+      const CUSTOM_ANGLES = {};
       const angles = CUSTOM_ANGLES[p.id] || [
         { name: 'Angle 1: Front Studio View', img: baseImg },
         { name: 'Angle 2: 45° Perspective', img: baseImg },
         { name: 'Angle 3: Material Texture Close-Up', img: baseImg },
-        { name: 'Angle 4: In-Room Living Staging', img: 'assets/macliva/hero-lifestyle-staging.jpg?v=2' }
+        { name: 'Angle 4: Room Scale View', img: baseImg }
       ];
 
       // Initialize Zoom Preview Pane Image
