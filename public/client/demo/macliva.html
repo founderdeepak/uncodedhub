@@ -13,29 +13,29 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/macliva/logo-dark.png">
 
-  <!-- Typography: Manrope (Editorial Display) + Instrument Sans (Clean Modern UI) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Typography: Clash Grotesk (Official Brandboard Font) -->
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600,700&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
-       MACLIVA BRAND SYSTEM & DESIGN TOKENS (FORMREST-ALIGNED EDITORIAL SYSTEM)
+       MACLIVA BRAND SYSTEM & DESIGN TOKENS (OFFICIAL BRANDBOOK PALETTE)
        ========================================================================== */
     :root {
-      --primary: #2D4233;          /* Deep Architectural Forest Sage */
-      --primary-dark: #1E2E23;     /* Deep Botanical Shade */
-      --primary-light: #5C7057;    /* Muted Sage Accent */
-      --primary-tint: #E9EFE8;     /* Pale Sage Wash */
-      --cream: #FAF8F5;            /* Warm Alabaster Canvas */
+      --primary: #5C7057;          /* Macliva Olive / Sage Green */
+      --primary-dark: #475843;     /* Deep Sage Hover */
+      --primary-light: #71866C;    /* Muted Sage Accent */
+      --primary-tint: #E6E7E8;     /* Soft Cool Grey Surface */
+      --cream: #FFFFFF;            /* Pure White Canvas */
       --cream-card: #FFFFFF;       /* Pure White Card Base */
-      --cream-soft: #EFEAE2;       /* Warm Sand Surface */
-      --sage-surface: #E5EAE2;     /* Soft Sage Comparison Surface */
-      --gold: #CB9C43;             /* Gilt Warm Accent */
-      --charcoal: #262824;         /* Deep Forest Black Text */
-      --text-muted: #5F665D;       /* Subtle Forest Body */
-      --border-color: rgba(38, 40, 36, 0.11);
-      --border-focus: rgba(45, 66, 51, 0.4);
+      --cream-soft: #E6E7E8;       /* Neutral Grey Surface */
+      --sage-surface: #E6E7E8;     /* Neutral Grey Comparison Surface */
+      --gold: #CB9C43;             /* Warm Gold Accent */
+      --cream-warm: #FDF3E6;       /* Soft Warm Cream Swatch Tint */
+      --charcoal: #232B22;         /* Deep Forest Ink */
+      --text-muted: #555C54;       /* Muted Charcoal Body */
+      --border-color: rgba(92, 112, 87, 0.18);
+      --border-focus: rgba(92, 112, 87, 0.45);
       --shadow-sm: 0 2px 8px rgba(35, 43, 34, 0.05);
       --shadow-md: 0 8px 24px rgba(35, 43, 34, 0.08);
       --shadow-lg: 0 16px 40px rgba(35, 43, 34, 0.14);
@@ -43,8 +43,8 @@
       --radius-md: 16px;
       --radius-lg: 24px;
       --radius-full: 9999px;
-      --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Clash Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Clash Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     *, *::before, *::after {
@@ -360,10 +360,10 @@
     }
 
     .hero-title {
-      font-size: 68px;
-      line-height: 1.03;
-      letter-spacing: -0.035em;
-      margin-bottom: 20px;
+      font-size: 56px;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
       font-weight: 600;
       color: #FFFFFF;
     }
@@ -1927,7 +1927,7 @@
       padding: 36px 0;
     }
     .spotlight-card {
-      background: #223528;
+      background: #5C7057;
       border-radius: 26px;
       padding: 48px;
       color: #FFFFFF;
@@ -2264,7 +2264,7 @@
     .floating-footer-wrap {
       position: relative;
       padding: 64px 0 36px;
-      background: #1E241E;
+      background: #5C7057;
       overflow: hidden;
     }
     .floating-footer-bg {
@@ -2273,12 +2273,12 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.32;
+      opacity: 0.22;
     }
     .floating-footer-card {
       position: relative;
       z-index: 2;
-      background: #F4F1EA;
+      background: #FFFFFF;
       border-radius: 26px;
       padding: 44px;
       color: var(--charcoal);
@@ -2434,14 +2434,14 @@
     <div class="hero-scrim"></div>
     <div class="container">
       <div class="hero-content">
-        <div class="hero-eyebrow" id="heroEyebrow">LIVING, WITH INTENTION</div>
+        <div class="hero-eyebrow" id="heroEyebrow">MACLIVA HOME DECOR</div>
 
         <h1 class="hero-title" id="heroTitle">
           Inspired living.<br>Everyday.
         </h1>
 
         <p class="hero-subtitle" id="heroSubtitle">
-          Thoughtfully selected home decor crafted in dense mineral stone composites, forged brass, and glazed ceramic.
+          Beautiful, useful, and thoughtfully selected home decor crafted to make everyday spaces feel warm, calm, and contemporary.
         </p>
 
         <div class="hero-actions">
@@ -2456,7 +2456,7 @@
     <div class="hero-bottom-bar">
       <div class="container hero-bottom-inner">
         <div class="hero-pinned-card" id="heroPinnedCard" onclick="openQuickModal(HERO_SLIDES[heroSlideIdx].productId)">
-          <img id="heroPinnedThumb" src="assets/macliva/client-bodhi-buddha.jpg" alt="Featured Piece" class="hero-pinned-thumb">
+          <img id="heroPinnedThumb" src="assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png" alt="Featured Piece" class="hero-pinned-thumb">
           <div class="hero-pinned-meta">
             <strong id="heroPinnedName">Bodhi Tree Buddha</strong>
             <span id="heroPinnedPrice">₹2,799 • 14" Console</span>
@@ -2466,7 +2466,7 @@
 
         <div class="hero-slide-controls">
           <button class="hero-slide-btn" onclick="stepHeroSlide(-1)" aria-label="Previous slide">&larr;</button>
-          <span id="heroSlideCounter">01 / 03</span>
+          <span id="heroSlideCounter" style="white-space: nowrap;">01 / 03</span>
           <button class="hero-slide-btn" onclick="stepHeroSlide(1)" aria-label="Next slide">&rarr;</button>
         </div>
       </div>
@@ -2523,7 +2523,7 @@
       <div class="spaces-grid">
         <div class="space-card" onclick="filterCatalog('spiritual', null); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
           <div class="space-img-wrap">
-            <img src="assets/macliva/client-bodhi-buddha.jpg" alt="Spiritual & Sacred Decor">
+            <img src="assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png" alt="Spiritual & Sacred Decor">
             <span class="space-arrow-btn">&nearr;</span>
           </div>
           <h4>Spiritual</h4>
@@ -2532,7 +2532,7 @@
 
         <div class="space-card" onclick="filterCatalog('sculptures', null); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
           <div class="space-img-wrap">
-            <img src="assets/macliva/client-dancing-couple.jpg" alt="Modern Abstract Sculptures">
+            <img src="assets/macliva/Product 3 Angle 1 Golden Figures on Chic Stays Books.png" alt="Modern Abstract Sculptures">
             <span class="space-arrow-btn">&nearr;</span>
           </div>
           <h4>Sculptures</h4>
@@ -2541,7 +2541,7 @@
 
         <div class="space-card" onclick="filterCatalog('tabletop', null); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
           <div class="space-img-wrap">
-            <img src="assets/macliva/client-golden-owl.jpg" alt="Tabletop Accents">
+            <img src="assets/macliva/Product 4 Angle 1 Opulent Golden Owl Still Life.png" alt="Tabletop Accents">
             <span class="space-arrow-btn">&nearr;</span>
           </div>
           <h4>Tabletop</h4>
@@ -2550,7 +2550,7 @@
 
         <div class="space-card" onclick="filterCatalog('barware', null); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
           <div class="space-img-wrap">
-            <img src="assets/macliva/client-wine-holder.jpg" alt="Hosting & Barware">
+            <img src="assets/macliva/Product 6 Angle 1 Teal Gown Wine Bottle Holder.png" alt="Hosting & Barware">
             <span class="space-arrow-btn">&nearr;</span>
           </div>
           <h4>Hosting</h4>
@@ -2639,7 +2639,7 @@
           </div>
         </div>
         <div class="spotlight-visual">
-          <img id="spotlightImg" src="assets/macliva/client-bodhi-buddha.jpg" alt="Bodhi Tree Serenity Buddha Spotlight">
+          <img id="spotlightImg" src="assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png" alt="Bodhi Tree Serenity Buddha Spotlight">
         </div>
       </div>
     </div>
@@ -2684,11 +2684,11 @@
 
       <div class="closer-look-grid">
         <div class="closer-visual-box">
-          <img id="closerLookImg" src="assets/macliva/client-bodhi-buddha.jpg" alt="Material & Finish Detail">
+          <img id="closerLookImg" src="assets/macliva/Product 1 Angle 3 Golden Buddha with Mosaic Robes.png" alt="Material & Finish Detail">
         </div>
 
         <div class="material-accordion-list">
-          <div class="material-acc-item active" onclick="selectMaterialAccordion(this, 'assets/macliva/client-bodhi-buddha.jpg')">
+          <div class="material-acc-item active" onclick="selectMaterialAccordion(this, 'assets/macliva/Product 1 Angle 3 Golden Buddha with Mosaic Robes.png')">
             <div class="material-acc-head">
               <span>Cold-Cast Mineral Resin</span>
               <span>&minus;</span>
@@ -2745,7 +2745,7 @@
 
         <div class="together-list">
           <div class="together-item active" data-hotspot-idx="0" onclick="openQuickModal('bodhi-buddha')">
-            <img src="assets/macliva/client-bodhi-buddha.jpg" alt="Bodhi Tree Buddha">
+            <img src="assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png" alt="Bodhi Tree Buddha">
             <div style="flex: 1;">
               <strong style="display: block; font-size: 14px; color: var(--charcoal);">Bodhi Tree Serenity Buddha</strong>
               <span style="font-size: 12.5px; color: var(--text-muted);">₹2,799 &middot; 14" Console</span>
@@ -2754,7 +2754,7 @@
           </div>
 
           <div class="together-item" data-hotspot-idx="1" onclick="openQuickModal('dancing-couple')">
-            <img src="assets/macliva/client-dancing-couple.jpg" alt="Eternal Embrace Dancing Couple">
+            <img src="assets/macliva/Product 3 Angle 1 Golden Figures on Chic Stays Books.png" alt="Eternal Embrace Dancing Couple">
             <div style="flex: 1;">
               <strong style="display: block; font-size: 14px; color: var(--charcoal);">Eternal Embrace Dancing Couple</strong>
               <span style="font-size: 12.5px; color: var(--text-muted);">₹3,199 &middot; 15" Living Room</span>
@@ -2763,7 +2763,7 @@
           </div>
 
           <div class="together-item" data-hotspot-idx="2" onclick="openQuickModal('golden-owl')">
-            <img src="assets/macliva/client-golden-owl.jpg" alt="Nordic Textured Golden Owl">
+            <img src="assets/macliva/Product 4 Angle 1 Opulent Golden Owl Still Life.png" alt="Nordic Textured Golden Owl">
             <div style="flex: 1;">
               <strong style="display: block; font-size: 14px; color: var(--charcoal);">Nordic Textured Golden Owl</strong>
               <span style="font-size: 12.5px; color: var(--text-muted);">₹2,199 &middot; 9" Study Desk</span>
@@ -2820,13 +2820,13 @@
             <div class="compare-bars">
               <div class="compare-piece-col">
                 <div class="compare-rect" id="compareBoxA" style="height: 135px;">
-                  <img id="compareImgA" src="assets/macliva/client-bodhi-buddha.jpg" alt="Piece A">
+                  <img id="compareImgA" src="assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png" alt="Piece A">
                 </div>
                 <strong id="compareNameA" style="font-size: 12.5px; text-align: center;">Bodhi Buddha</strong>
               </div>
               <div class="compare-piece-col">
                 <div class="compare-rect" id="compareBoxB" style="height: 105px;">
-                  <img id="compareImgB" src="assets/macliva/client-crescent-buddha.jpg" alt="Piece B">
+                  <img id="compareImgB" src="assets/macliva/Product 2 Angle 1 Ornate Buddha with Crescent Moon Arc.png" alt="Piece B">
                 </div>
                 <strong id="compareNameB" style="font-size: 12.5px; text-align: center;">Crescent Buddha</strong>
               </div>
@@ -2887,7 +2887,7 @@
         <img src="assets/macliva/storefront-mockup.png" alt="Macliva Boutique Storefront" class="mockup-card-img">
         <img src="assets/macliva/tote-mockup.png" alt="Macliva Organic Cotton Tote" class="mockup-card-img">
         <img src="assets/macliva/hangtag-mockup.png" alt="Macliva Luxury Hangtags" class="mockup-card-img">
-        <img src="assets/macliva/client-bodhi-buddha.jpg" alt="Artisan Bodhi Tree" class="mockup-card-img">
+        <img src="assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png" alt="Artisan Bodhi Tree" class="mockup-card-img">
       </div>
 
       <div class="story-content">
@@ -3339,7 +3339,7 @@
     "originalPrice": 3799,
     "discount": "Save 26%",
     "badge": "Bestseller",
-    "image": "assets/macliva/client-bodhi-buddha.jpg",
+    "image": "assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png",
     "material": "High-Density Cold Cast Resin & Antique Gold Finish",
     "dimensions": "14\" H × 10\" W × 6\" D (35 × 25 × 15 cm)",
     "weight": "2.10 kg (Solid Weighted)",
@@ -3356,7 +3356,7 @@
     "originalPrice": 3299,
     "discount": "Save 24%",
     "badge": "Staff Pick",
-    "image": "assets/macliva/client-crescent-buddha.jpg",
+    "image": "assets/macliva/Product 2 Angle 1 Ornate Buddha with Crescent Moon Arc.png",
     "material": "Cold-Cast Stone Resin & Hand-Painted Mosaic",
     "dimensions": "11\" H × 7.5\" W × 4.5\" D (28 × 19 × 11 cm)",
     "weight": "1.50 kg (Solid Core)",
@@ -3373,7 +3373,7 @@
     "originalPrice": 4299,
     "discount": "Save 26%",
     "badge": "Collector's Choice",
-    "image": "assets/macliva/client-dancing-couple.jpg",
+    "image": "assets/macliva/Product 3 Angle 1 Golden Figures on Chic Stays Books.png",
     "material": "High-Density Structural Resin on Weighted Plinth",
     "dimensions": "15\" H × 8.5\" W × 5\" D (38 × 21 × 13 cm)",
     "weight": "1.95 kg (Solid Weighted)",
@@ -3390,7 +3390,7 @@
     "originalPrice": 2899,
     "discount": "Save 24%",
     "badge": "Bestseller",
-    "image": "assets/macliva/client-golden-owl.jpg",
+    "image": "assets/macliva/Product 4 Angle 1 Opulent Golden Owl Still Life.png",
     "material": "Cold Cast Composite Polyresin",
     "dimensions": "9\" H × 5.5\" W × 5\" D (23 × 14 × 13 cm)",
     "weight": "1.30 kg (Solid Core)",
@@ -3407,7 +3407,7 @@
     "originalPrice": 5199,
     "discount": "Save 25%",
     "badge": "Complete Set",
-    "image": "assets/macliva/client-nordic-reindeer.jpg",
+    "image": "assets/macliva/Product 5 Angle 1 Elegant Gold-Accented Deer Vignette.png",
     "material": "Low-Poly Matte Resin with Brass Mirrored Tray",
     "dimensions": "Stag: 13\" H; Doe: 9\" H; Tray: 16\" × 8\"",
     "weight": "2.40 kg (Set Total)",
@@ -3424,7 +3424,7 @@
     "originalPrice": 3599,
     "discount": "Save 25%",
     "badge": "Trending",
-    "image": "assets/macliva/client-wine-holder.jpg",
+    "image": "assets/macliva/Product 6 Angle 1 Teal Gown Wine Bottle Holder.png",
     "material": "Structural Polymer Resin & Counterbalance Base",
     "dimensions": "13\" H × 7\" W × 6\" D (33 × 18 × 15 cm)",
     "weight": "1.65 kg (Engineered Balance)",
@@ -3753,21 +3753,55 @@
         closeQuickModal();
       };
 
-      // Populate 4 Dynamic Angles in Gallery
+      // Populate 4 Dynamic Angles in Gallery (24 Upscaled Assets)
       const angleGallery = document.getElementById('modalAngleGallery');
-      const baseImg = p.image + '?v=2';
-      const CUSTOM_ANGLES = {};
+      const baseImg = p.image;
+      const CUSTOM_ANGLES = {
+        'bodhi-buddha': [
+          { name: 'Angle 1: Front Studio View', img: 'assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png' },
+          { name: 'Angle 2: Tree-of-Life Backdrop', img: 'assets/macliva/Product 1 Angle 2 Golden Buddha with Tree-of-Life Backdrop.png' },
+          { name: 'Angle 3: Mosaic Robes Detail', img: 'assets/macliva/Product 1 Angle 3 Golden Buddha with Mosaic Robes.png' },
+          { name: 'Angle 4: Console Still Life', img: 'assets/macliva/Product 1 Angle 4 Golden Buddha Console Still Life.png' }
+        ],
+        'crescent-buddha': [
+          { name: 'Angle 1: Crescent Moon Front', img: 'assets/macliva/Product 2 Angle 1 Ornate Buddha with Crescent Moon Arc.png' },
+          { name: 'Angle 2: Warm Studio Light', img: 'assets/macliva/Product 2 Angle 2 Ornate Buddha Sculpture in Warm Studio Light.png' },
+          { name: 'Angle 3: Embossed Robes Close-Up', img: 'assets/macliva/Product 2 Angle 3 Serene Buddha in Vibrant Embossed Robes.png' },
+          { name: 'Angle 4: Meditation Vignette', img: 'assets/macliva/Product 2 Angle 4 Serene Buddha Meditation Vignette.png' }
+        ],
+        'dancing-couple': [
+          { name: 'Angle 1: Front Studio View', img: 'assets/macliva/Product 3 Angle 1 Golden Figures on Chic Stays Books.png' },
+          { name: 'Angle 2: Warm Living Room', img: 'assets/macliva/Product 3 Angle 2 Dancing Couple Sculpture in Warm Living Room.png' },
+          { name: 'Angle 3: Gold & Matte Detail', img: 'assets/macliva/Product 3 Angle 3 Golden Heads in Flowing Black Sculpture.png' },
+          { name: 'Angle 4: Modern Console Vignette', img: 'assets/macliva/Product 3 Angle 4 Modern Console Vignette with Dancing Sculpture.png' }
+        ],
+        'golden-owl': [
+          { name: 'Angle 1: Front Still Life', img: 'assets/macliva/Product 4 Angle 1 Opulent Golden Owl Still Life.png' },
+          { name: 'Angle 2: Three-Quarter Angle', img: 'assets/macliva/Product 4 Angle 2 Three-Quarter Gold Textured Owl Sculpture.png' },
+          { name: 'Angle 3: Macro Texture Close-Up', img: 'assets/macliva/Product 4 Angle 3 Golden Owl Figurine Macro Close-Up.png' },
+          { name: 'Angle 4: Console Still Life', img: 'assets/macliva/Product 4 Angle 4 Golden Owl Console Still Life.png' }
+        ],
+        'nordic-reindeer': [
+          { name: 'Angle 1: Front Vignette', img: 'assets/macliva/Product 5 Angle 1 Elegant Gold-Accented Deer Vignette.png' },
+          { name: 'Angle 2: Faceted Detail', img: 'assets/macliva/Product 5 Angle 2 Faceted White Deer and Golden Antlers.png' },
+          { name: 'Angle 3: Antler Display Angle', img: 'assets/macliva/Product 5 Angle 3 Geometric Gold-Antler Deer Display.png' },
+          { name: 'Angle 4: Candlelit Console', img: 'assets/macliva/Product 5 Angle 4 Golden Deer and Candlelit Console Vignette.png' }
+        ],
+        'wine-holder': [
+          { name: 'Angle 1: Front Studio View', img: 'assets/macliva/Product 6 Angle 1 Teal Gown Wine Bottle Holder.png' },
+          { name: 'Angle 2: Sculptural Profile', img: 'assets/macliva/Product 6 Angle 2 Teal and Gold Wine Holder Sculpture.png' },
+          { name: 'Angle 3: Golden Fan Detail', img: 'assets/macliva/Product 6 Angle 3 Golden Fan Figurine with Turquoise Details.png' },
+          { name: 'Angle 4: Dining Display', img: 'assets/macliva/Product 6 Angle 4 Elegant Teal and Gold Wine Holder Display.png' }
+        ]
+      };
       const angles = CUSTOM_ANGLES[p.id] || [
-        { name: 'Angle 1: Front Studio View', img: baseImg },
-        { name: 'Angle 2: 45° Perspective', img: baseImg },
-        { name: 'Angle 3: Material Texture Close-Up', img: baseImg },
-        { name: 'Angle 4: Room Scale View', img: baseImg }
+        { name: 'Angle 1: Front Studio View', img: baseImg }
       ];
 
       // Initialize Zoom Preview Pane Image
       const zoomPane = document.getElementById('zoomPreviewPane');
       if (zoomPane) {
-        zoomPane.style.backgroundImage = `url('${angles[0].img}')`;
+        zoomPane.style.backgroundImage = `url("${encodeURI(angles[0].img)}")`;
       }
 
       if (angleGallery) {
@@ -3846,7 +3880,7 @@ Please share delivery confirmation and payment link.
       const zoomPane = document.getElementById('zoomPreviewPane');
       if (img) img.src = imgUrl;
       if (badge) badge.innerText = angleName;
-      if (zoomPane) zoomPane.style.backgroundImage = `url('${imgUrl}')`;
+      if (zoomPane) zoomPane.style.backgroundImage = `url("${encodeURI(imgUrl)}")`;
 
       // Update active thumbnail borders
       document.querySelectorAll('.modal-thumb-btn').forEach(b => {
@@ -4325,22 +4359,22 @@ Please share delivery confirmation and payment link.
 
     const HERO_SLIDES = [
       {
-        eyebrow: 'LIVING, WITH INTENTION',
+        eyebrow: 'MACLIVA HOME DECOR',
         title: 'Inspired living.<br>Everyday.',
-        subtitle: 'Thoughtfully selected home decor crafted in dense mineral stone composites, forged brass, and glazed ceramic.',
+        subtitle: 'Beautiful, useful, and thoughtfully selected home decor crafted to make everyday spaces feel warm, calm, and contemporary.',
         bg: 'assets/macliva/hero-lifestyle-staging.jpg?v=3',
         productId: 'bodhi-buddha',
-        thumb: 'assets/macliva/client-bodhi-buddha.jpg',
+        thumb: 'assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png',
         name: 'Bodhi Tree Buddha',
         price: '₹2,799 • 14" Console'
       },
       {
         eyebrow: 'SCULPTURAL PRESENCE',
         title: 'Make room for<br>a calmer corner.',
-        subtitle: 'Solid cold-cast silhouettes finished with hand-applied bronze and metallic gold leafing.',
+        subtitle: 'Solid cold-cast silhouettes finished with hand-applied bronze and metallic gold accents.',
         bg: 'assets/macliva/room-living-console.jpg',
         productId: 'dancing-couple',
-        thumb: 'assets/macliva/client-dancing-couple.jpg',
+        thumb: 'assets/macliva/Product 3 Angle 1 Golden Figures on Chic Stays Books.png',
         name: 'Dancing Couple Sculpture',
         price: '₹3,199 • 15" Living'
       },
@@ -4350,7 +4384,7 @@ Please share delivery confirmation and payment link.
         subtitle: 'Heavyweight tabletop accents packed in precision-molded foam gift boxes for safe India-wide delivery.',
         bg: 'assets/macliva/room-meditation-alcove.jpg',
         productId: 'crescent-buddha',
-        thumb: 'assets/macliva/client-crescent-buddha.jpg',
+        thumb: 'assets/macliva/Product 2 Angle 1 Ornate Buddha with Crescent Moon Arc.png',
         name: 'Crescent Moon Buddha',
         price: '₹2,499 • 11" Alcove'
       }
@@ -4380,7 +4414,7 @@ Please share delivery confirmation and payment link.
         bRoom.classList.add('active');
         bStudio.classList.remove('active');
       } else {
-        img.src = 'assets/macliva/client-bodhi-buddha.jpg';
+        img.src = 'assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png';
         bStudio.classList.add('active');
         bRoom.classList.remove('active');
       }
@@ -4408,12 +4442,12 @@ Please share delivery confirmation and payment link.
     }
 
     const COMPARE_SPECS = {
-      'bodhi-buddha': { name: 'Bodhi Buddha', h: 14, wKg: '2.10 kg', img: 'assets/macliva/client-bodhi-buddha.jpg' },
-      'crescent-buddha': { name: 'Crescent Buddha', h: 11, wKg: '1.50 kg', img: 'assets/macliva/client-crescent-buddha.jpg' },
-      'dancing-couple': { name: 'Dancing Couple', h: 15, wKg: '1.95 kg', img: 'assets/macliva/client-dancing-couple.jpg' },
-      'golden-owl': { name: 'Golden Owl', h: 9, wKg: '1.30 kg', img: 'assets/macliva/client-golden-owl.jpg' },
-      'nordic-reindeer': { name: 'Reindeer Pair', h: 12, wKg: '1.65 kg', img: 'assets/macliva/client-nordic-reindeer.jpg' },
-      'wine-holder': { name: 'Wine Holder', h: 13.5, wKg: '1.40 kg', img: 'assets/macliva/client-wine-holder.jpg' }
+      'bodhi-buddha': { name: 'Bodhi Buddha', h: 14, wKg: '2.10 kg', img: 'assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png' },
+      'crescent-buddha': { name: 'Crescent Buddha', h: 11, wKg: '1.50 kg', img: 'assets/macliva/Product 2 Angle 1 Ornate Buddha with Crescent Moon Arc.png' },
+      'dancing-couple': { name: 'Dancing Couple', h: 15, wKg: '1.95 kg', img: 'assets/macliva/Product 3 Angle 1 Golden Figures on Chic Stays Books.png' },
+      'golden-owl': { name: 'Golden Owl', h: 9, wKg: '1.30 kg', img: 'assets/macliva/Product 4 Angle 1 Opulent Golden Owl Still Life.png' },
+      'nordic-reindeer': { name: 'Reindeer Pair', h: 12, wKg: '1.65 kg', img: 'assets/macliva/Product 5 Angle 1 Elegant Gold-Accented Deer Vignette.png' },
+      'wine-holder': { name: 'Wine Holder', h: 13.5, wKg: '1.40 kg', img: 'assets/macliva/Product 6 Angle 1 Teal Gown Wine Bottle Holder.png' }
     };
 
     function updateCompareTool() {
