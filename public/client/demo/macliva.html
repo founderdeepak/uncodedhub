@@ -240,22 +240,8 @@
       font-weight: 500;
       color: var(--charcoal);
       position: relative;
-      padding: 4px 0;
-    }
-
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--primary);
-      transition: width 0.25s ease;
-    }
-
-    .nav-link:hover::after, .nav-link.active::after {
-      width: 100%;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
     }
 
     .nav-right {
@@ -312,8 +298,8 @@
        3. HERO SECTION (FORMREST-INSPIRED FULLSCREEN SLIDER + PINNED PRODUCT)
        ========================================================================== */
     .hero-section {
-      padding: 132px 0 96px;
-      min-height: 92vh;
+      padding: 120px 0 88px;
+      min-height: 86vh;
       display: flex;
       align-items: center;
       position: relative;
@@ -327,7 +313,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 62% center;
+      object-position: center center;
       z-index: 0;
       transition: opacity 0.5s ease;
     }
@@ -811,7 +797,8 @@
     .product-media-wrap {
       position: relative;
       background: #F8F5EE;
-      height: 320px;
+      aspect-ratio: 1 / 1;
+      height: auto;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -823,6 +810,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center;
       transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -1644,7 +1632,7 @@
       }
 
       .hero-bg-img {
-        object-position: 68% center !important;
+        object-position: center center !important;
       }
 
       .hero-scrim {
