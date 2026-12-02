@@ -539,21 +539,14 @@
 
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
     }
 
-    @media (max-width: 1200px) {
-      .products-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
-      }
-    }
-
-    @media (max-width: 860px) {
+    @media (max-width: 1024px) {
       .products-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
+        gap: 18px;
       }
     }
 
@@ -575,11 +568,6 @@
       position: relative;
     }
 
-    .product-card:hover {
-      box-shadow: var(--shadow-md);
-      border-color: rgba(92, 112, 87, 0.35);
-    }
-
     button:active {
       transform: scale(0.97);
     }
@@ -595,7 +583,7 @@
       }
       .product-card:hover .quick-view-btn {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateX(-50%) translateY(0);
       }
     }
 
@@ -657,22 +645,19 @@
     .product-media-wrap {
       position: relative;
       background: #F8F5EE;
-      height: 340px;
+      height: 320px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
     }
 
     .product-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.6s cubic-bezier(0.2, 1, 0.3, 1);
-    }
-
-    .product-card:hover .product-img {
-      transform: scale(1.06);
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .product-badges {
@@ -751,9 +736,11 @@
     }
 
     .product-title {
-      font-size: 18px;
+      font-family: var(--font-display);
+      font-size: 17.5px;
       font-weight: 600;
       line-height: 1.35;
+      min-height: 47px;
       margin-bottom: 8px;
       color: var(--charcoal);
     }
@@ -1508,7 +1495,8 @@
       }
 
       .product-media-wrap {
-        aspect-ratio: 1 / 1.05;
+        height: auto !important;
+        aspect-ratio: 1 / 1;
       }
 
       .product-img {
@@ -1527,6 +1515,7 @@
       .product-title {
         font-size: 13px !important;
         line-height: 1.3 !important;
+        min-height: 34px !important;
         margin-bottom: 4px !important;
         display: -webkit-box;
         -webkit-line-clamp: 2;
@@ -1660,11 +1649,6 @@
 </style>
 </head>
 <body>
-
-  <!-- Announcement Bar -->
-  <div class="announcement-bar" style="font-size: 12px; letter-spacing: 0.02em;">
-    Complimentary Insured Shipping on Orders Above ₹2,999 &middot; 7-Day Doorstep Replacement Guarantee
-  </div>
 
   <!-- ==========================================================================
        2. STICKY MAIN NAVBAR
@@ -2449,14 +2433,14 @@
       container.innerHTML = filtered.map(product => {
         return `
           <article class="product-card" data-id="${product.id}">
-            <div class="product-media-wrap">
+            <div class="product-media-wrap" onclick="openQuickModal('${product.id}')">
               <div class="product-badges">
                 <span class="badge-pill badge-bestseller">${product.badge}</span>
               </div>
               
               <img src="${product.image}?v=2" alt="${product.title}" class="product-img" loading="lazy">
               
-              <button class="quick-view-btn" onclick="openQuickModal('${product.id}')">
+              <button class="quick-view-btn" onclick="event.stopPropagation(); openQuickModal('${product.id}')">
                 Quick View &amp; Specs
               </button>
             </div>
