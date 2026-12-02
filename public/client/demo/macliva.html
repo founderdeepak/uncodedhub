@@ -4031,7 +4031,8 @@ Please share delivery confirmation and payment link.
       living: {
         title: 'Living Room Foyer & Console Harmony',
         desc: 'Foyer consoles set the sensory baseline for your entire residence. Low-profile horizontal consoles benefit from balanced vertical silhouettes that draw the eye without cluttering sightlines.',
-        recommended: 'The Nordic Origami Reindeer Duo or The Bodhi Serenity Buddha',
+        recommended: 'Reindeer Duo',
+        productId: 'nordic-reindeer',
         img: 'assets/macliva/Living Room Console Elegant Gold-Accented Reindeer Console Display.png',
         specs: [
           'Ideal Console Depth: 12" to 16"',
@@ -4042,7 +4043,8 @@ Please share delivery confirmation and payment link.
       pooja: {
         title: 'Meditation & Sacred Pooja Alcove',
         desc: 'Sacred alcoves require authentic physical gravitas. Unlike hollow stamped metal idols, cold-cast resin and brass cores absorb ambient vibration and glow warmly under traditional oil lamps (diyas).',
-        recommended: 'The Bodhi Serenity Buddha or Crescent Dhyana Buddha',
+        recommended: 'Bodhi Buddha',
+        productId: 'bodhi-buddha',
         img: 'assets/macliva/Meditation Space Golden Buddha Meditation Altar.png',
         specs: [
           'Non-Tarnish Brass Finish: Safe near non-direct flame',
@@ -4053,7 +4055,8 @@ Please share delivery confirmation and payment link.
       bar: {
         title: 'Dining Credenza & Bespoke Home Bar',
         desc: 'Bar stations and dining consoles demand conversational centerpieces that blend playful elegance with practical utility.',
-        recommended: 'The Parisian Haute Wine Cradle',
+        recommended: 'Lady Wine Holder',
+        productId: 'wine-holder',
         img: 'assets/macliva/Dining Sideboard Art Deco Lady Wine Bar Display.png',
         specs: [
           'Bottle Compatibility: Holds 750ml wine, champagne, and single malt silhouettes',
@@ -4064,7 +4067,8 @@ Please share delivery confirmation and payment link.
       desk: {
         title: 'Executive Study & Architectural Desk',
         desc: 'Executive workspaces thrive when adorned with tactile reminders of wisdom, focus, and organic form that provide visual relief during intense focus sessions.',
-        recommended: 'The Golden Athenian Owl or Eternal Rhythm Dancing Duo',
+        recommended: 'Golden Owl',
+        productId: 'golden-owl',
         img: 'assets/macliva/Study Desk Golden Owl Study Desk vignette.png',
         specs: [
           'Desk Footprint: Compact 7.8" footprint fits beside monitor setups without crowding',
@@ -4092,9 +4096,10 @@ Please share delivery confirmation and payment link.
           <ul class="matcher-specs-list">
             ${data.specs.map(s => `<li><span style="color: var(--primary); font-weight: 700;">✓</span> ${s}</li>`).join('')}
           </ul>
-          <a href="#products" class="btn-primary" style="font-size: 13.5px; padding: 10px 22px;">
-            Shop Recommended: ${data.recommended} →
-          </a>
+          <button type="button" onclick="openQuickModal('${data.productId}')" class="btn-primary" style="font-size: 14px; padding: 12px 24px; align-self: flex-start; width: fit-content; white-space: nowrap;">
+            <span>Shop ${data.recommended}</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
         </div>
       `;
     }
