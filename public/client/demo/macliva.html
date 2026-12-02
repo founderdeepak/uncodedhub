@@ -4280,6 +4280,7 @@ Please share delivery confirmation and payment link.
         title: 'Inspired living.<br>Everyday.',
         subtitle: 'Beautiful, useful, and thoughtfully selected home decor crafted to make everyday spaces feel warm, calm, and contemporary.',
         bg: 'assets/macliva/Product 1 Angle 4 Golden Buddha Console Still Life.png',
+        bgMobile: 'assets/macliva/Product 1 Angle 4 Golden Buddha Console Still Life.png',
         productId: 'bodhi-buddha',
         thumb: 'assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png',
         name: 'Bodhi Tree Buddha',
@@ -4290,6 +4291,7 @@ Please share delivery confirmation and payment link.
         title: 'Make room for<br>a calmer corner.',
         subtitle: 'Solid cold-cast silhouettes finished with hand-applied bronze and metallic gold accents.',
         bg: 'assets/macliva/Product 3 Angle 2 Dancing Couple Sculpture in Warm Living Room.png',
+        bgMobile: 'assets/macliva/Product 3 Angle 2 Dancing Couple Sculpture in Warm Living Room.png',
         productId: 'dancing-couple',
         thumb: 'assets/macliva/Product 3 Angle 1 Golden Figures on Chic Stays Books.png',
         name: 'Dancing Couple Sculpture',
@@ -4300,6 +4302,7 @@ Please share delivery confirmation and payment link.
         title: 'Crafted to anchor<br>quiet spaces.',
         subtitle: 'Heavyweight tabletop accents packed in precision-molded foam gift boxes for safe India-wide delivery.',
         bg: 'assets/macliva/Product 2 Angle 4 Serene Buddha Meditation Vignette.png',
+        bgMobile: 'assets/macliva/Product 2 Angle 4 Serene Buddha Meditation Vignette.png',
         productId: 'crescent-buddha',
         thumb: 'assets/macliva/Product 2 Angle 1 Ornate Buddha with Crescent Moon Arc.png',
         name: 'Crescent Moon Buddha',
@@ -4308,18 +4311,26 @@ Please share delivery confirmation and payment link.
     ];
     let heroSlideIdx = 0;
 
-    function stepHeroSlide(dir) {
-      heroSlideIdx = (heroSlideIdx + dir + HERO_SLIDES.length) % HERO_SLIDES.length;
-      const s = HERO_SLIDES[heroSlideIdx];
+    function applyHeroSlide(idx) {
+      const s = HERO_SLIDES[idx];
+      const isMobile = window.matchMedia('(max-width: 768px)').matches;
       document.getElementById('heroEyebrow').innerText = s.eyebrow;
       document.getElementById('heroTitle').innerHTML = s.title;
       document.getElementById('heroSubtitle').innerText = s.subtitle;
-      document.getElementById('heroBgImg').src = s.bg;
+      document.getElementById('heroBgImg').src = isMobile ? (s.bgMobile || s.bg) : s.bg;
       document.getElementById('heroPinnedThumb').src = s.thumb;
       document.getElementById('heroPinnedName').innerText = s.name;
       document.getElementById('heroPinnedPrice').innerText = s.price;
-      document.getElementById('heroSlideCounter').innerText = '0' + (heroSlideIdx + 1) + ' / 03';
+      document.getElementById('heroSlideCounter').innerText = '0' + (idx + 1) + ' / 03';
     }
+
+    function stepHeroSlide(dir) {
+      heroSlideIdx = (heroSlideIdx + dir + HERO_SLIDES.length) % HERO_SLIDES.length;
+      applyHeroSlide(heroSlideIdx);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => applyHeroSlide(heroSlideIdx));
+    window.matchMedia('(max-width: 768px)').addEventListener('change', () => applyHeroSlide(heroSlideIdx));
 
     function toggleSpotlightView(mode) {
       const img = document.getElementById('spotlightImg');
