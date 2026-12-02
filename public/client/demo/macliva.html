@@ -13,39 +13,38 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/macliva/logo-dark.png">
 
-  <!-- Typography: Clash Grotesk (Brandbook Primary) + Poppins (UI & Body) -->
-  <link rel="preconnect" href="https://api.fontshare.com">
+  <!-- Typography: Manrope (Editorial Display) + Instrument Sans (Clean Modern UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600,700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     /* ==========================================================================
-       MACLIVA BRAND SYSTEM & DESIGN TOKENS (FROM OFFICIAL BRANDBOOK)
+       MACLIVA BRAND SYSTEM & DESIGN TOKENS (FORMREST-ALIGNED EDITORIAL SYSTEM)
        ========================================================================== */
     :root {
-      --primary: #5C7057;          /* Macliva Dark Olive / Sage Green */
-      --primary-dark: #445440;     /* Deep Botanical Shade */
-      --primary-light: #738A6D;    /* Muted Sage Accent */
-      --primary-tint: #EEF3ED;     /* Pale Olive Wash */
-      --cream: #FAF6F0;            /* Warm Alabaster Canvas */
+      --primary: #2D4233;          /* Deep Architectural Forest Sage */
+      --primary-dark: #1E2E23;     /* Deep Botanical Shade */
+      --primary-light: #5C7057;    /* Muted Sage Accent */
+      --primary-tint: #E9EFE8;     /* Pale Sage Wash */
+      --cream: #FAF8F5;            /* Warm Alabaster Canvas */
       --cream-card: #FFFFFF;       /* Pure White Card Base */
-      --cream-soft: #F3ECE1;       /* Light Warm Sand */
-      --gold: #CB9C43;             /* Gilt Warm Accent from Brandbook */
-      --charcoal: #232B22;         /* Deep Forest Black Text */
-      --text-muted: #667364;       /* Subtle Forest Body */
-      --border-color: rgba(92, 112, 87, 0.16);
-      --border-focus: rgba(92, 112, 87, 0.4);
+      --cream-soft: #EFEAE2;       /* Warm Sand Surface */
+      --sage-surface: #E5EAE2;     /* Soft Sage Comparison Surface */
+      --gold: #CB9C43;             /* Gilt Warm Accent */
+      --charcoal: #262824;         /* Deep Forest Black Text */
+      --text-muted: #5F665D;       /* Subtle Forest Body */
+      --border-color: rgba(38, 40, 36, 0.11);
+      --border-focus: rgba(45, 66, 51, 0.4);
       --shadow-sm: 0 2px 8px rgba(35, 43, 34, 0.05);
       --shadow-md: 0 8px 24px rgba(35, 43, 34, 0.08);
-      --shadow-lg: 0 16px 40px rgba(35, 43, 34, 0.12);
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
+      --shadow-lg: 0 16px 40px rgba(35, 43, 34, 0.14);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
       --radius-full: 9999px;
-      --font-display: 'Clash Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     *, *::before, *::after {
@@ -135,24 +134,85 @@
     }
 
     /* ==========================================================================
-       2. STICKY MAIN NAVBAR
+       2. FLOATING GLASSMORPHIC PILL NAVBAR (FORMREST STYLE)
        ========================================================================== */
     .main-header {
-      background: rgba(250, 246, 240, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-color);
-      position: sticky;
-      top: 0;
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 1240px;
+      background: rgba(28, 34, 29, 0.42);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
       z-index: 900;
-      transition: all 0.3s ease;
+      transition: all 0.28s ease;
+      color: #FFFFFF;
     }
+
+    .main-header.scrolled {
+      background: rgba(255, 255, 255, 0.94);
+      border-color: rgba(38, 40, 36, 0.12);
+      box-shadow: var(--shadow-md);
+      color: var(--charcoal);
+    }
+
+    .main-header .nav-link {
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .main-header .nav-link:hover,
+    .main-header .nav-link.active {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+    }
+    .main-header.scrolled .nav-link {
+      color: var(--text-muted);
+    }
+    .main-header.scrolled .nav-link:hover,
+    .main-header.scrolled .nav-link.active {
+      color: var(--charcoal);
+      background: var(--primary-tint);
+    }
+
+    .main-header .pincode-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+    .main-header.scrolled .pincode-pill {
+      background: var(--cream);
+      border-color: var(--border-color);
+      color: var(--charcoal);
+    }
+
+    .main-header .cart-btn-trigger {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #FFFFFF;
+    }
+    .main-header.scrolled .cart-btn-trigger {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .logo-for-light { display: none; }
+    .logo-for-dark { display: block; }
+    .main-header.scrolled .logo-for-light { display: block; }
+    .main-header.scrolled .logo-for-dark { display: none; }
 
     .nav-wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
-      gap: 24px;
+      height: 64px;
+      gap: 20px;
+      padding: 0 20px;
     }
 
     .brand-logo-wrap {
@@ -249,11 +309,11 @@
     }
 
     /* ==========================================================================
-       3. HERO SECTION (FULL-BLEED EDITORIAL BANNER)
+       3. HERO SECTION (FORMREST-INSPIRED FULLSCREEN SLIDER + PINNED PRODUCT)
        ========================================================================== */
     .hero-section {
-      padding: 84px 0;
-      min-height: 540px;
+      padding: 132px 0 96px;
+      min-height: 92vh;
       display: flex;
       align-items: center;
       position: relative;
@@ -269,12 +329,13 @@
       object-fit: cover;
       object-position: 62% center;
       z-index: 0;
+      transition: opacity 0.5s ease;
     }
 
     .hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(22, 27, 21, 0.86) 0%, rgba(22, 27, 21, 0.58) 46%, rgba(22, 27, 21, 0.14) 100%);
+      background: linear-gradient(90deg, rgba(20, 25, 20, 0.82) 0%, rgba(20, 25, 20, 0.52) 48%, rgba(20, 25, 20, 0.12) 100%);
       z-index: 1;
     }
 
@@ -285,37 +346,33 @@
     }
 
     .hero-content {
-      max-width: 540px;
+      max-width: 560px;
     }
 
     .hero-eyebrow {
       font-family: var(--font-display);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: rgba(250, 246, 240, 0.85);
+      color: rgba(255, 255, 255, 0.84);
       margin-bottom: 14px;
     }
 
     .hero-title {
-      font-size: 52px;
-      line-height: 1.1;
-      margin-bottom: 18px;
+      font-size: 68px;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      margin-bottom: 20px;
       font-weight: 600;
       color: #FFFFFF;
     }
 
-    .hero-title .highlight {
-      color: #DCE7D9;
-      font-style: italic;
-    }
-
     .hero-subtitle {
-      font-size: 16.5px;
-      line-height: 1.65;
-      color: rgba(250, 246, 240, 0.88);
-      max-width: 500px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 460px;
       margin-bottom: 30px;
     }
 
@@ -324,6 +381,84 @@
       align-items: center;
       gap: 14px;
       flex-wrap: wrap;
+    }
+
+    .hero-bottom-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 28px;
+      z-index: 3;
+    }
+
+    .hero-bottom-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .hero-pinned-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-radius: 14px;
+      padding: 8px 14px 8px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-lg);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .hero-pinned-card:hover {
+      transform: translateY(-2px);
+    }
+    .hero-pinned-thumb {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+    .hero-pinned-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      margin-right: 8px;
+    }
+    .hero-pinned-meta strong {
+      font-size: 13px;
+      color: var(--charcoal);
+    }
+    .hero-pinned-meta span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-slide-controls {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-full);
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-md);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+    .hero-slide-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--charcoal);
+    }
+    .hero-slide-btn:hover {
+      background: var(--primary-tint);
+      color: var(--primary);
     }
 
     .hero-btn-outline {
@@ -1691,25 +1826,588 @@
       border-top: 1px solid var(--border-color);
     }
 
+    /* ==========================================================================
+       FORMREST-INSPIRED EDITORIAL SECTIONS
+       ========================================================================== */
+    .spaces-section {
+      padding: 72px 0 40px;
+    }
+    .editorial-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .editorial-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .editorial-title {
+      font-size: 42px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--charcoal);
+    }
+    .editorial-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+    .editorial-link-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .spaces-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .space-card {
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .space-img-wrap {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 14px;
+      background: var(--cream-soft);
+    }
+    .space-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .space-card:hover .space-img-wrap img {
+      transform: scale(1.04);
+    }
+    .space-arrow-btn {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .space-card h4 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+    .space-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Deep Forest Spotlight Banner */
+    .spotlight-section {
+      padding: 36px 0;
+    }
+    .spotlight-card {
+      background: #223528;
+      border-radius: 26px;
+      padding: 48px;
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+      min-height: 460px;
+    }
+    .spotlight-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+      display: block;
+      margin-bottom: 12px;
+    }
+    .spotlight-title {
+      font-size: 46px;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      margin-bottom: 14px;
+    }
+    .spotlight-desc {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 380px;
+      margin-bottom: 28px;
+    }
+    .spotlight-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .spotlight-visual img {
+      width: 100%;
+      max-width: 400px;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.3s ease;
+    }
+    .spotlight-toggle-wrap {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-top: 12px;
+    }
+    .spotlight-toggle-btn {
+      padding: 7px 16px;
+      border-radius: var(--radius-full);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .spotlight-toggle-btn.active {
+      background: #FFFFFF;
+      color: var(--charcoal);
+    }
+
+    /* 3-Column Warm Sand Help Bar */
+    .help-bar-section {
+      padding: 16px 0 48px;
+    }
+    .help-bar-card {
+      background: var(--cream-soft);
+      border-radius: 22px;
+      padding: 28px 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .help-item h5 {
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .help-item p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* A Closer Look (Materials Accordion) */
+    .closer-look-section {
+      padding: 48px 0;
+    }
+    .closer-look-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .closer-visual-box {
+      border-radius: 22px;
+      overflow: hidden;
+      background: var(--cream-soft);
+      height: 440px;
+    }
+    .closer-visual-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .material-accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .material-acc-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .material-acc-item.active {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .material-acc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+    .material-acc-body {
+      display: none;
+      margin-top: 10px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .material-acc-item.active .material-acc-body {
+      display: block;
+    }
+
+    /* Better Together Interactive Hotspot Scene */
+    .better-together-section {
+      padding: 48px 0;
+    }
+    .better-together-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .hotspot-scene-wrap {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      height: 440px;
+    }
+    .hotspot-scene-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hotspot-dot {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--charcoal);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+      border: 2px solid var(--primary);
+      transform: translate(-50%, -50%);
+    }
+    .hotspot-dot.active {
+      background: var(--primary);
+      color: #FFFFFF;
+      transform: translate(-50%, -50%) scale(1.15);
+    }
+    .together-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .together-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .together-item.active,
+    .together-item:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+    .together-item img {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* Compare Tool (Sage Surface) */
+    .compare-section {
+      padding: 40px 0 60px;
+    }
+    .compare-tool-card {
+      background: var(--sage-surface);
+      border-radius: 26px;
+      padding: 40px;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
+      margin-top: 28px;
+      align-items: stretch;
+    }
+    .compare-selectors {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      justify-content: center;
+    }
+    .compare-select-box label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .compare-select-box select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--charcoal);
+      background: var(--cream);
+    }
+    .compare-stage {
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .compare-bars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: end;
+      min-height: 170px;
+      padding: 16px 0 8px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .compare-piece-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .compare-rect {
+      width: 100%;
+      max-width: 160px;
+      background: var(--primary-tint);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      transition: height 0.3s ease;
+    }
+    .compare-rect img {
+      max-height: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .compare-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .compare-stat-box strong {
+      display: block;
+      font-size: 18px;
+      color: var(--charcoal);
+    }
+    .compare-stat-box span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Split FAQ Section */
+    .faq-split-section {
+      padding: 64px 0;
+      background: #FFFFFF;
+    }
+    .faq-split-grid {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* Floating Editorial Footer */
+    .floating-footer-wrap {
+      position: relative;
+      padding: 64px 0 36px;
+      background: #1E241E;
+      overflow: hidden;
+    }
+    .floating-footer-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.32;
+    }
+    .floating-footer-card {
+      position: relative;
+      z-index: 2;
+      background: #F4F1EA;
+      border-radius: 26px;
+      padding: 44px;
+      color: var(--charcoal);
+    }
+    .floating-footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .floating-footer-top h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .floating-footer-top ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .floating-footer-top ul a:hover {
+      color: var(--primary);
+    }
+    .floating-footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 22px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    @media screen and (max-width: 768px) {
+      .main-header {
+        top: 10px;
+        width: calc(100% - 20px);
+        border-radius: 14px;
+      }
+      .nav-wrap {
+        height: 56px;
+        padding: 0 12px;
+      }
+      .hero-section {
+        min-height: 78vh !important;
+        padding: 96px 0 110px !important;
+      }
+      .hero-title {
+        font-size: 38px !important;
+      }
+      .hero-bottom-bar {
+        bottom: 16px;
+      }
+      .hero-pinned-card {
+        max-width: 210px;
+        padding: 6px 10px 6px 6px;
+      }
+      .hero-pinned-thumb {
+        width: 40px;
+        height: 40px;
+      }
+      .editorial-title {
+        font-size: 30px !important;
+      }
+      .spaces-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+      }
+      .space-card h4 {
+        font-size: 16px !important;
+      }
+      .spotlight-card {
+        grid-template-columns: 1fr !important;
+        padding: 28px 20px !important;
+        gap: 24px !important;
+      }
+      .spotlight-title {
+        font-size: 30px !important;
+      }
+      .spotlight-visual img {
+        height: 260px !important;
+      }
+      .help-bar-card,
+      .closer-look-grid,
+      .better-together-grid,
+      .compare-grid,
+      .faq-split-grid,
+      .floating-footer-top {
+        grid-template-columns: 1fr !important;
+        gap: 20px !important;
+      }
+      .closer-visual-box,
+      .hotspot-scene-wrap {
+        height: 280px !important;
+      }
+      .compare-tool-card {
+        padding: 24px 16px !important;
+      }
+      .floating-footer-card {
+        padding: 28px 20px !important;
+      }
+    }
+
 </style>
 </head>
 <body>
 
   <!-- ==========================================================================
-       2. STICKY MAIN NAVBAR
+       2. FLOATING GLASSMORPHIC NAVBAR
        ========================================================================== -->
-  <header class="main-header">
-    <div class="container nav-wrap">
+  <header class="main-header" id="mainHeader">
+    <div class="nav-wrap">
       <a href="#hero" class="brand-logo-wrap" title="Macliva Home Décor">
-        <img src="assets/macliva/logo-dark.png?v=2" alt="Macliva Logo" class="brand-logo-img">
+        <img src="assets/macliva/logo-white.png?v=2" alt="Macliva Logo" class="brand-logo-img logo-for-dark">
+        <img src="assets/macliva/logo-dark.png?v=2" alt="Macliva Logo" class="brand-logo-img logo-for-light">
       </a>
 
       <ul class="nav-menu">
-        <li><a href="#hero" class="nav-link">Home</a></li>
-        <li><a href="#products" class="nav-link active">Shop All</a></li>
-        <li><a href="#categories" class="nav-link">Categories</a></li>
-        <li><a href="#story" class="nav-link">About</a></li>
-        <li><a href="javascript:void(0)" onclick="openPolicyModal('faqs')" class="nav-link">Care &amp; FAQs</a></li>
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#products" class="nav-link">Collection</a></li>
+        <li><a href="#materials" class="nav-link">Materials</a></li>
+        <li><a href="#compare" class="nav-link">Size Guide</a></li>
+        <li><a href="#faq" class="nav-link">FAQs</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
 
@@ -1729,31 +2427,47 @@
   </header>
 
   <!-- ==========================================================================
-       3. HERO SECTION (FULL-BLEED EDITORIAL BANNER)
+       3. HERO SECTION (FORMREST-INSPIRED FULLSCREEN SLIDER + PINNED PRODUCT)
        ========================================================================== -->
   <section class="hero-section" id="hero">
-    <img src="assets/macliva/hero-lifestyle-staging.jpg?v=3" alt="Macliva Home Decor Living Console" class="hero-bg-img">
+    <img id="heroBgImg" src="assets/macliva/hero-lifestyle-staging.jpg?v=3" alt="Macliva Home Decor Living Console" class="hero-bg-img">
     <div class="hero-scrim"></div>
     <div class="container">
       <div class="hero-content">
-        <div class="hero-eyebrow">MACLIVA HOME DECOR LLP</div>
+        <div class="hero-eyebrow" id="heroEyebrow">LIVING, WITH INTENTION</div>
 
-        <h1 class="hero-title">
-          Inspired living. Everyday.
+        <h1 class="hero-title" id="heroTitle">
+          Inspired living.<br>Everyday.
         </h1>
 
-        <p class="hero-subtitle">
-          Thoughtfully selected home decor, functional utilities, and everyday essentials crafted in solid stone composites, forged brass, and glazed ceramic.
+        <p class="hero-subtitle" id="heroSubtitle">
+          Thoughtfully selected home decor crafted in dense mineral stone composites, forged brass, and glazed ceramic.
         </p>
 
         <div class="hero-actions">
           <a href="#products" class="btn-primary">
-            <span>Shop Collection</span>
+            <span>Explore the collection</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
-          <a href="#story" class="hero-btn-outline">
-            <span>Our Story</span>
-          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-bottom-bar">
+      <div class="container hero-bottom-inner">
+        <div class="hero-pinned-card" id="heroPinnedCard" onclick="openQuickModal(HERO_SLIDES[heroSlideIdx].productId)">
+          <img id="heroPinnedThumb" src="assets/macliva/client-bodhi-buddha.jpg" alt="Featured Piece" class="hero-pinned-thumb">
+          <div class="hero-pinned-meta">
+            <strong id="heroPinnedName">Bodhi Tree Buddha</strong>
+            <span id="heroPinnedPrice">₹2,799 • 14" Console</span>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+
+        <div class="hero-slide-controls">
+          <button class="hero-slide-btn" onclick="stepHeroSlide(-1)" aria-label="Previous slide">&larr;</button>
+          <span id="heroSlideCounter">01 / 03</span>
+          <button class="hero-slide-btn" onclick="stepHeroSlide(1)" aria-label="Next slide">&rarr;</button>
         </div>
       </div>
     </div>
@@ -1792,6 +2506,59 @@
       </div>
     </div>
   </div>
+
+  <!-- ==========================================================================
+       3B. ROOM FOR WHAT MATTERS (4-CARD SPACE SHOWCASE)
+       ========================================================================== -->
+  <section class="spaces-section">
+    <div class="container">
+      <div class="editorial-head">
+        <div>
+          <span class="editorial-eyebrow">Find your starting point</span>
+          <h2 class="editorial-title">Decor for<br>what matters.</h2>
+        </div>
+        <a href="#products" class="editorial-link-pill">Explore all 6 pieces &rarr;</a>
+      </div>
+
+      <div class="spaces-grid">
+        <div class="space-card" onclick="filterCatalog('spiritual', null); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+          <div class="space-img-wrap">
+            <img src="assets/macliva/client-bodhi-buddha.jpg" alt="Spiritual & Sacred Decor">
+            <span class="space-arrow-btn">&nearr;</span>
+          </div>
+          <h4>Spiritual</h4>
+          <p>Buddha idols &amp; calm meditation corners.</p>
+        </div>
+
+        <div class="space-card" onclick="filterCatalog('sculptures', null); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+          <div class="space-img-wrap">
+            <img src="assets/macliva/client-dancing-couple.jpg" alt="Modern Abstract Sculptures">
+            <span class="space-arrow-btn">&nearr;</span>
+          </div>
+          <h4>Sculptures</h4>
+          <p>Expressive silhouettes for living consoles.</p>
+        </div>
+
+        <div class="space-card" onclick="filterCatalog('tabletop', null); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+          <div class="space-img-wrap">
+            <img src="assets/macliva/client-golden-owl.jpg" alt="Tabletop Accents">
+            <span class="space-arrow-btn">&nearr;</span>
+          </div>
+          <h4>Tabletop</h4>
+          <p>Textured brass &amp; Nordic study accents.</p>
+        </div>
+
+        <div class="space-card" onclick="filterCatalog('barware', null); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+          <div class="space-img-wrap">
+            <img src="assets/macliva/client-wine-holder.jpg" alt="Hosting & Barware">
+            <span class="space-arrow-btn">&nearr;</span>
+          </div>
+          <h4>Hosting</h4>
+          <p>Conversation-starting dining &amp; bar pieces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- ==========================================================================
        4. CATEGORY FILTER BAR
@@ -1847,6 +2614,240 @@
       </div>
       <div class="products-grid" id="productsContainer">
         <!-- Products will be dynamically rendered and filterable -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5B. DEEP FOREST SPOTLIGHT BANNER ("IN STUDIO" / "IN A ROOM" TOGGLE)
+       ========================================================================== -->
+  <section class="spotlight-section">
+    <div class="container">
+      <div class="spotlight-card">
+        <div>
+          <span class="spotlight-eyebrow">The Signature Piece</span>
+          <h2 class="spotlight-title">A calmer<br>point of view.</h2>
+          <p class="spotlight-desc">Cast in solid 2.10 kg mineral resin with hand-applied antique gold leafing under the Bodhi canopy. Weighted to sit steadily on consoles and altars.</p>
+          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <button class="hero-btn-outline" onclick="openQuickModal('bodhi-buddha')">Explore Bodhi Buddha &rarr;</button>
+          </div>
+          <div style="margin-top: 22px;">
+            <div class="spotlight-toggle-wrap">
+              <button class="spotlight-toggle-btn active" id="spotBtnStudio" onclick="toggleSpotlightView('studio')">In studio</button>
+              <button class="spotlight-toggle-btn" id="spotBtnRoom" onclick="toggleSpotlightView('room')">In a room</button>
+            </div>
+          </div>
+        </div>
+        <div class="spotlight-visual">
+          <img id="spotlightImg" src="assets/macliva/client-bodhi-buddha.jpg" alt="Bodhi Tree Serenity Buddha Spotlight">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5C. 3-COLUMN WARM SAND HELP BAR
+       ========================================================================== -->
+  <section class="help-bar-section">
+    <div class="container">
+      <div class="help-bar-card">
+        <div class="help-item">
+          <h5>A little clarity.</h5>
+          <p>See exact heights, widths &amp; weights side by side before choosing.</p>
+          <a href="#compare" class="editorial-link-pill">Compare sizes &rarr;</a>
+        </div>
+        <div class="help-item">
+          <h5>Closer to the details.</h5>
+          <p>Explore mineral resin casting, hand patinas, and transit foam boxes.</p>
+          <a href="#materials" class="editorial-link-pill">Explore materials &rarr;</a>
+        </div>
+        <div class="help-item">
+          <h5>A question in mind?</h5>
+          <p>Ask our Bengaluru team about gifting, sizing, or delivery slots.</p>
+          <button onclick="openWhatsAppConcierge()" class="editorial-link-pill">Get in touch &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5D. A CLOSER LOOK (MATERIAL & CRAFT ACCORDION)
+       ========================================================================== -->
+  <section class="closer-look-section" id="materials">
+    <div class="container">
+      <div class="editorial-head" style="margin-bottom: 24px;">
+        <div>
+          <span class="editorial-eyebrow">Materials &amp; Details</span>
+          <h2 class="editorial-title">A closer look.</h2>
+        </div>
+      </div>
+
+      <div class="closer-look-grid">
+        <div class="closer-visual-box">
+          <img id="closerLookImg" src="assets/macliva/client-bodhi-buddha.jpg" alt="Material & Finish Detail">
+        </div>
+
+        <div class="material-accordion-list">
+          <div class="material-acc-item active" onclick="selectMaterialAccordion(this, 'assets/macliva/client-bodhi-buddha.jpg')">
+            <div class="material-acc-head">
+              <span>Cold-Cast Mineral Resin</span>
+              <span>&minus;</span>
+            </div>
+            <div class="material-acc-body">
+              High-density resin blended with natural stone powder gives every piece a grounded 1.3 kg to 2.1 kg feel—never hollow or top-heavy on shelves.
+            </div>
+          </div>
+
+          <div class="material-acc-item" onclick="selectMaterialAccordion(this, 'assets/macliva/hangtag-mockup.png')">
+            <div class="material-acc-head">
+              <span>Hand-Applied Antique Patina</span>
+              <span>+</span>
+            </div>
+            <div class="material-acc-body">
+              Each idol and sculpture is individually finished with lead-free bronze, metallic gold, and matte obsidian sealers so highlights catch natural warm light.
+            </div>
+          </div>
+
+          <div class="material-acc-item" onclick="selectMaterialAccordion(this, 'assets/macliva/tote-mockup.png')">
+            <div class="material-acc-head">
+              <span>Custom Precision-Cut Gift Boxes</span>
+              <span>+</span>
+            </div>
+            <div class="material-acc-body">
+              Delivered inside shock-proof precision-molded EPS foam cavities and Macliva presentation boxes—backed by our 7-day transit replacement promise.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5E. BETTER TOGETHER (INTERACTIVE ROOM HOTSPOTS)
+       ========================================================================== -->
+  <section class="better-together-section">
+    <div class="container">
+      <div class="editorial-head" style="margin-bottom: 24px;">
+        <div>
+          <span class="editorial-eyebrow">In Good Company</span>
+          <h2 class="editorial-title">Better together.</h2>
+        </div>
+        <a href="#products" class="editorial-link-pill">Shop the look &rarr;</a>
+      </div>
+
+      <div class="better-together-grid">
+        <div class="hotspot-scene-wrap">
+          <img src="assets/macliva/room-living-console.jpg" alt="Styled Living Console">
+          <button class="hotspot-dot active" style="left: 34%; top: 44%;" onclick="selectHotspot(0, this)" title="Bodhi Tree Serenity Buddha">1</button>
+          <button class="hotspot-dot" style="left: 60%; top: 48%;" onclick="selectHotspot(1, this)" title="Eternal Embrace Dancing Couple">2</button>
+          <button class="hotspot-dot" style="left: 78%; top: 56%;" onclick="selectHotspot(2, this)" title="Nordic Textured Golden Owl">3</button>
+        </div>
+
+        <div class="together-list">
+          <div class="together-item active" data-hotspot-idx="0" onclick="openQuickModal('bodhi-buddha')">
+            <img src="assets/macliva/client-bodhi-buddha.jpg" alt="Bodhi Tree Buddha">
+            <div style="flex: 1;">
+              <strong style="display: block; font-size: 14px; color: var(--charcoal);">Bodhi Tree Serenity Buddha</strong>
+              <span style="font-size: 12.5px; color: var(--text-muted);">₹2,799 &middot; 14" Console</span>
+            </div>
+            <span class="space-arrow-btn" style="position: static; width: 30px; height: 30px; border: 1px solid var(--border-color);">&rarr;</span>
+          </div>
+
+          <div class="together-item" data-hotspot-idx="1" onclick="openQuickModal('dancing-couple')">
+            <img src="assets/macliva/client-dancing-couple.jpg" alt="Eternal Embrace Dancing Couple">
+            <div style="flex: 1;">
+              <strong style="display: block; font-size: 14px; color: var(--charcoal);">Eternal Embrace Dancing Couple</strong>
+              <span style="font-size: 12.5px; color: var(--text-muted);">₹3,199 &middot; 15" Living Room</span>
+            </div>
+            <span class="space-arrow-btn" style="position: static; width: 30px; height: 30px; border: 1px solid var(--border-color);">&rarr;</span>
+          </div>
+
+          <div class="together-item" data-hotspot-idx="2" onclick="openQuickModal('golden-owl')">
+            <img src="assets/macliva/client-golden-owl.jpg" alt="Nordic Textured Golden Owl">
+            <div style="flex: 1;">
+              <strong style="display: block; font-size: 14px; color: var(--charcoal);">Nordic Textured Golden Owl</strong>
+              <span style="font-size: 12.5px; color: var(--text-muted);">₹2,199 &middot; 9" Study Desk</span>
+            </div>
+            <span class="space-arrow-btn" style="position: static; width: 30px; height: 30px; border: 1px solid var(--border-color);">&rarr;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5F. A CLEARER VIEW. A BETTER FIT. (INTERACTIVE SIZE COMPARISON TOOL)
+       ========================================================================== -->
+  <section class="compare-section" id="compare">
+    <div class="container">
+      <div class="compare-tool-card">
+        <div class="editorial-head" style="margin-bottom: 0;">
+          <div>
+            <span class="editorial-eyebrow">Size &amp; Space</span>
+            <h2 class="editorial-title">A clearer view.<br>A better fit.</h2>
+          </div>
+          <p style="font-size: 13.5px; color: var(--text-muted); max-width: 300px;">Compare any two Macliva pieces side-by-side to check shelf height, footprint, and weight before ordering.</p>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-selectors">
+            <div class="compare-select-box">
+              <label for="comparePieceA">Piece A</label>
+              <select id="comparePieceA" onchange="updateCompareTool()">
+                <option value="bodhi-buddha" selected>Bodhi Tree Serenity Buddha (14" H)</option>
+                <option value="crescent-buddha">Crescent Moon Dhyana Buddha (11" H)</option>
+                <option value="dancing-couple">Eternal Embrace Dancing Couple (15" H)</option>
+                <option value="golden-owl">Nordic Textured Golden Owl (9" H)</option>
+                <option value="nordic-reindeer">Nordic Geometric Reindeer Pair (12" H)</option>
+                <option value="wine-holder">Art Deco Wine Bottle Holder (13.5" H)</option>
+              </select>
+            </div>
+
+            <div class="compare-select-box">
+              <label for="comparePieceB">Piece B</label>
+              <select id="comparePieceB" onchange="updateCompareTool()">
+                <option value="bodhi-buddha">Bodhi Tree Serenity Buddha (14" H)</option>
+                <option value="crescent-buddha" selected>Crescent Moon Dhyana Buddha (11" H)</option>
+                <option value="dancing-couple">Eternal Embrace Dancing Couple (15" H)</option>
+                <option value="golden-owl">Nordic Textured Golden Owl (9" H)</option>
+                <option value="nordic-reindeer">Nordic Geometric Reindeer Pair (12" H)</option>
+                <option value="wine-holder">Art Deco Wine Bottle Holder (13.5" H)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="compare-stage">
+            <div class="compare-bars">
+              <div class="compare-piece-col">
+                <div class="compare-rect" id="compareBoxA" style="height: 135px;">
+                  <img id="compareImgA" src="assets/macliva/client-bodhi-buddha.jpg" alt="Piece A">
+                </div>
+                <strong id="compareNameA" style="font-size: 12.5px; text-align: center;">Bodhi Buddha</strong>
+              </div>
+              <div class="compare-piece-col">
+                <div class="compare-rect" id="compareBoxB" style="height: 105px;">
+                  <img id="compareImgB" src="assets/macliva/client-crescent-buddha.jpg" alt="Piece B">
+                </div>
+                <strong id="compareNameB" style="font-size: 12.5px; text-align: center;">Crescent Buddha</strong>
+              </div>
+            </div>
+
+            <div class="compare-stats-row">
+              <div class="compare-stat-box">
+                <strong id="compareHeightDiff">+3.0 in</strong>
+                <span>Height difference</span>
+              </div>
+              <div class="compare-stat-box">
+                <strong id="compareWeightA">2.10 kg</strong>
+                <span>Piece A weight</span>
+              </div>
+              <div class="compare-stat-box">
+                <strong id="compareWeightB">1.50 kg</strong>
+                <span>Piece B weight</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -2146,6 +3147,62 @@
   </section>
 
   <!-- ==========================================================================
+       10B. GOOD TO KNOW (SPLIT FAQ ACCORDION)
+       ========================================================================== -->
+  <section class="faq-split-section" id="faq">
+    <div class="container faq-split-grid">
+      <div>
+        <span class="editorial-eyebrow">Good to know</span>
+        <h2 class="editorial-title" style="font-size: 36px; margin-bottom: 12px;">Good to know.</h2>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Clear answers on material weight, transit-safe packaging, and delivery timelines across India.</p>
+        <button onclick="openWhatsAppConcierge()" class="editorial-link-pill">Ask on WhatsApp &rarr;</button>
+      </div>
+
+      <div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleSplitFaq(this)">
+            <span>How are fragile sculptures packed to prevent transit breakage?</span>
+            <span>&minus;</span>
+          </div>
+          <div class="faq-a" style="display: block;">
+            Every piece ships inside a custom-molded high-density EPS foam cavity housed within a double-walled corrugated box, backed by our 7-day zero-cost replacement guarantee.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleSplitFaq(this)">
+            <span>Are these heavyweight pieces or hollow plastic?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-a" style="display: none;">
+            All 6 core pieces are solid cold-cast mineral stone &amp; resin composites weighing between 1.30 kg and 2.10 kg so they sit steadily on consoles, desks, and sideboards.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleSplitFaq(this)">
+            <span>How quickly do orders dispatch across India?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-a" style="display: none;">
+            Orders dispatch within 24–48 hours from Bengaluru with insured express delivery (complimentary on orders above ₹2,999).
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleSplitFaq(this)">
+            <span>Do you offer corporate or housewarming bulk gifting?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-a" style="display: none;">
+            Yes—reach our studio via the Contact form or WhatsApp concierge for curated gift box pricing on 10+ units.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
        CONTACT US & CUSTOMER CARE
        ========================================================================== -->
   <section class="story-section" id="contact" style="background: #FFFFFF; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 64px 0;">
@@ -2213,63 +3270,56 @@
   </section>
 
   <!-- ==========================================================================
-       11. FOOTER
+       11. FLOATING EDITORIAL FOOTER (FORMREST STYLE)
        ========================================================================== -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-col">
-        <img src="assets/macliva/logo-white.png?v=2" alt="MACLIVA" style="height: 32px; margin-bottom: 14px;">
-        <p style="font-size: 13.5px; line-height: 1.6; color: rgba(250, 246, 240, 0.8);">
-          <strong>MACLIVA HOME DECOR LLP</strong><br>
-          An India-based contemporary e-commerce venture bringing together beautiful, useful and thoughtfully selected products for everyday living.
-        </p>
-        <p style="margin-top: 12px; font-size: 12.5px; color: var(--gold); font-weight: 500;">
-          Inspired living. Everyday.
-        </p>
-      </div>
+  <footer class="floating-footer-wrap">
+    <img src="assets/macliva/storefront-mockup.png" alt="Macliva Interior Backdrop" class="floating-footer-bg">
+    <div class="container">
+      <div class="floating-footer-card">
+        <div class="floating-footer-top">
+          <div>
+            <img src="assets/macliva/logo-dark.png?v=2" alt="MACLIVA" style="height: 36px; margin-bottom: 14px;">
+            <p style="font-size: 13.5px; line-height: 1.6; color: var(--text-muted); max-width: 300px;">
+              <strong>MACLIVA HOME DECOR LLP</strong> &mdash; Thoughtfully selected home accents crafted in dense mineral stone composites and hand patinas.
+            </p>
+          </div>
 
-      <div class="footer-col">
-        <h4>Product Categories</h4>
-        <ul>
-          <li><a href="#products" onclick="filterCatalog('decor', document.querySelectorAll('.filter-pill')[1])">Exquisite Decor Collections</a></li>
-          <li><a href="#products" onclick="filterCatalog('utilities', document.querySelectorAll('.filter-pill')[2])">Home Utilities</a></li>
-          <li><a href="#products" onclick="filterCatalog('kitchen', document.querySelectorAll('.filter-pill')[3])">Kitchen &amp; Bathroom</a></li>
-          <li><a href="#products" onclick="filterCatalog('carcare', document.querySelectorAll('.filter-pill')[4])">Car Care</a></li>
-          <li><a href="#products" onclick="filterCatalog('wellness', document.querySelectorAll('.filter-pill')[5])">Health &amp; Wellness</a></li>
-          <li><a href="#products" onclick="filterCatalog('lifestyle', document.querySelectorAll('.filter-pill')[6])">Lifestyle</a></li>
-        </ul>
-      </div>
+          <div>
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="#products" onclick="filterCatalog('all', null)">All 6 Pieces</a></li>
+              <li><a href="#products" onclick="filterCatalog('spiritual', null)">Spiritual &amp; Sacred</a></li>
+              <li><a href="#products" onclick="filterCatalog('sculptures', null)">Modern Sculptures</a></li>
+              <li><a href="#products" onclick="filterCatalog('tabletop', null)">Tabletop Accents</a></li>
+              <li><a href="#products" onclick="filterCatalog('barware', null)">Hosting &amp; Barware</a></li>
+            </ul>
+          </div>
 
-      <div class="footer-col">
-        <h4>Customer Care &amp; Trust</h4>
-        <ul>
-          <li><a href="javascript:void(0)" onclick="openPolicyModal('shipping')">Shipping &amp; Delivery Information</a></li>
-          <li><a href="javascript:void(0)" onclick="openPolicyModal('returns')">Returns, Replacements &amp; Refunds</a></li>
-          <li><a href="javascript:void(0)" onclick="openPolicyModal('faqs')">Frequently Asked Questions (FAQs)</a></li>
-          <li><a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy &amp; Data Security</a></li>
-          <li><a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms &amp; Conditions</a></li>
-        </ul>
-      </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="#materials">Materials &amp; Patina</a></li>
+              <li><a href="#compare">Size Comparison</a></li>
+              <li><a href="#styling">Placement by Room</a></li>
+              <li><a href="#story">About Macliva</a></li>
+            </ul>
+          </div>
 
-      <div class="footer-col">
-        <h4>Bengaluru Studio Desk</h4>
-        <p style="font-size: 13px; color: rgba(250, 246, 240, 0.8);">Inquiries, Styling Advice &amp; Bulk Gifting:</p>
-        <p style="color: #FFFFFF; font-weight: 600; margin-top: 4px;">care@macliva.com</p>
-        <p style="color: #FFFFFF; font-weight: 600;">+91 86608 19023</p>
-        <p style="font-size: 12px; margin-top: 8px; color: rgba(250, 246, 240, 0.6);">Studio Hours: Mon - Sat, 10 AM – 7 PM IST</p>
-      </div>
-    </div>
+          <div>
+            <h4>Help</h4>
+            <ul>
+              <li><a href="#contact">Contact Studio</a></li>
+              <li><a href="javascript:void(0)" onclick="openPolicyModal('shipping')">Shipping &amp; Delivery</a></li>
+              <li><a href="javascript:void(0)" onclick="openPolicyModal('returns')">7-Day Replacement</a></li>
+              <li><a href="javascript:void(0)" onclick="openPolicyModal('faqs')">Care &amp; FAQs</a></li>
+            </ul>
+          </div>
+        </div>
 
-    <div class="container footer-bottom" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-      <div>
-        &copy; 2026 <strong>MACLIVA HOME DECOR LLP</strong>. All Rights Reserved. • Designed with contemporary elegance.
-      </div>
-      <div style="display: flex; gap: 16px; font-size: 12px;">
-        <a href="javascript:void(0)" onclick="openPolicyModal('shipping')" style="color: rgba(250, 246, 240, 0.7); text-decoration: none;">Shipping</a>
-        <a href="javascript:void(0)" onclick="openPolicyModal('returns')" style="color: rgba(250, 246, 240, 0.7); text-decoration: none;">Returns</a>
-        <a href="javascript:void(0)" onclick="openPolicyModal('privacy')" style="color: rgba(250, 246, 240, 0.7); text-decoration: none;">Privacy</a>
-        <a href="javascript:void(0)" onclick="openPolicyModal('terms')" style="color: rgba(250, 246, 240, 0.7); text-decoration: none;">Terms</a>
-        <a href="javascript:void(0)" onclick="openPolicyModal('faqs')" style="color: rgba(250, 246, 240, 0.7); text-decoration: none;">FAQs</a>
+        <div class="floating-footer-bottom">
+          <div>&copy; 2026 <strong>MACLIVA HOME DECOR LLP</strong>. All Rights Reserved.</div>
+          <a href="#hero" class="editorial-link-pill">Back to top &uarr;</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -3263,6 +4313,134 @@ Please share delivery confirmation and payment link.
       const tag = document.getElementById('categoryRoadmapTitle') ? document.getElementById('categoryRoadmapTitle').innerText : 'Upcoming Line';
       const text = encodeURIComponent('Hello Macliva Concierge, I would like early access notifications for the upcoming category: ' + tag);
       window.open('https://wa.me/918660819023?text=' + text, '_blank');
+    }
+
+    // FORMREST-INSPIRED INTERACTIVE CONTROLS
+    window.addEventListener('scroll', () => {
+      const hdr = document.getElementById('mainHeader');
+      if (!hdr) return;
+      if (window.scrollY > 80) hdr.classList.add('scrolled');
+      else hdr.classList.remove('scrolled');
+    });
+
+    const HERO_SLIDES = [
+      {
+        eyebrow: 'LIVING, WITH INTENTION',
+        title: 'Inspired living.<br>Everyday.',
+        subtitle: 'Thoughtfully selected home decor crafted in dense mineral stone composites, forged brass, and glazed ceramic.',
+        bg: 'assets/macliva/hero-lifestyle-staging.jpg?v=3',
+        productId: 'bodhi-buddha',
+        thumb: 'assets/macliva/client-bodhi-buddha.jpg',
+        name: 'Bodhi Tree Buddha',
+        price: '₹2,799 • 14" Console'
+      },
+      {
+        eyebrow: 'SCULPTURAL PRESENCE',
+        title: 'Make room for<br>a calmer corner.',
+        subtitle: 'Solid cold-cast silhouettes finished with hand-applied bronze and metallic gold leafing.',
+        bg: 'assets/macliva/room-living-console.jpg',
+        productId: 'dancing-couple',
+        thumb: 'assets/macliva/client-dancing-couple.jpg',
+        name: 'Dancing Couple Sculpture',
+        price: '₹3,199 • 15" Living'
+      },
+      {
+        eyebrow: 'SACRED SERENITY',
+        title: 'Crafted to anchor<br>quiet spaces.',
+        subtitle: 'Heavyweight tabletop accents packed in precision-molded foam gift boxes for safe India-wide delivery.',
+        bg: 'assets/macliva/room-meditation-alcove.jpg',
+        productId: 'crescent-buddha',
+        thumb: 'assets/macliva/client-crescent-buddha.jpg',
+        name: 'Crescent Moon Buddha',
+        price: '₹2,499 • 11" Alcove'
+      }
+    ];
+    let heroSlideIdx = 0;
+
+    function stepHeroSlide(dir) {
+      heroSlideIdx = (heroSlideIdx + dir + HERO_SLIDES.length) % HERO_SLIDES.length;
+      const s = HERO_SLIDES[heroSlideIdx];
+      document.getElementById('heroEyebrow').innerText = s.eyebrow;
+      document.getElementById('heroTitle').innerHTML = s.title;
+      document.getElementById('heroSubtitle').innerText = s.subtitle;
+      document.getElementById('heroBgImg').src = s.bg;
+      document.getElementById('heroPinnedThumb').src = s.thumb;
+      document.getElementById('heroPinnedName').innerText = s.name;
+      document.getElementById('heroPinnedPrice').innerText = s.price;
+      document.getElementById('heroSlideCounter').innerText = '0' + (heroSlideIdx + 1) + ' / 03';
+    }
+
+    function toggleSpotlightView(mode) {
+      const img = document.getElementById('spotlightImg');
+      const bStudio = document.getElementById('spotBtnStudio');
+      const bRoom = document.getElementById('spotBtnRoom');
+      if (!img) return;
+      if (mode === 'room') {
+        img.src = 'assets/macliva/room-meditation-alcove.jpg';
+        bRoom.classList.add('active');
+        bStudio.classList.remove('active');
+      } else {
+        img.src = 'assets/macliva/client-bodhi-buddha.jpg';
+        bStudio.classList.add('active');
+        bRoom.classList.remove('active');
+      }
+    }
+
+    function selectMaterialAccordion(el, imgPath) {
+      document.querySelectorAll('.material-acc-item').forEach(item => {
+        item.classList.remove('active');
+        const icon = item.querySelector('.material-acc-head span:last-child');
+        if (icon) icon.innerText = '+';
+      });
+      el.classList.add('active');
+      const icon = el.querySelector('.material-acc-head span:last-child');
+      if (icon) icon.innerText = '−';
+      const img = document.getElementById('closerLookImg');
+      if (img) img.src = imgPath;
+    }
+
+    function selectHotspot(idx, btn) {
+      document.querySelectorAll('.hotspot-dot').forEach(d => d.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.together-item').forEach((item, i) => {
+        item.classList.toggle('active', i === idx);
+      });
+    }
+
+    const COMPARE_SPECS = {
+      'bodhi-buddha': { name: 'Bodhi Buddha', h: 14, wKg: '2.10 kg', img: 'assets/macliva/client-bodhi-buddha.jpg' },
+      'crescent-buddha': { name: 'Crescent Buddha', h: 11, wKg: '1.50 kg', img: 'assets/macliva/client-crescent-buddha.jpg' },
+      'dancing-couple': { name: 'Dancing Couple', h: 15, wKg: '1.95 kg', img: 'assets/macliva/client-dancing-couple.jpg' },
+      'golden-owl': { name: 'Golden Owl', h: 9, wKg: '1.30 kg', img: 'assets/macliva/client-golden-owl.jpg' },
+      'nordic-reindeer': { name: 'Reindeer Pair', h: 12, wKg: '1.65 kg', img: 'assets/macliva/client-nordic-reindeer.jpg' },
+      'wine-holder': { name: 'Wine Holder', h: 13.5, wKg: '1.40 kg', img: 'assets/macliva/client-wine-holder.jpg' }
+    };
+
+    function updateCompareTool() {
+      const idA = document.getElementById('comparePieceA').value;
+      const idB = document.getElementById('comparePieceB').value;
+      const a = COMPARE_SPECS[idA];
+      const b = COMPARE_SPECS[idB];
+      if (!a || !b) return;
+      document.getElementById('compareImgA').src = a.img;
+      document.getElementById('compareImgB').src = b.img;
+      document.getElementById('compareNameA').innerText = a.name + ' (' + a.h + '")';
+      document.getElementById('compareNameB').innerText = b.name + ' (' + b.h + '")';
+      document.getElementById('compareBoxA').style.height = Math.round(70 + (a.h / 15) * 75) + 'px';
+      document.getElementById('compareBoxB').style.height = Math.round(70 + (b.h / 15) * 75) + 'px';
+      const diff = (a.h - b.h).toFixed(1);
+      document.getElementById('compareHeightDiff').innerText = (diff > 0 ? '+' : '') + diff + ' in';
+      document.getElementById('compareWeightA').innerText = a.wKg;
+      document.getElementById('compareWeightB').innerText = b.wKg;
+    }
+
+    function toggleSplitFaq(el) {
+      const ans = el.nextElementSibling;
+      const icon = el.querySelector('span:last-child');
+      if (!ans) return;
+      const isOpen = ans.style.display === 'block';
+      ans.style.display = isOpen ? 'none' : 'block';
+      if (icon) icon.innerText = isOpen ? '+' : '−';
     }
 
 </script>
