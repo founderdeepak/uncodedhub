@@ -2968,6 +2968,9 @@
         <div id="modalPrice" class="modal-price"></div>
         <p id="modalDesc" class="modal-desc"></p>
 
+        <!-- Amazon-style Key Highlights -->
+        <div id="modalHighlights" style="background: var(--cream); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 14px; font-size: 12.5px; line-height: 1.55; color: var(--charcoal);"></div>
+
         <table class="modal-meta-table">
           <tr>
             <td>Material &amp; Casting</td>
@@ -2998,6 +3001,12 @@
             <td>Protective Double-Walled Transit Box + Precision Foam Cushioning</td>
           </tr>
         </table>
+
+        <!-- Dedicated Care Callout -->
+        <div style="background: #FBF4EA; border-left: 3px solid var(--gold); padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; font-size: 12px; color: var(--charcoal); line-height: 1.5;">
+          <strong style="color: var(--primary); text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; display: block; margin-bottom: 2px;">Care Instructions</strong>
+          Wipe gently with a soft, dry cloth. Avoid water soaking or abrasive cleaners, and lift from the weighted base when moving.
+        </div>
 
         <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; font-size: 12px; color: var(--text-muted);">
           <span>Quality Inspected</span>
@@ -3662,6 +3671,18 @@
       document.getElementById('modalDimensions').innerText = p.dimensions;
       document.getElementById('modalWeight').innerText = p.weight;
 
+      const highlightsEl = document.getElementById('modalHighlights');
+      if (highlightsEl) {
+        highlightsEl.innerHTML = `
+          <strong style="display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--primary); margin-bottom:6px;">About This Piece</strong>
+          <ul style="margin:0; padding-left:16px; display:flex; flex-direction:column; gap:4px;">
+            <li><strong>Finish:</strong> ${p.finish}</li>
+            <li><strong>Ideal Placement:</strong> ${p.room}</li>
+            <li><strong>Shipping:</strong> Free Pan-India delivery in 3&ndash;5 days (zero charges)</li>
+          </ul>
+        `;
+      }
+
       document.getElementById('modalAddBtn').onclick = () => {
         addToBag(p.id);
         closeQuickModal();
@@ -3675,37 +3696,46 @@
           { name: 'Angle 1: Front Studio View', img: 'assets/macliva/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png' },
           { name: 'Angle 2: Tree-of-Life Backdrop', img: 'assets/macliva/Product 1 Angle 2 Golden Buddha with Tree-of-Life Backdrop.png' },
           { name: 'Angle 3: Mosaic Robes Detail', img: 'assets/macliva/Product 1 Angle 3 Golden Buddha with Mosaic Robes.png' },
-          { name: 'Angle 4: Console Still Life', img: 'assets/macliva/Product 1 Angle 4 Golden Buddha Console Still Life.png' }
+          { name: 'Angle 4: Console Still Life', img: 'assets/macliva/Product 1 Angle 4 Golden Buddha Console Still Life.png' },
+          { name: 'Angle 5: Meditation Room View', img: 'assets/macliva/Meditation Space Golden Buddha Meditation Altar.png' },
+          { name: 'Angle 6: Styled Trio Console', img: 'assets/macliva/Better Together — 3-Product Console Scene Warmly Lit Buddha, Dance, and Owl Display.png' }
         ],
         'crescent-buddha': [
           { name: 'Angle 1: Crescent Moon Front', img: 'assets/macliva/Product 2 Angle 1 Ornate Buddha with Crescent Moon Arc.png' },
           { name: 'Angle 2: Warm Studio Light', img: 'assets/macliva/Product 2 Angle 2 Ornate Buddha Sculpture in Warm Studio Light.png' },
           { name: 'Angle 3: Embossed Robes Close-Up', img: 'assets/macliva/Product 2 Angle 3 Serene Buddha in Vibrant Embossed Robes.png' },
-          { name: 'Angle 4: Meditation Vignette', img: 'assets/macliva/Product 2 Angle 4 Serene Buddha Meditation Vignette.png' }
+          { name: 'Angle 4: Meditation Vignette', img: 'assets/macliva/Product 2 Angle 4 Serene Buddha Meditation Vignette.png' },
+          { name: 'Angle 5: Sunlit Alcove View', img: 'assets/macliva/Hero Slide 3 — Widescreen Editorial Banner Ornate Buddha Shrine in Warm Sunlight.png' }
         ],
         'dancing-couple': [
           { name: 'Angle 1: Front Studio View', img: 'assets/macliva/Product 3 Angle 1 Golden Figures on Chic Stays Books.png' },
           { name: 'Angle 2: Warm Living Room', img: 'assets/macliva/Product 3 Angle 2 Dancing Couple Sculpture in Warm Living Room.png' },
           { name: 'Angle 3: Gold & Matte Detail', img: 'assets/macliva/Product 3 Angle 3 Golden Heads in Flowing Black Sculpture.png' },
-          { name: 'Angle 4: Modern Console Vignette', img: 'assets/macliva/Product 3 Angle 4 Modern Console Vignette with Dancing Sculpture.png' }
+          { name: 'Angle 4: Modern Console Vignette', img: 'assets/macliva/Product 3 Angle 4 Modern Console Vignette with Dancing Sculpture.png' },
+          { name: 'Angle 5: Olive Wall Styling', img: 'assets/macliva/Hero Slide 2 — Widescreen Editorial Banner Modern Olive Wall Sculptural Display.png' },
+          { name: 'Angle 6: Styled Trio Console', img: 'assets/macliva/Better Together — 3-Product Console Scene Warmly Lit Buddha, Dance, and Owl Display.png' }
         ],
         'golden-owl': [
           { name: 'Angle 1: Front Still Life', img: 'assets/macliva/Product 4 Angle 1 Opulent Golden Owl Still Life.png' },
           { name: 'Angle 2: Three-Quarter Angle', img: 'assets/macliva/Product 4 Angle 2 Three-Quarter Gold Textured Owl Sculpture.png' },
           { name: 'Angle 3: Macro Texture Close-Up', img: 'assets/macliva/Product 4 Angle 3 Golden Owl Figurine Macro Close-Up.png' },
-          { name: 'Angle 4: Console Still Life', img: 'assets/macliva/Product 4 Angle 4 Golden Owl Console Still Life.png' }
+          { name: 'Angle 4: Console Still Life', img: 'assets/macliva/Product 4 Angle 4 Golden Owl Console Still Life.png' },
+          { name: 'Angle 5: Study Desk Placement', img: 'assets/macliva/Study Desk Golden Owl Study Desk vignette.png' },
+          { name: 'Angle 6: Styled Trio Console', img: 'assets/macliva/Better Together — 3-Product Console Scene Warmly Lit Buddha, Dance, and Owl Display.png' }
         ],
         'nordic-reindeer': [
           { name: 'Angle 1: Front Vignette', img: 'assets/macliva/Product 5 Angle 1 Elegant Gold-Accented Deer Vignette.png' },
           { name: 'Angle 2: Faceted Detail', img: 'assets/macliva/Product 5 Angle 2 Faceted White Deer and Golden Antlers.png' },
           { name: 'Angle 3: Antler Display Angle', img: 'assets/macliva/Product 5 Angle 3 Geometric Gold-Antler Deer Display.png' },
-          { name: 'Angle 4: Candlelit Console', img: 'assets/macliva/Product 5 Angle 4 Golden Deer and Candlelit Console Vignette.png' }
+          { name: 'Angle 4: Candlelit Console', img: 'assets/macliva/Product 5 Angle 4 Golden Deer and Candlelit Console Vignette.png' },
+          { name: 'Angle 5: Living Room Console', img: 'assets/macliva/Living Room Console Elegant Gold-Accented Reindeer Console Display.png' }
         ],
         'wine-holder': [
           { name: 'Angle 1: Front Studio View', img: 'assets/macliva/Product 6 Angle 1 Teal Gown Wine Bottle Holder.png' },
           { name: 'Angle 2: Sculptural Profile', img: 'assets/macliva/Product 6 Angle 2 Teal and Gold Wine Holder Sculpture.png' },
           { name: 'Angle 3: Golden Fan Detail', img: 'assets/macliva/Product 6 Angle 3 Golden Fan Figurine with Turquoise Details.png' },
-          { name: 'Angle 4: Dining Display', img: 'assets/macliva/Product 6 Angle 4 Elegant Teal and Gold Wine Holder Display.png' }
+          { name: 'Angle 4: Dining Display', img: 'assets/macliva/Product 6 Angle 4 Elegant Teal and Gold Wine Holder Display.png' },
+          { name: 'Angle 5: Dining Sideboard View', img: 'assets/macliva/Dining Sideboard Art Deco Lady Wine Bar Display.png' }
         ]
       };
       const angles = CUSTOM_ANGLES[p.id] || [
