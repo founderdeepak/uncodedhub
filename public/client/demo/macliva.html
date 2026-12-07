@@ -1345,22 +1345,110 @@
     }
 
     /* ==========================================================================
-       9. QUICK VIEW MODAL
+       9. QUICK VIEW POPUP (COMPACT) & DEDICATED PRODUCT DETAIL PAGE (FULL)
        ========================================================================== */
     .quick-modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(25, 34, 24, 0.7);
+      background: rgba(25, 34, 24, 0.65);
       backdrop-filter: blur(6px);
-      z-index: 950;
+      z-index: 10500;
       display: none;
-      flex-direction: column;
-      background: var(--cream);
-      padding: 0;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
       overflow-y: auto;
     }
 
     .quick-modal-backdrop.open {
+      display: flex;
+    }
+
+    .quick-modal-card {
+      background: #FFFFFF;
+      border-radius: 20px;
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 24px 60px rgba(25, 34, 24, 0.25);
+    }
+
+    .qv-media {
+      background: #FBF4EA;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .qv-main-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+    }
+
+    .qv-main-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .qv-thumbs {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .qv-body {
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 10;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      border: 1px solid var(--border-color);
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--charcoal);
+      font-size: 20px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .modal-close-btn:hover {
+      background: var(--charcoal);
+      color: #FFFFFF;
+    }
+
+    .pdp-page-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 950;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+
+    .pdp-page-overlay.open {
       display: flex;
     }
 
@@ -1395,6 +1483,7 @@
       border-radius: var(--radius-full);
       border: 1px solid var(--border-color);
       background: var(--cream);
+      cursor: pointer;
     }
     .pdp-back-btn:hover {
       border-color: var(--primary);
@@ -1406,7 +1495,7 @@
       color: var(--text-muted);
     }
 
-    .quick-modal-card {
+    .pdp-page-card {
       background: #FFFFFF;
       border-radius: var(--radius-lg);
       max-width: 1200px;
@@ -1418,10 +1507,6 @@
       grid-template-columns: 1.02fr 0.98fr;
       border: 1px solid var(--border-color);
       box-shadow: var(--shadow-md);
-    }
-
-    .modal-close-btn {
-      display: none;
     }
 
     .modal-media {
@@ -1803,6 +1888,17 @@
       }
 
       .quick-modal-card {
+        grid-template-columns: 1fr !important;
+        width: 100% !important;
+        max-height: 92vh !important;
+        border-radius: 16px !important;
+      }
+
+      .qv-thumbs {
+        grid-template-columns: repeat(4, 1fr) !important;
+      }
+
+      .pdp-page-card {
         grid-template-columns: 1fr !important;
         width: 100% !important;
         margin: 0 0 24px !important;
@@ -2698,8 +2794,8 @@
 
     <div class="hero-bottom-bar">
       <div class="container hero-bottom-inner">
-        <div class="hero-pinned-card" id="heroPinnedCard" onclick="openQuickModal(HERO_SLIDES[heroSlideIdx].productId)">
-          <img id="heroPinnedThumb" src="assets/macliva/product-01/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png" alt="Featured Piece" class="hero-pinned-thumb">
+        <div class="hero-pinned-card" id="heroPinnedCard" onclick="openProductPage(HERO_SLIDES[heroSlideIdx].productId)">
+          <img id="heroPinnedThumb" src="assets/macliva/product-01/img-1.webp" alt="Featured Piece" class="hero-pinned-thumb">
           <div class="hero-pinned-meta">
             <strong id="heroPinnedName">Bodhi Tree Buddha</strong>
             <span id="heroPinnedPrice">₹2,799 • 14" Console</span>
@@ -2766,7 +2862,7 @@
       <div class="spaces-grid">
         <div class="space-card" onclick="filterCatalog('spiritual', null); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
           <div class="space-img-wrap">
-            <img src="assets/macliva/product-01/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png" alt="Spiritual & Sacred Decor">
+            <img src="assets/macliva/product-01/img-1.webp" alt="Spiritual & Sacred Decor">
             <span class="space-arrow-btn">&nearr;</span>
           </div>
           <h4>Spiritual</h4>
@@ -2775,7 +2871,7 @@
 
         <div class="space-card" onclick="filterCatalog('sculptures', null); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
           <div class="space-img-wrap">
-            <img src="assets/macliva/product-03/Product 3 Angle 1 Golden Figures on Chic Stays Books.png" alt="Modern Abstract Sculptures">
+            <img src="assets/macliva/product-03/img-1.webp" alt="Modern Abstract Sculptures">
             <span class="space-arrow-btn">&nearr;</span>
           </div>
           <h4>Sculptures</h4>
@@ -2784,7 +2880,7 @@
 
         <div class="space-card" onclick="filterCatalog('tabletop', null); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
           <div class="space-img-wrap">
-            <img src="assets/macliva/product-04/Product 4 Angle 1 Opulent Golden Owl Still Life.png" alt="Tabletop Accents">
+            <img src="assets/macliva/product-04/img-1.webp" alt="Tabletop Accents">
             <span class="space-arrow-btn">&nearr;</span>
           </div>
           <h4>Tabletop</h4>
@@ -2793,7 +2889,7 @@
 
         <div class="space-card" onclick="filterCatalog('barware', null); document.getElementById('products').scrollIntoView({behavior:'smooth'});">
           <div class="space-img-wrap">
-            <img src="assets/macliva/product-06/Product 6 Angle 1 Teal Gown Wine Bottle Holder.png" alt="Hosting & Barware">
+            <img src="assets/macliva/product-06/img-1.webp" alt="Hosting & Barware">
             <span class="space-arrow-btn">&nearr;</span>
           </div>
           <h4>Hosting</h4>
@@ -2872,7 +2968,7 @@
           <h2 class="spotlight-title">A calmer<br>point of view.</h2>
           <p class="spotlight-desc">Thoughtfully crafted to anchor consoles, sideboards, and quiet corners — bringing refined warmth to your home without feeling out of reach.</p>
           <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
-            <button class="hero-btn-outline" onclick="openQuickModal('bodhi-buddha')">Explore Bodhi Buddha &rarr;</button>
+            <button class="hero-btn-outline" onclick="openProductPage('bodhi-buddha')">Explore Bodhi Buddha &rarr;</button>
           </div>
           <div style="margin-top: 22px;">
             <div class="spotlight-toggle-wrap">
@@ -2882,7 +2978,7 @@
           </div>
         </div>
         <div class="spotlight-visual">
-          <img id="spotlightImg" src="assets/macliva/product-01/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png" alt="Bodhi Tree Serenity Buddha Spotlight">
+          <img id="spotlightImg" src="assets/macliva/product-01/img-1.webp" alt="Bodhi Tree Serenity Buddha Spotlight">
         </div>
       </div>
     </div>
@@ -2922,11 +3018,11 @@
 
       <div class="closer-look-grid">
         <div class="closer-visual-box">
-          <img id="closerLookImg" src="assets/macliva/product-01/Product 1 Angle 3 Golden Buddha with Mosaic Robes.png" alt="Material & Finish Detail">
+          <img id="closerLookImg" src="assets/macliva/product-01/img-3.webp" alt="Material & Finish Detail">
         </div>
 
         <div class="material-accordion-list">
-          <div class="material-acc-item active" onclick="selectMaterialAccordion(this, 'assets/macliva/product-01/Product 1 Angle 3 Golden Buddha with Mosaic Robes.png')">
+          <div class="material-acc-item active" onclick="selectMaterialAccordion(this, 'assets/macliva/product-01/img-3.webp')">
             <div class="material-acc-head">
               <span>Balanced, Lasting Build</span>
               <span>&minus;</span>
@@ -2982,8 +3078,8 @@
         </div>
 
         <div class="together-list">
-          <div class="together-item active" data-hotspot-idx="0" onclick="openQuickModal('bodhi-buddha')">
-            <img src="assets/macliva/product-01/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png" alt="Bodhi Tree Buddha">
+          <div class="together-item active" data-hotspot-idx="0" onclick="openProductPage('bodhi-buddha')">
+            <img src="assets/macliva/product-01/img-1.webp" alt="Bodhi Tree Buddha">
             <div style="flex: 1;">
               <strong style="display: block; font-size: 14px; color: var(--charcoal);">Bodhi Tree Serenity Buddha</strong>
               <span style="font-size: 12.5px; color: var(--text-muted);">₹2,799 &middot; 14" Console</span>
@@ -2991,8 +3087,8 @@
             <span class="space-arrow-btn" style="position: static; width: 30px; height: 30px; border: 1px solid var(--border-color);">&rarr;</span>
           </div>
 
-          <div class="together-item" data-hotspot-idx="1" onclick="openQuickModal('dancing-couple')">
-            <img src="assets/macliva/product-03/Product 3 Angle 1 Golden Figures on Chic Stays Books.png" alt="Eternal Embrace Dancing Couple">
+          <div class="together-item" data-hotspot-idx="1" onclick="openProductPage('dancing-couple')">
+            <img src="assets/macliva/product-03/img-1.webp" alt="Eternal Embrace Dancing Couple">
             <div style="flex: 1;">
               <strong style="display: block; font-size: 14px; color: var(--charcoal);">Eternal Embrace Dancing Couple</strong>
               <span style="font-size: 12.5px; color: var(--text-muted);">₹3,199 &middot; 15" Living Room</span>
@@ -3000,8 +3096,8 @@
             <span class="space-arrow-btn" style="position: static; width: 30px; height: 30px; border: 1px solid var(--border-color);">&rarr;</span>
           </div>
 
-          <div class="together-item" data-hotspot-idx="2" onclick="openQuickModal('golden-owl')">
-            <img src="assets/macliva/product-04/Product 4 Angle 1 Opulent Golden Owl Still Life.png" alt="Nordic Textured Golden Owl">
+          <div class="together-item" data-hotspot-idx="2" onclick="openProductPage('golden-owl')">
+            <img src="assets/macliva/product-04/img-1.webp" alt="Nordic Textured Golden Owl">
             <div style="flex: 1;">
               <strong style="display: block; font-size: 14px; color: var(--charcoal);">Nordic Textured Golden Owl</strong>
               <span style="font-size: 12.5px; color: var(--text-muted);">₹2,199 &middot; 9" Study Desk</span>
@@ -3048,7 +3144,7 @@
         <img src="assets/macliva/storefront-mockup.png" alt="Macliva Boutique Storefront" class="mockup-card-img">
         <img src="assets/macliva/tote-mockup.png" alt="Macliva Organic Cotton Tote" class="mockup-card-img">
         <img src="assets/macliva/hangtag-mockup.png" alt="Macliva Luxury Hangtags" class="mockup-card-img">
-        <img src="assets/macliva/product-01/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png" alt="Artisan Bodhi Tree" class="mockup-card-img">
+        <img src="assets/macliva/product-01/img-1.webp" alt="Artisan Bodhi Tree" class="mockup-card-img">
       </div>
 
       <div class="story-content">
@@ -3186,12 +3282,12 @@
   </aside>
 
   <!-- ==========================================================================
-       9. DEDICATED FLAGSHIP PRODUCT DETAIL PAGE (PDP)
+       9A. DEDICATED FLAGSHIP PRODUCT DETAIL PAGE (PDP)
        ========================================================================== -->
-  <div class="quick-modal-backdrop" id="quickModal" onclick="handleModalBackdropClick(event)">
+  <div class="pdp-page-overlay" id="pdpPageView">
     <div class="pdp-topbar">
       <div class="pdp-topbar-inner">
-        <button type="button" class="pdp-back-btn" onclick="closeQuickModal()">
+        <button type="button" class="pdp-back-btn" onclick="closeProductPage()">
           &larr; Back to Collection
         </button>
         <div class="pdp-breadcrumb" id="pdpBreadcrumb">Home &nbsp;/&nbsp; Exquisite Decor &nbsp;/&nbsp; Product</div>
@@ -3202,19 +3298,15 @@
       </div>
     </div>
 
-    <div class="quick-modal-card">
-      <button class="modal-close-btn" onclick="closeQuickModal()">&times;</button>
-      
+    <div class="pdp-page-card">
       <div class="modal-media">
         <div class="modal-media-main" id="modalMediaMain" onmousemove="moveZoomLens(event)" onmouseenter="showZoomLens(true)" onmouseleave="showZoomLens(false)">
           <img id="modalImg" src="" alt="Product View" style="transition: opacity 0.2s ease;">
           <div id="zoomLens" class="zoom-lens"></div>
-          <span id="modalAngleBadge" style="position: absolute; bottom: 12px; left: 12px; background: rgba(35, 43, 34, 0.85); color: #FFFFFF; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 9999px; backdrop-filter: blur(4px); pointer-events: none;">Angle 1: Front Studio View</span>
+          <span id="modalAngleBadge" style="position: absolute; bottom: 12px; left: 12px; background: rgba(35, 43, 34, 0.85); color: #FFFFFF; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 9999px; backdrop-filter: blur(4px); pointer-events: none;">Studio Front</span>
           <span class="zoom-hint-pill">Hover to zoom</span>
         </div>
-        <div id="modalAngleGallery" class="modal-angle-thumbs">
-          <!-- Multi-angle thumbnails generated dynamically via JS -->
-        </div>
+        <div id="modalAngleGallery" class="modal-angle-thumbs"></div>
       </div>
 
       <div class="modal-body">
@@ -3224,7 +3316,6 @@
         <div id="modalPrice" class="modal-price"></div>
         <p id="modalDesc" class="modal-desc"></p>
 
-        <!-- Amazon-style Key Highlights -->
         <div id="modalHighlights" style="background: var(--cream); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 14px; font-size: 12.5px; line-height: 1.55; color: var(--charcoal);"></div>
 
         <table class="modal-meta-table">
@@ -3258,7 +3349,6 @@
           </tr>
         </table>
 
-        <!-- Dedicated Care Callout -->
         <div style="background: #FBF4EA; border-left: 3px solid var(--gold); padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; font-size: 12px; color: var(--charcoal); line-height: 1.5;">
           <strong style="color: var(--primary); text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; display: block; margin-bottom: 2px;">Care Instructions</strong>
           Wipe gently with a soft, dry cloth. Avoid water soaking or abrasive cleaners, and lift from the weighted base when moving.
@@ -3287,6 +3377,37 @@
     <div class="pdp-related-wrap">
       <h3 style="font-size: 24px; margin-bottom: 18px; color: var(--charcoal);">You May Also Like</h3>
       <div class="products-grid" id="pdpRelatedGrid"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       9B. COMPACT QUICK VIEW POPUP (OVERVIEW)
+       ========================================================================== -->
+  <div class="quick-modal-backdrop" id="quickModal" onclick="handleModalBackdropClick(event)">
+    <div class="quick-modal-card">
+      <button type="button" class="modal-close-btn" aria-label="Close Quick View" onclick="closeQuickModal()">&times;</button>
+
+      <div class="qv-media">
+        <div class="qv-main-img-wrap">
+          <img id="qvImg" src="" alt="Quick View" style="transition: opacity 0.18s ease;">
+          <span id="qvAngleBadge" style="position: absolute; bottom: 10px; left: 10px; background: rgba(35, 43, 34, 0.84); color: #FFFFFF; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 9999px; pointer-events: none;">Studio Front</span>
+        </div>
+        <div id="qvAngleGallery" class="qv-thumbs"></div>
+      </div>
+
+      <div class="qv-body">
+        <span id="qvCategory" style="font-size: 11px; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;"></span>
+        <h3 id="qvTitle" style="font-size: 21px; margin: 4px 0 6px; color: var(--charcoal);"></h3>
+        <div id="qvPrice" style="font-size: 19px; font-weight: 600; color: var(--charcoal); margin-bottom: 10px;"></div>
+        <p id="qvDesc" style="font-size: 13.5px; color: var(--text-muted); line-height: 1.55; margin-bottom: 14px;"></p>
+
+        <div id="qvSpecs" style="background: var(--cream); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: var(--charcoal); display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px;"></div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto;">
+          <button type="button" id="qvAddBtn" class="btn-primary" style="flex: 1; justify-content: center;">Add to Bag</button>
+          <button type="button" id="qvFullPageBtn" class="btn-secondary" style="height: 46px; padding: 0 18px; border-radius: var(--radius-full); font-weight: 600; font-size: 13.5px; white-space: nowrap;">Full Product Page &rarr;</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -3540,7 +3661,7 @@
     "originalPrice": 3799,
     "discount": "Save 26%",
     "badge": "Bestseller",
-    "image": "assets/macliva/product-01/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png",
+    "image": "assets/macliva/product-01/img-1.webp",
     "material": "High-Density Cold Cast Resin & Antique Gold Finish",
     "dimensions": "14\" H × 10\" W × 6\" D (35 × 25 × 15 cm)",
     "weight": "2.10 kg (Solid Weighted)",
@@ -3557,7 +3678,7 @@
     "originalPrice": 3299,
     "discount": "Save 24%",
     "badge": "Staff Pick",
-    "image": "assets/macliva/product-02/Product 2 Angle 1 Ornate Buddha with Crescent Moon Arc.png",
+    "image": "assets/macliva/product-02/img-1.webp",
     "material": "Cold-Cast Stone Resin & Hand-Painted Mosaic",
     "dimensions": "11\" H × 7.5\" W × 4.5\" D (28 × 19 × 11 cm)",
     "weight": "1.50 kg (Solid Core)",
@@ -3574,7 +3695,7 @@
     "originalPrice": 4299,
     "discount": "Save 26%",
     "badge": "Collector's Choice",
-    "image": "assets/macliva/product-03/Product 3 Angle 1 Golden Figures on Chic Stays Books.png",
+    "image": "assets/macliva/product-03/img-1.webp",
     "material": "High-Density Structural Resin on Weighted Plinth",
     "dimensions": "15\" H × 8.5\" W × 5\" D (38 × 21 × 13 cm)",
     "weight": "1.95 kg (Solid Weighted)",
@@ -3591,7 +3712,7 @@
     "originalPrice": 2899,
     "discount": "Save 24%",
     "badge": "Bestseller",
-    "image": "assets/macliva/product-04/Product 4 Angle 1 Opulent Golden Owl Still Life.png",
+    "image": "assets/macliva/product-04/img-1.webp",
     "material": "Cold Cast Composite Polyresin",
     "dimensions": "9\" H × 5.5\" W × 5\" D (23 × 14 × 13 cm)",
     "weight": "1.30 kg (Solid Core)",
@@ -3608,7 +3729,7 @@
     "originalPrice": 5199,
     "discount": "Save 25%",
     "badge": "Complete Set",
-    "image": "assets/macliva/product-05/Product 5 Angle 1 Elegant Gold-Accented Deer Vignette.png",
+    "image": "assets/macliva/product-05/img-1.webp",
     "material": "Low-Poly Matte Resin with Brass Mirrored Tray",
     "dimensions": "Stag: 13\" H; Doe: 9\" H; Tray: 16\" × 8\"",
     "weight": "2.40 kg (Set Total)",
@@ -3625,7 +3746,7 @@
     "originalPrice": 3599,
     "discount": "Save 25%",
     "badge": "Trending",
-    "image": "assets/macliva/product-06/Product 6 Angle 1 Teal Gown Wine Bottle Holder.png",
+    "image": "assets/macliva/product-06/img-1.webp",
     "material": "Structural Polymer Resin & Counterbalance Base",
     "dimensions": "13\" H × 7\" W × 6\" D (33 × 18 × 15 cm)",
     "weight": "1.65 kg (Engineered Balance)",
@@ -3642,7 +3763,7 @@
     "originalPrice": 3299,
     "discount": "Save 24%",
     "badge": "New Arrival",
-    "image": "assets/macliva/product-07/Product 7 Geometric Black Deer with Golden Antlers.png",
+    "image": "assets/macliva/product-07/img-1.webp",
     "material": "Faceted Matte Mineral Resin & Metallic Antlers",
     "dimensions": "Standing: 12\" H; Seated: 8.5\" H",
     "weight": "1.65 kg (Pair)",
@@ -3659,7 +3780,7 @@
     "originalPrice": 2899,
     "discount": "Save 24%",
     "badge": "Bestseller",
-    "image": "assets/macliva/product-08/Product 8 Minimalist Contemplative Figure Trio.png",
+    "image": "assets/macliva/product-08/img-1.webp",
     "material": "Matte Sandstone Composite",
     "dimensions": "Large: 8.5\" H; Small: 5\" H",
     "weight": "1.35 kg (Set of 3)",
@@ -3676,7 +3797,7 @@
     "originalPrice": 4399,
     "discount": "Save 25%",
     "badge": "Collector's Choice",
-    "image": "assets/macliva/product-09/Product 9 Navy and Gold Deer Figurines.png",
+    "image": "assets/macliva/product-09/img-1.webp",
     "material": "Glazed Ceramic & Metallic Gold Overlay",
     "dimensions": "Standing: 13\" H; Seated: 9\" H",
     "weight": "1.80 kg (Pair)",
@@ -3693,7 +3814,7 @@
     "originalPrice": 5299,
     "discount": "Save 25%",
     "badge": "Vastu Pick",
-    "image": "assets/macliva/product-10/Product 10 Galloping Golden Horse Porcelain Sculpture.png",
+    "image": "assets/macliva/product-10/img-1.webp",
     "material": "Glazed Porcelain Finish & Gold Wave Base",
     "dimensions": "14\" H × 17\" W × 6\" D",
     "weight": "2.60 kg (Solid Base)",
@@ -3710,7 +3831,7 @@
     "originalPrice": 5599,
     "discount": "Save 25%",
     "badge": "Complete Set",
-    "image": "assets/macliva/product-11/Product 11 Elegant White and Gold Reindeer Sculpture Set.png",
+    "image": "assets/macliva/product-11/img-1.webp",
     "material": "Glazed Porcelain & Beaded Gold Marble Tray",
     "dimensions": "Stag: 13\" H; Tray: 15\" × 8\" Oval",
     "weight": "2.50 kg (Complete Set)",
@@ -3727,7 +3848,7 @@
     "originalPrice": 2999,
     "discount": "Save 23%",
     "badge": "Gift Favorite",
-    "image": "assets/macliva/product-12/Product 12 Elegant Cat Figurines in Creamy Studio Light.png",
+    "image": "assets/macliva/product-12/img-1.webp",
     "material": "Smooth Architectural Resin",
     "dimensions": "Tall: 10.5\" H; Kitten: 6\" H",
     "weight": "1.25 kg (Set of 3)",
@@ -3744,7 +3865,7 @@
     "originalPrice": 3199,
     "discount": "Save 25%",
     "badge": "Contemporary",
-    "image": "assets/macliva/product-13/Product 13 Glossy Abstract Animal Sculpture Trio.png",
+    "image": "assets/macliva/product-13/img-1.webp",
     "material": "High-Gloss Lacquered Resin",
     "dimensions": "Tall: 11\" H; Small: 6.5\" H",
     "weight": "1.30 kg (Set of 3)",
@@ -3761,7 +3882,7 @@
     "originalPrice": 4399,
     "discount": "Save 25%",
     "badge": "Bestseller",
-    "image": "assets/macliva/product-14/Product 14 Ornate Black and Gold Buddha Statue.png",
+    "image": "assets/macliva/product-14/img-1.webp",
     "material": "Cold-Cast Mineral Resin & Gold Filigree",
     "dimensions": "14\" H × 10\" W × 6.5\" D",
     "weight": "2.20 kg (Weighted Plinth)",
@@ -3778,7 +3899,7 @@
     "originalPrice": 3499,
     "discount": "Save 26%",
     "badge": "Handcrafted",
-    "image": "assets/macliva/product-15/Product 15 Ornate Emerald Bull Sculptures.png",
+    "image": "assets/macliva/product-15/img-1.webp",
     "material": "Hand-Painted Craft Metal & Plinth Base",
     "dimensions": "Tall: 11\" H; Compact: 9.5\" H",
     "weight": "1.45 kg (Pair)",
@@ -3795,7 +3916,7 @@
     "originalPrice": 3599,
     "discount": "Save 25%",
     "badge": "Festive Pick",
-    "image": "assets/macliva/product-16/Product 16 Ornate Red Elephant Figurines on Gold Bases.png",
+    "image": "assets/macliva/product-16/img-1.webp",
     "material": "Hand-Painted Craft Metal & Gold Plinths",
     "dimensions": "Tall: 11\" H; Compact: 9\" H",
     "weight": "1.50 kg (Pair)",
@@ -3812,7 +3933,7 @@
     "originalPrice": 5699,
     "discount": "Save 25%",
     "badge": "Statement Piece",
-    "image": "assets/macliva/product-17/Product 17 Ornate Gilded Black Horse Herd Sculpture.png",
+    "image": "assets/macliva/product-17/img-1.webp",
     "material": "Solid Structural Resin & Antique Gold Leaf",
     "dimensions": "14.5\" H × 18\" W × 6.5\" D",
     "weight": "2.85 kg (Heavyweight Base)",
@@ -3829,7 +3950,7 @@
     "originalPrice": 3199,
     "discount": "Save 25%",
     "badge": "Gift Favorite",
-    "image": "assets/macliva/product-18/Product 18 Elegant Black and Gold Dog Figurines.png",
+    "image": "assets/macliva/product-18/img-1.webp",
     "material": "Matte Structural Resin & Metallic Accents",
     "dimensions": "Tall: 10.5\" H; Pup: 6\" H",
     "weight": "1.35 kg (Set of 3)",
@@ -3846,7 +3967,7 @@
     "originalPrice": 3299,
     "discount": "Save 24%",
     "badge": "Tea-Light Holder",
-    "image": "assets/macliva/product-19/Product 19 Ornate Golden Figurines Beneath Umbrellas.png",
+    "image": "assets/macliva/product-19/img-1.webp",
     "material": "Hand-Painted Craft Metal & Cutout Skirts",
     "dimensions": "13.5\" H × 5\" Base Diameter (Each)",
     "weight": "1.20 kg (Pair)",
@@ -3863,7 +3984,7 @@
     "originalPrice": 4399,
     "discount": "Save 25%",
     "badge": "New Arrival",
-    "image": "assets/macliva/product-20/Product 20 Ornate Black Buddha with Gold and Blue Filigree.png",
+    "image": "assets/macliva/product-20/img-1.webp",
     "material": "Cold-Cast Mineral Resin & Hand Filigree",
     "dimensions": "14\" H × 10\" W × 6.5\" D",
     "weight": "2.20 kg (Weighted Plinth)",
@@ -3880,7 +4001,7 @@
     "originalPrice": 3899,
     "discount": "Save 26%",
     "badge": "Handcrafted",
-    "image": "assets/macliva/product-21/Product 21 Vibrant Trio of Musical Sculptures.png",
+    "image": "assets/macliva/product-21/img-1.webp",
     "material": "Hand-Painted Craft Metal & Weighted Bases",
     "dimensions": "14\" H × 4.5\" Base (Each)",
     "weight": "1.55 kg (Set of 3)",
@@ -3897,7 +4018,7 @@
     "originalPrice": 5999,
     "discount": "Save 25%",
     "badge": "Masterpiece",
-    "image": "assets/macliva/product-22/Product 22 Ornate Golden Krishna and Radha Figurine.png",
+    "image": "assets/macliva/product-22/img-1.webp",
     "material": "Antique Gold Cold-Cast Resin & Enamel",
     "dimensions": "15\" H × 12\" W × 5.5\" D",
     "weight": "2.45 kg (Solid Pedestal)",
@@ -3914,7 +4035,7 @@
     "originalPrice": 2899,
     "discount": "Save 24%",
     "badge": "Wall Decor",
-    "image": "assets/macliva/product-23/Product 23 Ornate Folk-Painted Elephant Mask.png",
+    "image": "assets/macliva/product-23/img-1.webp",
     "material": "Carved Wood & Hand-Painted Folk Enamel",
     "dimensions": "13\" H × 12.5\" W × 4.5\" D",
     "weight": "1.15 kg (Ready to Hang)",
@@ -3931,7 +4052,7 @@
     "originalPrice": 4499,
     "discount": "Save 24%",
     "badge": "Collector's Choice",
-    "image": "assets/macliva/product-24/Product 24 Ornate Emerald Robed Buddha Statue.png",
+    "image": "assets/macliva/product-24/img-1.webp",
     "material": "Cold-Cast Mineral Resin & Crystal Inlay",
     "dimensions": "14\" H × 10\" W × 6.5\" D",
     "weight": "2.25 kg (Weighted Plinth)",
@@ -3948,7 +4069,7 @@
     "originalPrice": 4799,
     "discount": "Save 25%",
     "badge": "Bestseller",
-    "image": "assets/macliva/product-25/Product 25 Ornate Golden Buddha with Crystal-Studded Robes.png",
+    "image": "assets/macliva/product-25/img-1.webp",
     "material": "Antique Gold Mineral Resin & Crystal Sash",
     "dimensions": "14\" H × 10\" W × 6.5\" D",
     "weight": "2.30 kg (Weighted Plinth)",
@@ -4042,7 +4163,7 @@
       container.innerHTML = filtered.map(product => {
         return `
           <article class="product-card" data-id="${product.id}">
-            <div class="product-media-wrap" onclick="openQuickModal('${product.id}')">
+            <div class="product-media-wrap" onclick="openProductPage('${product.id}')">
               <div class="product-badges">
                 <span class="badge-pill badge-bestseller">${product.badge}</span>
               </div>
@@ -4056,7 +4177,7 @@
 
             <div class="product-body">
               <span class="product-category">${product.categoryLabel}</span>
-              <h3 class="product-title">${product.title}</h3>
+              <h3 class="product-title" style="cursor:pointer;" onclick="openProductPage('${product.id}')">${product.title}</h3>
               
               <div class="product-spec-row">
                 <span>Solid · ${product.weight.split(' ')[0]} kg</span>
@@ -4255,10 +4376,776 @@
       if (el) el.innerText = pdpQty;
     }
 
-    function openQuickModal(productId) {
+    const PRODUCT_GALLERIES = {
+  "product-01": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-01/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-01/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-01/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-01/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-01/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-01/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-01/img-8.webp"
+    }
+  ],
+  "product-02": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-02/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-02/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-02/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-02/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-02/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-02/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-02/img-8.webp"
+    }
+  ],
+  "product-03": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-03/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-03/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-03/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-03/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-03/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-03/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-03/img-8.webp"
+    }
+  ],
+  "product-04": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-04/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-04/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-04/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-04/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-04/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-04/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-04/img-8.webp"
+    }
+  ],
+  "product-05": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-05/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-05/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-05/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-05/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-05/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-05/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-05/img-8.webp"
+    }
+  ],
+  "product-06": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-06/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-06/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-06/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-06/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-06/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-06/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-06/img-8.webp"
+    }
+  ],
+  "product-07": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-07/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-07/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-07/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-07/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-07/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-07/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-07/img-8.webp"
+    }
+  ],
+  "product-08": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-08/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-08/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-08/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-08/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-08/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-08/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-08/img-8.webp"
+    }
+  ],
+  "product-09": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-09/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-09/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-09/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-09/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-09/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-09/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-09/img-8.webp"
+    }
+  ],
+  "product-10": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-10/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-10/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-10/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-10/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-10/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-10/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-10/img-8.webp"
+    }
+  ],
+  "product-11": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-11/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-11/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-11/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-11/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-11/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-11/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-11/img-8.webp"
+    }
+  ],
+  "product-12": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-12/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-12/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-12/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-12/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-12/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-12/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-12/img-8.webp"
+    }
+  ],
+  "product-13": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-13/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-13/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-13/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-13/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-13/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-13/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-13/img-8.webp"
+    }
+  ],
+  "product-14": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-14/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-14/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-14/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-14/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-14/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-14/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-14/img-8.webp"
+    }
+  ],
+  "product-15": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-15/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-15/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-15/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-15/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-15/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-15/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-15/img-8.webp"
+    }
+  ],
+  "product-16": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-16/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-16/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-16/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-16/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-16/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-16/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-16/img-8.webp"
+    }
+  ],
+  "product-17": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-17/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-17/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-17/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-17/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-17/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-17/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-17/img-8.webp"
+    }
+  ],
+  "product-18": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-18/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-18/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-18/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-18/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-18/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-18/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-18/img-8.webp"
+    }
+  ],
+  "product-19": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-19/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-19/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-19/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-19/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-19/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-19/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-19/img-8.webp"
+    }
+  ],
+  "product-20": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-20/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-20/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-20/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-20/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-20/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-20/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-20/img-8.webp"
+    }
+  ],
+  "product-21": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-21/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-21/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-21/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-21/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-21/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-21/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-21/img-8.webp"
+    }
+  ],
+  "product-22": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-22/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-22/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-22/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-22/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-22/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-22/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-22/img-8.webp"
+    }
+  ],
+  "product-23": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-23/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-23/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-23/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-23/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-23/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-23/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-23/img-8.webp"
+    }
+  ],
+  "product-24": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-24/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-24/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-24/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-24/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-24/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-24/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-24/img-8.webp"
+    }
+  ],
+  "product-25": [
+    {
+      "label": "Studio Front",
+      "src": "assets/macliva/product-25/img-1.webp"
+    },
+    {
+      "label": "45° Angle",
+      "src": "assets/macliva/product-25/img-2.webp"
+    },
+    {
+      "label": "Detail Close-Up",
+      "src": "assets/macliva/product-25/img-3.webp"
+    },
+    {
+      "label": "Daylight Styling",
+      "src": "assets/macliva/product-25/img-5.webp"
+    },
+    {
+      "label": "Evening Ambience",
+      "src": "assets/macliva/product-25/img-6.webp"
+    },
+    {
+      "label": "Foyer & Shelf",
+      "src": "assets/macliva/product-25/img-7.webp"
+    },
+    {
+      "label": "Living Space",
+      "src": "assets/macliva/product-25/img-8.webp"
+    }
+  ]
+};
+
+    function getProductAngles(p) {
+      const m = p.image && p.image.match(/product-\d+/);
+      const folderKey = m ? m[0] : null;
+      if (folderKey && PRODUCT_GALLERIES[folderKey]) {
+        return PRODUCT_GALLERIES[folderKey].map((item, idx) => ({
+          name: (idx + 1) + '. ' + item.label,
+          img: item.src
+        }));
+      }
+      return [{ name: '1. Studio Front', img: p.image }];
+    }
+
+    function openProductPage(productId) {
       const p = MACLIVA_PRODUCTS.find(item => item.id === productId);
       if (!p) return;
 
+      closeQuickModal();
       pdpQty = 1;
       const qtyEl = document.getElementById('pdpQtyVal');
       if (qtyEl) qtyEl.innerText = '1';
@@ -4303,7 +5190,7 @@
       if (relGrid) {
         const others = MACLIVA_PRODUCTS.filter(item => item.id !== p.id).slice(0, 4);
         relGrid.innerHTML = others.map(item => `
-          <article class="product-card" style="cursor:pointer;" onclick="openQuickModal('${item.id}')">
+          <article class="product-card" style="cursor:pointer;" onclick="openProductPage('${item.id}')">
             <div class="product-media-wrap">
               <img src="${item.image}" alt="${item.title}" class="product-img">
             </div>
@@ -4321,66 +5208,13 @@
 
       try { history.replaceState(null, '', '#product=' + p.id); } catch (e) {}
 
-      // Populate 4 Dynamic Angles in Gallery (24 Upscaled Assets)
-      const angleGallery = document.getElementById('modalAngleGallery');
-      const baseImg = p.image;
-      const CUSTOM_ANGLES = {
-        'bodhi-buddha': [
-          { name: 'Angle 1: Front Studio View', img: 'assets/macliva/product-01/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png' },
-          { name: 'Angle 2: Tree-of-Life Backdrop', img: 'assets/macliva/product-01/Product 1 Angle 2 Golden Buddha with Tree-of-Life Backdrop.png' },
-          { name: 'Angle 3: Mosaic Robes Detail', img: 'assets/macliva/product-01/Product 1 Angle 3 Golden Buddha with Mosaic Robes.png' },
-          { name: 'Angle 4: Console Still Life', img: 'assets/macliva/product-01/Product 1 Angle 4 Golden Buddha Console Still Life.png' },
-          { name: 'Angle 5: Meditation Room View', img: 'assets/macliva/Meditation Space Golden Buddha Meditation Altar.png' },
-          { name: 'Angle 6: Styled Trio Console', img: 'assets/macliva/Better Together — 3-Product Console Scene Warmly Lit Buddha, Dance, and Owl Display.png' }
-        ],
-        'crescent-buddha': [
-          { name: 'Angle 1: Crescent Moon Front', img: 'assets/macliva/product-02/Product 2 Angle 1 Ornate Buddha with Crescent Moon Arc.png' },
-          { name: 'Angle 2: Warm Studio Light', img: 'assets/macliva/product-02/Product 2 Angle 2 Ornate Buddha Sculpture in Warm Studio Light.png' },
-          { name: 'Angle 3: Embossed Robes Close-Up', img: 'assets/macliva/product-02/Product 2 Angle 3 Serene Buddha in Vibrant Embossed Robes.png' },
-          { name: 'Angle 4: Meditation Vignette', img: 'assets/macliva/product-02/Product 2 Angle 4 Serene Buddha Meditation Vignette.png' },
-          { name: 'Angle 5: Sunlit Alcove View', img: 'assets/macliva/Hero Slide 3 — Widescreen Editorial Banner Ornate Buddha Shrine in Warm Sunlight.png' }
-        ],
-        'dancing-couple': [
-          { name: 'Angle 1: Front Studio View', img: 'assets/macliva/product-03/Product 3 Angle 1 Golden Figures on Chic Stays Books.png' },
-          { name: 'Angle 2: Warm Living Room', img: 'assets/macliva/product-03/Product 3 Angle 2 Dancing Couple Sculpture in Warm Living Room.png' },
-          { name: 'Angle 3: Gold & Matte Detail', img: 'assets/macliva/product-03/Product 3 Angle 3 Golden Heads in Flowing Black Sculpture.png' },
-          { name: 'Angle 4: Modern Console Vignette', img: 'assets/macliva/product-03/Product 3 Angle 4 Modern Console Vignette with Dancing Sculpture.png' },
-          { name: 'Angle 5: Olive Wall Styling', img: 'assets/macliva/Hero Slide 2 — Widescreen Editorial Banner Modern Olive Wall Sculptural Display.png' },
-          { name: 'Angle 6: Styled Trio Console', img: 'assets/macliva/Better Together — 3-Product Console Scene Warmly Lit Buddha, Dance, and Owl Display.png' }
-        ],
-        'golden-owl': [
-          { name: 'Angle 1: Front Still Life', img: 'assets/macliva/product-04/Product 4 Angle 1 Opulent Golden Owl Still Life.png' },
-          { name: 'Angle 2: Three-Quarter Angle', img: 'assets/macliva/product-04/Product 4 Angle 2 Three-Quarter Gold Textured Owl Sculpture.png' },
-          { name: 'Angle 3: Macro Texture Close-Up', img: 'assets/macliva/product-04/Product 4 Angle 3 Golden Owl Figurine Macro Close-Up.png' },
-          { name: 'Angle 4: Console Still Life', img: 'assets/macliva/product-04/Product 4 Angle 4 Golden Owl Console Still Life.png' },
-          { name: 'Angle 5: Study Desk Placement', img: 'assets/macliva/Study Desk Golden Owl Study Desk vignette.png' },
-          { name: 'Angle 6: Styled Trio Console', img: 'assets/macliva/Better Together — 3-Product Console Scene Warmly Lit Buddha, Dance, and Owl Display.png' }
-        ],
-        'nordic-reindeer': [
-          { name: 'Angle 1: Front Vignette', img: 'assets/macliva/product-05/Product 5 Angle 1 Elegant Gold-Accented Deer Vignette.png' },
-          { name: 'Angle 2: Faceted Detail', img: 'assets/macliva/product-05/Product 5 Angle 2 Faceted White Deer and Golden Antlers.png' },
-          { name: 'Angle 3: Antler Display Angle', img: 'assets/macliva/product-05/Product 5 Angle 3 Geometric Gold-Antler Deer Display.png' },
-          { name: 'Angle 4: Candlelit Console', img: 'assets/macliva/product-05/Product 5 Angle 4 Golden Deer and Candlelit Console Vignette.png' },
-          { name: 'Angle 5: Living Room Console', img: 'assets/macliva/Living Room Console Elegant Gold-Accented Reindeer Console Display.png' }
-        ],
-        'wine-holder': [
-          { name: 'Angle 1: Front Studio View', img: 'assets/macliva/product-06/Product 6 Angle 1 Teal Gown Wine Bottle Holder.png' },
-          { name: 'Angle 2: Sculptural Profile', img: 'assets/macliva/product-06/Product 6 Angle 2 Teal and Gold Wine Holder Sculpture.png' },
-          { name: 'Angle 3: Golden Fan Detail', img: 'assets/macliva/product-06/Product 6 Angle 3 Golden Fan Figurine with Turquoise Details.png' },
-          { name: 'Angle 4: Dining Display', img: 'assets/macliva/product-06/Product 6 Angle 4 Elegant Teal and Gold Wine Holder Display.png' },
-          { name: 'Angle 5: Dining Sideboard View', img: 'assets/macliva/Dining Sideboard Art Deco Lady Wine Bar Display.png' }
-        ]
-      };
-      const angles = CUSTOM_ANGLES[p.id] || [
-        { name: 'Angle 1: Front Studio View', img: baseImg }
-      ];
-
-      // Initialize Zoom Preview Pane Image
+      const angles = getProductAngles(p);
       const zoomPane = document.getElementById('zoomPreviewPane');
       if (zoomPane) {
         zoomPane.style.backgroundImage = `url("${encodeURI(angles[0].img)}")`;
       }
 
+      const angleGallery = document.getElementById('modalAngleGallery');
       if (angleGallery) {
         angleGallery.innerHTML = angles.map((a, idx) => `
           <button type="button" class="modal-thumb-btn" onclick="setModalAngle('${a.img}', '${a.name}', this)" style="border: 2px solid ${idx === 0 ? 'var(--primary)' : 'transparent'}; opacity: ${idx === 0 ? '1' : '0.65'}; border-radius: var(--radius-sm); overflow: hidden; padding: 0; background: #FFFFFF; cursor: pointer; width: 100%; height: 74px; transition: all 0.2s ease;">
@@ -4390,18 +5224,91 @@
       }
 
       const badge = document.getElementById('modalAngleBadge');
-      if (badge) badge.innerText = 'Angle 1: Front Studio View';
+      if (badge) badge.innerText = angles[0].name;
+
+      const pdp = document.getElementById('pdpPageView');
+      pdp.classList.add('open');
+      pdp.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductPage() {
+      const pdp = document.getElementById('pdpPageView');
+      if (pdp) pdp.classList.remove('open');
+      if (!document.getElementById('quickModal')?.classList.contains('open')) {
+        document.body.style.overflow = '';
+      }
+      try { if (location.hash.startsWith('#product=')) history.replaceState(null, '', '#products'); } catch (e) {}
+    }
+
+    function setQvAngle(imgUrl, badgeName, btnEl) {
+      const qvImg = document.getElementById('qvImg');
+      if (qvImg) {
+        qvImg.style.opacity = '0.5';
+        setTimeout(() => {
+          qvImg.src = imgUrl;
+          qvImg.style.opacity = '1';
+        }, 100);
+      }
+      const badge = document.getElementById('qvAngleBadge');
+      if (badge) badge.innerText = badgeName;
+      document.querySelectorAll('#qvAngleGallery .qv-thumb-btn').forEach(b => {
+        b.style.borderColor = 'transparent';
+        b.style.opacity = '0.6';
+      });
+      if (btnEl) {
+        btnEl.style.borderColor = 'var(--primary)';
+        btnEl.style.opacity = '1';
+      }
+    }
+
+    function openQuickModal(productId) {
+      const p = MACLIVA_PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+
+      const angles = getProductAngles(p);
+      document.getElementById('qvImg').src = angles[0].img;
+      document.getElementById('qvAngleBadge').innerText = angles[0].name;
+      document.getElementById('qvCategory').innerText = p.categoryLabel;
+      document.getElementById('qvTitle').innerText = p.title;
+      document.getElementById('qvPrice').innerHTML = `₹${p.price.toLocaleString('en-IN')} <span style="font-size:13px;color:var(--text-muted);text-decoration:line-through;margin-left:6px;">₹${p.originalPrice.toLocaleString('en-IN')}</span> <span class="save-tag" style="margin-left:6px;">${p.discount}</span>`;
+      document.getElementById('qvDesc').innerText = p.description;
+      document.getElementById('qvSpecs').innerHTML = `
+        <div><strong>Material:</strong> ${p.material}</div>
+        <div><strong>Dimensions:</strong> ${p.dimensions}</div>
+        <div><strong>Weight:</strong> ${p.weight}</div>
+        <div><strong>Delivery:</strong> Free Pan-India (3&ndash;5 Days)</div>
+      `;
+
+      const qvGallery = document.getElementById('qvAngleGallery');
+      if (qvGallery) {
+        qvGallery.innerHTML = angles.map((a, idx) => `
+          <button type="button" class="qv-thumb-btn" onclick="setQvAngle('${a.img}', '${a.name}', this)" style="border: 2px solid ${idx === 0 ? 'var(--primary)' : 'transparent'}; opacity: ${idx === 0 ? '1' : '0.6'}; border-radius: 6px; overflow: hidden; padding: 0; background: #FFFFFF; cursor: pointer; width: 100%; aspect-ratio: 1 / 1; transition: all 0.15s ease;">
+            <img src="${a.img}" alt="${a.name}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+          </button>
+        `).join('');
+      }
+
+      document.getElementById('qvAddBtn').onclick = () => {
+        addToBag(p.id);
+        closeQuickModal();
+      };
+      document.getElementById('qvFullPageBtn').onclick = () => {
+        closeQuickModal();
+        openProductPage(p.id);
+      };
 
       const modal = document.getElementById('quickModal');
       modal.classList.add('open');
-      modal.scrollTop = 0;
       document.body.style.overflow = 'hidden';
     }
 
     function closeQuickModal() {
-      document.getElementById('quickModal').classList.remove('open');
-      document.body.style.overflow = '';
-      try { if (location.hash.startsWith('#product=')) history.replaceState(null, '', '#products'); } catch (e) {}
+      const modal = document.getElementById('quickModal');
+      if (modal) modal.classList.remove('open');
+      if (!document.getElementById('pdpPageView')?.classList.contains('open')) {
+        document.body.style.overflow = '';
+      }
     }
 
     function handleModalBackdropClick(e) {
@@ -4772,7 +5679,7 @@ Please share delivery confirmation and payment link.
           <ul class="matcher-specs-list">
             ${data.specs.map(s => `<li><span style="color: var(--primary); font-weight: 700;">✓</span> ${s}</li>`).join('')}
           </ul>
-          <button type="button" onclick="openQuickModal('${data.productId}')" class="btn-primary" style="font-size: 14px; padding: 12px 24px; align-self: flex-start; width: fit-content; white-space: nowrap;">
+          <button type="button" onclick="openProductPage('${data.productId}')" class="btn-primary" style="font-size: 14px; padding: 12px 24px; align-self: flex-start; width: fit-content; white-space: nowrap;">
             <span>Shop ${data.recommended}</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </button>
@@ -5071,7 +5978,7 @@ Please share delivery confirmation and payment link.
         bg: 'assets/macliva/Hero Slide 1 — Widescreen Editorial Banner Golden Buddha Still Life with Lotus Lantern.png',
         bgMobile: 'assets/macliva/Mobile Hero Slide 1 — Bodhi Tree Buddha Golden Buddha with Tree of Life Halo.png',
         productId: 'bodhi-buddha',
-        thumb: 'assets/macliva/product-01/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png',
+        thumb: 'assets/macliva/product-01/img-1.webp',
         name: 'Bodhi Tree Buddha',
         price: '₹2,799 • 14" Console'
       },
@@ -5082,7 +5989,7 @@ Please share delivery confirmation and payment link.
         bg: 'assets/macliva/Hero Slide 2 — Widescreen Editorial Banner Modern Olive Wall Sculptural Display.png',
         bgMobile: 'assets/macliva/Mobile Hero Slide 2 — Dancing Couple Sculpture Sculptural Dance in Sage Interiors.png',
         productId: 'dancing-couple',
-        thumb: 'assets/macliva/product-03/Product 3 Angle 1 Golden Figures on Chic Stays Books.png',
+        thumb: 'assets/macliva/product-03/img-1.webp',
         name: 'Dancing Couple Sculpture',
         price: '₹3,199 • 15" Living'
       },
@@ -5093,7 +6000,7 @@ Please share delivery confirmation and payment link.
         bg: 'assets/macliva/Hero Slide 3 — Widescreen Editorial Banner Ornate Buddha Shrine in Warm Sunlight.png',
         bgMobile: 'assets/macliva/Mobile Hero Slide 3 — Crescent Moon Buddha Ornate Buddha in a Crescent Halo.png',
         productId: 'crescent-buddha',
-        thumb: 'assets/macliva/product-02/Product 2 Angle 1 Ornate Buddha with Crescent Moon Arc.png',
+        thumb: 'assets/macliva/product-02/img-1.webp',
         name: 'Crescent Moon Buddha',
         price: '₹2,499 • 11" Alcove'
       }
@@ -5131,7 +6038,7 @@ Please share delivery confirmation and payment link.
         bRoom.classList.add('active');
         bStudio.classList.remove('active');
       } else {
-        img.src = 'assets/macliva/product-01/Product 1 Angle 1 Golden Buddha Beneath a Leafy Halo.png';
+        img.src = 'assets/macliva/product-01/img-1.webp';
         bStudio.classList.add('active');
         bRoom.classList.remove('active');
       }
