@@ -2784,3 +2784,306 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+   V3 LUXURY E-COMMERCE UX: HOVER CARDS, 4-THUMB CAROUSEL, IN-FRAME ZOOM & TABS
+   ========================================================================== */
+.product-card {
+  border-radius: 14px;
+  border: 1px solid #EFEBE3;
+  background: #FFFFFF;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(35, 43, 34, 0.08);
+}
+
+.product-card .product-media-wrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #FAF6F0;
+  overflow: hidden;
+}
+
+.card-hover-cta {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  height: 40px;
+  border-radius: 8px;
+  background: #232B22;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  cursor: pointer;
+  z-index: 4;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.22s ease, transform 0.22s ease, background 0.18s ease;
+}
+
+.card-hover-cta:hover {
+  background: var(--primary);
+}
+
+.product-card:hover .card-hover-cta,
+.product-card:focus-within .card-hover-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-hover-tools {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 4;
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.product-card:hover .card-hover-tools,
+.product-card:focus-within .card-hover-tools {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.card-tool-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-color);
+  color: var(--charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+}
+
+.card-tool-btn:hover {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+.product-card .product-body {
+  padding: 14px 16px 16px;
+}
+
+/* Product Detail Page: Side Arrows, In-Frame Toggle Zoom, 4-Thumb Strip, Bottom Tabs */
+.pdp-main-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-color);
+  color: var(--charcoal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: all 0.18s ease;
+}
+
+.pdp-main-arrow:hover {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+.pdp-main-arrow.prev { left: 12px; }
+.pdp-main-arrow.next { right: 12px; }
+
+.pdp-zoom-toggle {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--charcoal);
+  border: 1px solid var(--border-color);
+  border-radius: 9999px;
+  padding: 6px 13px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  transition: all 0.18s ease;
+}
+
+.pdp-zoom-toggle.active {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+.modal-media-main.zoom-active {
+  cursor: zoom-out;
+}
+
+.modal-media-main img {
+  transition: transform 0.12s ease-out, opacity 0.2s ease;
+  will-change: transform;
+}
+
+.pdp-thumb-carousel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.pdp-thumb-nav {
+  width: 30px;
+  height: 74px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background: #FFFFFF;
+  color: var(--charcoal);
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.pdp-thumb-nav:hover:not(:disabled) {
+  background: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+.pdp-thumb-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.pdp-thumb-window {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.pdp-tabs-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  margin-bottom: 48px;
+  box-shadow: var(--shadow-sm);
+}
+
+.pdp-tab-bar {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 24px;
+  overflow-x: auto;
+}
+
+.pdp-tab-btn {
+  background: none;
+  border: none;
+  padding: 0 0 12px;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+
+.pdp-tab-btn.active {
+  color: var(--charcoal);
+  border-bottom-color: var(--primary);
+}
+
+.pdp-specs-two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+/* Home Page Trust Strip & Transform Section */
+.home-trust-strip {
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border-color);
+  padding: 20px 0;
+}
+
+.home-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.home-trust-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--charcoal);
+}
+
+@media (hover: none), (max-width: 768px) {
+  .card-hover-tools {
+    opacity: 1;
+    transform: none;
+  }
+  .card-hover-cta {
+    opacity: 1;
+    transform: none;
+    height: 34px;
+    font-size: 12px;
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+  }
+  .pdp-specs-two-col {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .pdp-tabs-card {
+    padding: 20px 16px;
+  }
+  .home-trust-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .home-trust-item {
+    justify-content: flex-start;
+  }
+}

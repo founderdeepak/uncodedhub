@@ -97,55 +97,65 @@
       <a href="index.html">Home</a> <span>/</span> <a href="categories.html">Collection</a> <span>/</span> <strong style="color:var(--charcoal);">Product</strong>
     </div>
 
-    <div class="pdp-page-card" style="width:100%; margin:0 0 48px;">
+    <div class="pdp-page-card" style="width:100%; margin:0 0 28px;">
       <div class="modal-media">
-        <div class="modal-media-main" id="modalMediaMain" onmousemove="moveZoomLens(event)" onmouseenter="showZoomLens(true)" onmouseleave="showZoomLens(false)">
-          <img id="modalImg" src="" alt="Product View" style="transition: opacity 0.2s ease;">
-          <div id="zoomLens" class="zoom-lens"></div>
+        <div class="modal-media-main" id="modalMediaMain" onmousemove="panInFrameZoom(event)" onmouseleave="resetInFrameZoom()">
+          <img id="modalImg" src="" alt="Product View">
+          <button type="button" class="pdp-main-arrow prev" aria-label="Previous image" onclick="stepMainAngle(-1)">&lsaquo;</button>
+          <button type="button" class="pdp-main-arrow next" aria-label="Next image" onclick="stepMainAngle(1)">&rsaquo;</button>
+          <button type="button" class="pdp-zoom-toggle" id="pdpZoomToggleBtn" onclick="togglePdpZoom()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+            <span id="pdpZoomLabel">Zoom</span>
+          </button>
           <span id="modalAngleBadge" style="position: absolute; bottom: 12px; left: 12px; background: rgba(35, 43, 34, 0.85); color: #FFFFFF; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 9999px; backdrop-filter: blur(4px); pointer-events: none;">1. Studio Front</span>
-          <span class="zoom-hint-pill">Hover to zoom</span>
         </div>
-        <div id="modalAngleGallery" class="modal-angle-thumbs"></div>
+
+        <div class="pdp-thumb-carousel">
+          <button type="button" class="pdp-thumb-nav" id="thumbPrevBtn" aria-label="Previous thumbnails" onclick="stepThumbPage(-1)">&lsaquo;</button>
+          <div id="modalAngleGallery" class="pdp-thumb-window"></div>
+          <button type="button" class="pdp-thumb-nav" id="thumbNextBtn" aria-label="Next thumbnails" onclick="stepThumbPage(1)">&rsaquo;</button>
+        </div>
       </div>
 
       <div class="modal-body">
-        <div id="zoomPreviewPane" class="zoom-preview-pane"></div>
-        <span id="modalCategory" style="font-size: 11.5px; color: var(--primary); font-weight: 600; text-transform: uppercase;"></span>
-        <h1 id="modalTitle" class="modal-title" style="font-size:28px;"></h1>
+        <span id="modalCategory" style="font-size: 11.5px; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;"></span>
+        <h1 id="modalTitle" class="modal-title" style="font-size:28px; margin-top:4px;"></h1>
+        <div style="display:flex; align-items:center; gap:10px; font-size:12.5px; color:var(--text-muted); margin-bottom:10px;">
+          <span style="color:#D49B2A; font-weight:600;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          <span>Studio Verified &bull; In Stock &amp; Ready to Ship</span>
+        </div>
         <div id="modalPrice" class="modal-price"></div>
         <p id="modalDesc" class="modal-desc"></p>
 
-        <div id="modalHighlights" style="background: var(--cream); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 14px; font-size: 12.5px; line-height: 1.55; color: var(--charcoal);"></div>
+        <div id="modalHighlights" style="background: var(--cream); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 18px; font-size: 13px; line-height: 1.6; color: var(--charcoal);"></div>
 
-        <table class="modal-meta-table">
-          <tr><td>Material &amp; Casting</td><td id="modalMaterial"></td></tr>
-          <tr><td>Dimensions</td><td id="modalDimensions"></td></tr>
-          <tr><td>Net Weight</td><td id="modalWeight"></td></tr>
-          <tr><td>Delivery Timeline</td><td>Dispatches in 24&ndash;48 hrs &bull; Free Pan-India Delivery (3&ndash;5 Days)</td></tr>
-          <tr><td>Care &amp; Handling</td><td>Wipe gently with a soft dry cloth. Avoid water soaking or harsh chemicals; handle by the weighted base.</td></tr>
-          <tr><td>Return Policy</td><td>7-Day Hassle-Free Doorstep Replacement Guarantee</td></tr>
-          <tr><td>Packaging</td><td>Protective Double-Walled Transit Box + Precision Foam Cushioning</td></tr>
-        </table>
-
-        <div style="background: #FBF4EA; border-left: 3px solid var(--gold); padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; font-size: 12px; color: var(--charcoal); line-height: 1.5;">
-          <strong style="color: var(--primary); text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; display: block; margin-bottom: 2px;">Care Instructions</strong>
-          Wipe gently with a soft, dry cloth. Avoid water soaking or abrasive cleaners, and lift from the weighted base when moving.
-        </div>
-
-        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; font-size: 12px; color: var(--text-muted);">
-          <span>Quality Inspected</span><span>&middot;</span><span>Safe Transit Guarantee</span><span>&middot;</span><span>GST Invoice Included</span>
-        </div>
-
-        <div class="pdp-qty-row">
+        <div class="pdp-qty-row" style="margin-bottom: 18px;">
           <div class="pdp-qty-box">
             <button type="button" class="qty-btn" onclick="stepPdpQty(-1)">&minus;</button>
             <span id="pdpQtyVal" style="min-width: 24px; text-align: center; font-weight: 600; font-size: 14px;">1</span>
             <button type="button" class="qty-btn" onclick="stepPdpQty(1)">&plus;</button>
           </div>
-          <button type="button" id="modalAddBtn" class="btn-primary" style="flex: 1; justify-content: center;">Add to Bag</button>
-          <button type="button" id="modalBuyNowBtn" class="btn-secondary" style="height: 46px; padding: 0 22px; border-radius: var(--radius-full); font-weight: 600; font-size: 14px; white-space: nowrap;">Buy Now</button>
+          <button type="button" id="modalBuyNowBtn" class="btn-primary" style="flex: 1; justify-content: center;">Buy Now</button>
+          <button type="button" id="modalAddBtn" class="btn-secondary" style="height: 46px; padding: 0 22px; border-radius: var(--radius-full); font-weight: 600; font-size: 14px; white-space: nowrap;">Add to Bag</button>
+        </div>
+
+        <div style="border-top: 1px solid var(--border-color); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--charcoal);">
+          <div><strong>Dispatch:</strong> Ships within 24&ndash;48 hrs from Bengaluru</div>
+          <div><strong>Delivery:</strong> Free Pan-India Insured Delivery (3&ndash;5 Days)</div>
+          <div><strong>Guarantee:</strong> 7-Day Hassle-Free Doorstep Replacement</div>
         </div>
       </div>
+    </div>
+
+    <!-- Bottom Tabbed Details Section (Image 2 UX) -->
+    <div class="pdp-tabs-card">
+      <div class="pdp-tab-bar" role="tablist">
+        <button type="button" class="pdp-tab-btn active" onclick="switchPdpTab('overview', this)">Overview &amp; Story</button>
+        <button type="button" class="pdp-tab-btn" onclick="switchPdpTab('specs', this)">Specifications &amp; Dimensions</button>
+        <button type="button" class="pdp-tab-btn" onclick="switchPdpTab('care', this)">Material &amp; Care</button>
+        <button type="button" class="pdp-tab-btn" onclick="switchPdpTab('shipping', this)">Delivery &amp; Returns</button>
+      </div>
+      <div id="pdpTabPanel"></div>
     </div>
 
     <div>
@@ -271,6 +281,10 @@
 <script>
   let pdpQty = 1;
   let currentProduct = null;
+  let pdpAngles = [];
+  let activeAngleIdx = 0;
+  let thumbOffset = 0;
+  let zoomEnabled = false;
 
   function stepPdpQty(delta) {
     pdpQty = Math.max(1, pdpQty + delta);
@@ -278,49 +292,161 @@
     if (el) el.innerText = pdpQty;
   }
 
-  function showZoomLens(show) {
-    if (window.innerWidth <= 768) return;
-    const lens = document.getElementById('zoomLens');
-    const pane = document.getElementById('zoomPreviewPane');
-    if (lens) lens.style.display = show ? 'block' : 'none';
-    if (pane) pane.classList.toggle('active', show);
+  function togglePdpZoom() {
+    zoomEnabled = !zoomEnabled;
+    const main = document.getElementById('modalMediaMain');
+    const btn = document.getElementById('pdpZoomToggleBtn');
+    const lbl = document.getElementById('pdpZoomLabel');
+    if (main) main.classList.toggle('zoom-active', zoomEnabled);
+    if (btn) btn.classList.toggle('active', zoomEnabled);
+    if (lbl) lbl.innerText = zoomEnabled ? 'Zoom On' : 'Zoom';
+    if (!zoomEnabled) resetInFrameZoom();
   }
 
-  function moveZoomLens(e) {
+  function panInFrameZoom(e) {
+    if (!zoomEnabled) return;
     const media = document.getElementById('modalMediaMain');
-    const lens = document.getElementById('zoomLens');
-    const pane = document.getElementById('zoomPreviewPane');
-    if (!media || !lens || !pane || window.innerWidth <= 768) return;
+    const img = document.getElementById('modalImg');
+    if (!media || !img) return;
     const rect = media.getBoundingClientRect();
-    let x = e.clientX - rect.left - lens.offsetWidth / 2;
-    let y = e.clientY - rect.top - lens.offsetHeight / 2;
-    x = Math.max(0, Math.min(x, rect.width - lens.offsetWidth));
-    y = Math.max(0, Math.min(y, rect.height - lens.offsetHeight));
-    lens.style.left = x + 'px';
-    lens.style.top = y + 'px';
-    const px = (x / (rect.width - lens.offsetWidth || 1)) * 100;
-    const py = (y / (rect.height - lens.offsetHeight || 1)) * 100;
-    pane.style.backgroundSize = '220%';
-    pane.style.backgroundPosition = px + '% ' + py + '%';
+    const xPct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+    const yPct = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+    img.style.transformOrigin = xPct + '% ' + yPct + '%';
+    img.style.transform = 'scale(2.15)';
   }
 
-  function setModalAngle(imgUrl, badgeName, btnEl) {
+  function resetInFrameZoom() {
+    const img = document.getElementById('modalImg');
+    if (img) {
+      img.style.transform = 'scale(1)';
+      img.style.transformOrigin = '50% 50%';
+    }
+  }
+
+  function renderThumbWindow() {
+    const angleGallery = document.getElementById('modalAngleGallery');
+    const prevBtn = document.getElementById('thumbPrevBtn');
+    const nextBtn = document.getElementById('thumbNextBtn');
+    if (!angleGallery) return;
+
+    const maxOffset = Math.max(0, pdpAngles.length - 4);
+    thumbOffset = Math.max(0, Math.min(thumbOffset, maxOffset));
+    const visible = pdpAngles.slice(thumbOffset, thumbOffset + 4);
+
+    angleGallery.innerHTML = visible.map((a, i) => {
+      const realIdx = thumbOffset + i;
+      const isActive = realIdx === activeAngleIdx;
+      return `
+        <button type="button" class="modal-thumb-btn" onclick="selectAngleByIndex(${realIdx})" style="border: 2px solid ${isActive ? 'var(--primary)' : 'var(--border-color)'}; opacity: ${isActive ? '1' : '0.68'}; border-radius: var(--radius-sm); overflow: hidden; padding: 0; background: #FFFFFF; cursor: pointer; width: 100%; height: 74px; transition: all 0.18s ease;">
+          <img src="${a.img}" alt="${a.name}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </button>
+      `;
+    }).join('');
+
+    if (prevBtn) prevBtn.disabled = thumbOffset <= 0;
+    if (nextBtn) nextBtn.disabled = thumbOffset >= maxOffset;
+  }
+
+  function stepThumbPage(delta) {
+    thumbOffset += delta;
+    renderThumbWindow();
+  }
+
+  function selectAngleByIndex(idx) {
+    if (!pdpAngles.length) return;
+    activeAngleIdx = (idx + pdpAngles.length) % pdpAngles.length;
+    if (activeAngleIdx < thumbOffset) thumbOffset = activeAngleIdx;
+    else if (activeAngleIdx >= thumbOffset + 4) thumbOffset = activeAngleIdx - 3;
+
+    const chosen = pdpAngles[activeAngleIdx];
     const mImg = document.getElementById('modalImg');
     if (mImg) {
-      mImg.style.opacity = '0.5';
-      setTimeout(() => { mImg.src = imgUrl; mImg.style.opacity = '1'; }, 100);
+      resetInFrameZoom();
+      mImg.style.opacity = '0.55';
+      setTimeout(() => { mImg.src = chosen.img; mImg.style.opacity = '1'; }, 90);
     }
-    const pane = document.getElementById('zoomPreviewPane');
-    if (pane) pane.style.backgroundImage = 'url("' + encodeURI(imgUrl) + '")';
     const badge = document.getElementById('modalAngleBadge');
-    if (badge) badge.innerText = badgeName;
-    document.querySelectorAll('#modalAngleGallery .modal-thumb-btn').forEach(b => {
-      b.style.borderColor = 'transparent';
-      b.style.opacity = '0.65';
-    });
-    if (btnEl) {
-      btnEl.style.borderColor = 'var(--primary)';
-      btnEl.style.opacity = '1';
+    if (badge) badge.innerText = chosen.name;
+    renderThumbWindow();
+  }
+
+  function stepMainAngle(delta) {
+    selectAngleByIndex(activeAngleIdx + delta);
+  }
+
+  function switchPdpTab(tabKey, btnEl) {
+    document.querySelectorAll('.pdp-tab-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    const panel = document.getElementById('pdpTabPanel');
+    if (!panel || !currentProduct) return;
+    const p = currentProduct;
+
+    if (tabKey === 'overview') {
+      panel.innerHTML = `
+        <div class="pdp-specs-two-col">
+          <div>
+            <h3 style="font-size:18px; margin-bottom:10px;">Design &amp; Placement</h3>
+            <p style="font-size:14.5px; color:var(--text-muted); line-height:1.7; margin-bottom:14px;">${p.description}</p>
+            <p style="font-size:14px; color:var(--charcoal); line-height:1.65;"><strong>Ideal Rooms:</strong> ${p.room}<br><strong>Signature Finish:</strong> ${p.finish}</p>
+          </div>
+          <div>
+            <h3 style="font-size:18px; margin-bottom:10px;">Quick Highlights</h3>
+            <ul style="padding-left:18px; font-size:14px; color:var(--text-muted); line-height:1.8; margin:0;">
+              <li>Solid high-density cold-cast build (${p.weight})</li>
+              <li>5-point studio finish inspection before dispatch</li>
+              <li>Protective double-walled transit box with precision foam</li>
+              <li>Free Pan-India insured shipping in 3&ndash;5 days</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    } else if (tabKey === 'specs') {
+      panel.innerHTML = `
+        <div class="pdp-specs-two-col">
+          <table class="modal-meta-table">
+            <tr><td>Material &amp; Casting</td><td>${p.material}</td></tr>
+            <tr><td>Dimensions</td><td>${p.dimensions}</td></tr>
+            <tr><td>Net Weight</td><td>${p.weight}</td></tr>
+            <tr><td>Finish</td><td>${p.finish}</td></tr>
+          </table>
+          <table class="modal-meta-table">
+            <tr><td>Ideal Placement</td><td>${p.room}</td></tr>
+            <tr><td>Category</td><td>${p.categoryLabel}</td></tr>
+            <tr><td>Packaging</td><td>Double-Walled Transit Box + Custom Foam</td></tr>
+            <tr><td>Origin</td><td>Hand-finished in Bengaluru, India</td></tr>
+          </table>
+        </div>
+      `;
+    } else if (tabKey === 'care') {
+      panel.innerHTML = `
+        <div class="pdp-specs-two-col">
+          <div>
+            <h3 style="font-size:18px; margin-bottom:10px;">Daily Care Instructions</h3>
+            <ul style="padding-left:18px; font-size:14px; color:var(--text-muted); line-height:1.85; margin:0;">
+              <li>Wipe gently with a soft, dry microfiber cloth to remove dust.</li>
+              <li>Avoid direct water soaking, harsh chemical sprays, or abrasive scrubbers.</li>
+              <li>Always lift from the solid weighted base rather than delicate edges or antlers.</li>
+            </ul>
+          </div>
+          <div style="background:var(--cream); border:1px solid var(--border-color); border-radius:12px; padding:18px;">
+            <strong style="color:var(--primary); font-size:12px; text-transform:uppercase; letter-spacing:0.06em; display:block; margin-bottom:6px;">Studio Craft Standard</strong>
+            <p style="font-size:14px; color:var(--charcoal); line-height:1.65; margin:0;">Every Macliva sculpture is sealed for indoor humidity resistance and enduring matte or antique-gold patina.</p>
+          </div>
+        </div>
+      `;
+    } else if (tabKey === 'shipping') {
+      panel.innerHTML = `
+        <div class="pdp-specs-two-col">
+          <div>
+            <h3 style="font-size:18px; margin-bottom:8px;">Free Pan-India Delivery</h3>
+            <p style="font-size:14.5px; color:var(--text-muted); line-height:1.7;">Dispatches within <strong>24&ndash;48 hours</strong> from Bengaluru and delivers across India in <strong>3&ndash;5 days</strong> at zero extra shipping charge.</p>
+          </div>
+          <div>
+            <h3 style="font-size:18px; margin-bottom:8px;">7-Day Doorstep Replacement</h3>
+            <p style="font-size:14.5px; color:var(--text-muted); line-height:1.7;">If any piece arrives damaged in transit, send a photo on WhatsApp (+91 86608 19023) within 7 days for an immediate free replacement.</p>
+          </div>
+        </div>
+      `;
     }
   }
 
@@ -329,6 +455,9 @@
     const pid = params.get('id') || 'bodhi-buddha';
     const p = MACLIVA_PRODUCTS.find(item => item.id === pid) || MACLIVA_PRODUCTS[0];
     currentProduct = p;
+    pdpAngles = getProductAngles(p);
+    activeAngleIdx = 0;
+    thumbOffset = 0;
 
     document.title = p.title + ' — MACLIVA';
     const bc = document.getElementById('pdpBreadcrumb');
@@ -336,40 +465,27 @@
       bc.innerHTML = `<a href="index.html">Home</a> <span>/</span> <a href="categories.html?cat=${p.category}">${p.categoryLabel}</a> <span>/</span> <strong style="color:var(--charcoal);">${p.title}</strong>`;
     }
 
-    const angles = getProductAngles(p);
-    document.getElementById('modalImg').src = angles[0].img;
-    document.getElementById('modalAngleBadge').innerText = angles[0].name;
+    document.getElementById('modalImg').src = pdpAngles[0].img;
+    document.getElementById('modalAngleBadge').innerText = pdpAngles[0].name;
     document.getElementById('modalCategory').innerText = p.categoryLabel;
     document.getElementById('modalTitle').innerText = p.title;
     document.getElementById('modalPrice').innerHTML = `₹${p.price.toLocaleString('en-IN')} <span style="font-size:14px;color:var(--text-muted);text-decoration:line-through;margin-left:8px;">₹${p.originalPrice.toLocaleString('en-IN')}</span> <span class="save-tag" style="margin-left:6px;">${p.discount}</span>`;
     document.getElementById('modalDesc').innerText = p.description;
-    document.getElementById('modalMaterial').innerText = p.material;
-    document.getElementById('modalDimensions').innerText = p.dimensions;
-    document.getElementById('modalWeight').innerText = p.weight;
 
     const highlightsEl = document.getElementById('modalHighlights');
     if (highlightsEl) {
       highlightsEl.innerHTML = `
-        <strong style="display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--primary); margin-bottom:6px;">About This Piece</strong>
+        <strong style="display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--primary); margin-bottom:6px;">Key Specifications</strong>
         <ul style="margin:0; padding-left:16px; display:flex; flex-direction:column; gap:4px;">
-          <li><strong>Finish:</strong> ${p.finish}</li>
+          <li><strong>Dimensions:</strong> ${p.dimensions}</li>
+          <li><strong>Weight &amp; Build:</strong> ${p.weight} &middot; ${p.material}</li>
           <li><strong>Ideal Placement:</strong> ${p.room}</li>
-          <li><strong>Shipping:</strong> Free Pan-India delivery in 3&ndash;5 days (zero charges)</li>
         </ul>
       `;
     }
 
-    const pane = document.getElementById('zoomPreviewPane');
-    if (pane) pane.style.backgroundImage = `url("${encodeURI(angles[0].img)}")`;
-
-    const angleGallery = document.getElementById('modalAngleGallery');
-    if (angleGallery) {
-      angleGallery.innerHTML = angles.map((a, idx) => `
-        <button type="button" class="modal-thumb-btn" onclick="setModalAngle('${a.img}', '${a.name}', this)" style="border: 2px solid ${idx === 0 ? 'var(--primary)' : 'transparent'}; opacity: ${idx === 0 ? '1' : '0.65'}; border-radius: var(--radius-sm); overflow: hidden; padding: 0; background: #FFFFFF; cursor: pointer; width: 100%; height: 74px; transition: all 0.2s ease;">
-          <img src="${a.img}" alt="${a.name}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
-        </button>
-      `).join('');
-    }
+    renderThumbWindow();
+    switchPdpTab('overview', document.querySelector('.pdp-tab-btn.active'));
 
     document.getElementById('modalAddBtn').onclick = () => addToBag(p.id, pdpQty, true);
     document.getElementById('modalBuyNowBtn').onclick = () => {

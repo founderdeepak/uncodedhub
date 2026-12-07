@@ -281,6 +281,44 @@
       <div class="products-grid" id="productsContainer">
         <!-- Products will be dynamically rendered and filterable -->
       </div>
+
+      <div style="text-align:center; margin-top:34px;">
+        <a href="categories.html?cat=all" class="editorial-link-pill" style="padding:12px 28px; font-size:14.5px; font-weight:600;">View All 25 Pieces &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Transform Your Home (3-Card Curated Collections) -->
+  <section style="padding:64px 0; background:#FAF6F0; border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color);">
+    <div class="container">
+      <div style="text-align:center; max-width:620px; margin:0 auto 36px;">
+        <span class="editorial-eyebrow">Curated Worlds</span>
+        <h2 style="font-size:36px; line-height:1.15; margin-bottom:10px; color:var(--charcoal);">Transform Your Home</h2>
+        <p style="font-size:15px; color:var(--text-muted);">Explore our collection and find the timeless handcrafted pieces to elevate every corner.</p>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px;">
+        <a href="categories.html?cat=spiritual" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:transform 0.2s ease;">
+          <img src="../assets/macliva/product-01/img-5.webp" alt="Spiritual & Sacred" style="width:100%; aspect-ratio:4/3; object-fit:cover; display:block;">
+          <div style="padding:18px 20px; text-align:center;">
+            <h3 style="font-size:18px; margin-bottom:4px;">Spiritual &amp; Sacred</h3>
+            <span style="font-size:13px; color:var(--primary); font-weight:600;">6 Sculptures &rarr;</span>
+          </div>
+        </a>
+        <a href="categories.html?cat=abstract" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:transform 0.2s ease;">
+          <img src="../assets/macliva/product-03/img-5.webp" alt="Modern Abstract & Vastu" style="width:100%; aspect-ratio:4/3; object-fit:cover; display:block;">
+          <div style="padding:18px 20px; text-align:center;">
+            <h3 style="font-size:18px; margin-bottom:4px;">Abstract &amp; Vastu</h3>
+            <span style="font-size:13px; color:var(--primary); font-weight:600;">5 Sculptures &rarr;</span>
+          </div>
+        </a>
+        <a href="categories.html?cat=tabletop" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:transform 0.2s ease;">
+          <img src="../assets/macliva/product-06/img-5.webp" alt="Heritage & Barware" style="width:100%; aspect-ratio:4/3; object-fit:cover; display:block;">
+          <div style="padding:18px 20px; text-align:center;">
+            <h3 style="font-size:18px; margin-bottom:4px;">Heritage &amp; Barware</h3>
+            <span style="font-size:13px; color:var(--primary); font-weight:600;">7 Accents &rarr;</span>
+          </div>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -730,9 +768,9 @@
   let heroSlideIdx = 0;
 
   function renderHomeCatalog() {
-    const grid = document.getElementById('catalogGrid');
+    const grid = document.getElementById('productsContainer');
     if (!grid) return;
-    let list = activeCat === 'all' ? [...MACLIVA_PRODUCTS] : MACLIVA_PRODUCTS.filter(p => p.category === activeCat);
+    let list = activeCat === 'all' ? MACLIVA_PRODUCTS.slice(0, 8) : MACLIVA_PRODUCTS.filter(p => p.category === activeCat);
     if (activeSort === 'price-asc') list.sort((a, b) => a.price - b.price);
     else if (activeSort === 'price-desc') list.sort((a, b) => b.price - a.price);
     else if (activeSort === 'name-asc') list.sort((a, b) => a.title.localeCompare(b.title));

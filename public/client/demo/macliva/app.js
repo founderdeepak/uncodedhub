@@ -30,34 +30,31 @@ function showToast(message) {
 function renderProductCardHtml(product) {
   return `
     <article class="product-card" data-id="${product.id}">
-      <a href="product.html?id=${product.id}" class="product-media-wrap" style="display:block; text-decoration:none;">
-        <div class="product-badges">
-          <span class="badge-pill badge-bestseller">${product.badge}</span>
+      <div class="product-media-wrap">
+        <a href="product.html?id=${product.id}" style="display:block; width:100%; height:100%; text-decoration:none;">
+          <div class="product-badges">
+            <span class="badge-pill badge-bestseller">${product.badge}</span>
+          </div>
+          <img src="${product.image}" alt="${product.title}" class="product-img" loading="lazy">
+        </a>
+        <div class="card-hover-tools">
+          <button type="button" class="card-tool-btn" title="Quick View" aria-label="Quick View" onclick="event.stopPropagation(); openQuickModal('${product.id}')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
         </div>
-        <img src="${product.image}" alt="${product.title}" class="product-img" loading="lazy">
-        <button type="button" class="quick-view-btn" onclick="event.preventDefault(); event.stopPropagation(); openQuickModal('${product.id}')">
-          Quick View &amp; Specs
+        <button type="button" class="card-hover-cta" onclick="event.stopPropagation(); addToBag('${product.id}')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Shop Now &middot; Add to Bag</span>
         </button>
-      </a>
+      </div>
 
       <div class="product-body">
         <span class="product-category">${product.categoryLabel}</span>
         <h3 class="product-title"><a href="product.html?id=${product.id}" style="color:inherit;text-decoration:none;">${product.title}</a></h3>
-        <div class="product-spec-row">
-          <span>Solid &middot; ${product.weight.split(' ')[0]} kg</span>
-          <span>&bull;</span>
-          <span>${product.dimensions.split(' ')[0]}</span>
-        </div>
         <div class="product-price-row">
           <span class="current-price">₹${product.price.toLocaleString('en-IN')}</span>
           <span class="original-price">₹${product.originalPrice.toLocaleString('en-IN')}</span>
           <span class="save-tag">${product.discount}</span>
-        </div>
-        <div class="product-actions-grid">
-          <button type="button" class="btn-add-bag" onclick="addToBag('${product.id}')">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-            <span>Add to Bag</span>
-          </button>
         </div>
       </div>
     </article>
