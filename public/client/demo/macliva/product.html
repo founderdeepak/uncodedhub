@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — MACLIVA</title>
+  <meta name="description" content="Detailed dimensions, 7-angle studio & room photography, material specs, and free Pan-India delivery.">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <link rel="icon" type="image/png" href="../assets/macliva/logo-dark.png">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="main-header" id="mainHeader">
+    <div class="nav-wrap">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav(true)" aria-label="Open Menu">&#9776;</button>
+        <a href="index.html" class="brand-logo-wrap" title="Macliva Home Décor">
+          <img src="../assets/macliva/logo-dark.png?v=2" alt="Macliva Logo" class="brand-logo-img">
+        </a>
+      </div>
+
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link " id="navHome">Home</a></li>
+        <li class="nav-dropdown-parent" id="navCatParent">
+          <a href="categories.html" class="nav-link active" id="navCategories">Categories &#9662;</a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-drop-col">
+              <h5>Exquisite Decor (25 Live)</h5>
+              <ul class="nav-drop-list">
+                <li><a href="categories.html?cat=all"><span>All 25 Pieces</span><span class="nav-drop-badge">25</span></a></li>
+                <li><a href="categories.html?cat=spiritual"><span>Spiritual &amp; Sacred</span><span class="nav-drop-badge">6</span></a></li>
+                <li><a href="categories.html?cat=abstract"><span>Abstract &amp; Vastu</span><span class="nav-drop-badge">5</span></a></li>
+                <li><a href="categories.html?cat=nordic"><span>Tabletop &amp; Animal Pairs</span><span class="nav-drop-badge">7</span></a></li>
+                <li><a href="categories.html?cat=tabletop"><span>Heritage, Wall &amp; Barware</span><span class="nav-drop-badge">7</span></a></li>
+              </ul>
+            </div>
+            <div class="nav-drop-col">
+              <h5>Expanding Worlds</h5>
+              <ul class="nav-drop-list">
+                <li><a href="categories.html?cat=utilities"><span>Home Utilities</span><span class="nav-drop-badge">Soon</span></a></li>
+                <li><a href="categories.html?cat=kitchen"><span>Kitchen &amp; Bathroom</span><span class="nav-drop-badge">Soon</span></a></li>
+                <li><a href="categories.html?cat=carcare"><span>Car Care</span><span class="nav-drop-badge">Soon</span></a></li>
+                <li><a href="categories.html?cat=wellness"><span>Health &amp; Wellness</span><span class="nav-drop-badge">Soon</span></a></li>
+                <li><a href="categories.html?cat=lifestyle"><span>Lifestyle</span><span class="nav-drop-badge">Soon</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li><a href="about.html" class="nav-link " id="navAbout">About</a></li>
+        <li><a href="contact.html" class="nav-link " id="navContact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="pincode-pill" onclick="checkPincodePrompt()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="pincodeDisplay">Deliver to: <strong>560038 Bangalore</strong></span>
+        </div>
+
+        <button type="button" class="cart-btn-trigger" onclick="toggleCartDrawer(true)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>Bag</span>
+          <span class="cart-count-badge" id="navCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); margin-bottom: 18px;">
+      <img src="../assets/macliva/logo-dark.png?v=2" alt="Macliva Logo" style="height: 32px;">
+      <button type="button" onclick="toggleMobileNav(false)" style="font-size: 28px; color: var(--charcoal); line-height: 1; padding: 4px 8px;">&times;</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; font-weight: 600;">
+      <a href="index.html" style="padding: 10px 8px; border-bottom: 1px solid var(--border-color);">Home</a>
+      <div style="padding: 10px 8px; border-bottom: 1px solid var(--border-color);">
+        <div style="margin-bottom: 8px; color: var(--primary);">Categories (Subcategories)</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px; font-weight: 500;">
+          <a href="categories.html?cat=all" style="padding: 8px; background: var(--cream); border-radius: 8px;">All 25 Pieces</a>
+          <a href="categories.html?cat=spiritual" style="padding: 8px; background: var(--cream); border-radius: 8px;">Spiritual &amp; Sacred</a>
+          <a href="categories.html?cat=abstract" style="padding: 8px; background: var(--cream); border-radius: 8px;">Abstract &amp; Vastu</a>
+          <a href="categories.html?cat=nordic" style="padding: 8px; background: var(--cream); border-radius: 8px;">Tabletop &amp; Pairs</a>
+          <a href="categories.html?cat=tabletop" style="padding: 8px; background: var(--cream); border-radius: 8px;">Heritage &amp; Bar</a>
+          <a href="categories.html?cat=utilities" style="padding: 8px; background: var(--cream); border-radius: 8px;">Home Utilities</a>
+        </div>
+      </div>
+      <a href="about.html" style="padding: 10px 8px; border-bottom: 1px solid var(--border-color);">About Macliva</a>
+      <a href="contact.html" style="padding: 10px 8px; border-bottom: 1px solid var(--border-color);">Contact &amp; Studio</a>
+      <a href="policies.html" style="padding: 10px 8px; border-bottom: 1px solid var(--border-color);">Shipping &amp; Care Guide</a>
+    </div>
+  </div>
+<main id="top" class="pdp-standalone-wrap">
+  <div class="container">
+    <div class="breadcrumb-strip" id="pdpBreadcrumb">
+      <a href="index.html">Home</a> <span>/</span> <a href="categories.html">Collection</a> <span>/</span> <strong style="color:var(--charcoal);">Product</strong>
+    </div>
+
+    <div class="pdp-page-card" style="width:100%; margin:0 0 48px;">
+      <div class="modal-media">
+        <div class="modal-media-main" id="modalMediaMain" onmousemove="moveZoomLens(event)" onmouseenter="showZoomLens(true)" onmouseleave="showZoomLens(false)">
+          <img id="modalImg" src="" alt="Product View" style="transition: opacity 0.2s ease;">
+          <div id="zoomLens" class="zoom-lens"></div>
+          <span id="modalAngleBadge" style="position: absolute; bottom: 12px; left: 12px; background: rgba(35, 43, 34, 0.85); color: #FFFFFF; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 9999px; backdrop-filter: blur(4px); pointer-events: none;">1. Studio Front</span>
+          <span class="zoom-hint-pill">Hover to zoom</span>
+        </div>
+        <div id="modalAngleGallery" class="modal-angle-thumbs"></div>
+      </div>
+
+      <div class="modal-body">
+        <div id="zoomPreviewPane" class="zoom-preview-pane"></div>
+        <span id="modalCategory" style="font-size: 11.5px; color: var(--primary); font-weight: 600; text-transform: uppercase;"></span>
+        <h1 id="modalTitle" class="modal-title" style="font-size:28px;"></h1>
+        <div id="modalPrice" class="modal-price"></div>
+        <p id="modalDesc" class="modal-desc"></p>
+
+        <div id="modalHighlights" style="background: var(--cream); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 14px; font-size: 12.5px; line-height: 1.55; color: var(--charcoal);"></div>
+
+        <table class="modal-meta-table">
+          <tr><td>Material &amp; Casting</td><td id="modalMaterial"></td></tr>
+          <tr><td>Dimensions</td><td id="modalDimensions"></td></tr>
+          <tr><td>Net Weight</td><td id="modalWeight"></td></tr>
+          <tr><td>Delivery Timeline</td><td>Dispatches in 24&ndash;48 hrs &bull; Free Pan-India Delivery (3&ndash;5 Days)</td></tr>
+          <tr><td>Care &amp; Handling</td><td>Wipe gently with a soft dry cloth. Avoid water soaking or harsh chemicals; handle by the weighted base.</td></tr>
+          <tr><td>Return Policy</td><td>7-Day Hassle-Free Doorstep Replacement Guarantee</td></tr>
+          <tr><td>Packaging</td><td>Protective Double-Walled Transit Box + Precision Foam Cushioning</td></tr>
+        </table>
+
+        <div style="background: #FBF4EA; border-left: 3px solid var(--gold); padding: 10px 12px; border-radius: 8px; margin-bottom: 14px; font-size: 12px; color: var(--charcoal); line-height: 1.5;">
+          <strong style="color: var(--primary); text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; display: block; margin-bottom: 2px;">Care Instructions</strong>
+          Wipe gently with a soft, dry cloth. Avoid water soaking or abrasive cleaners, and lift from the weighted base when moving.
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; font-size: 12px; color: var(--text-muted);">
+          <span>Quality Inspected</span><span>&middot;</span><span>Safe Transit Guarantee</span><span>&middot;</span><span>GST Invoice Included</span>
+        </div>
+
+        <div class="pdp-qty-row">
+          <div class="pdp-qty-box">
+            <button type="button" class="qty-btn" onclick="stepPdpQty(-1)">&minus;</button>
+            <span id="pdpQtyVal" style="min-width: 24px; text-align: center; font-weight: 600; font-size: 14px;">1</span>
+            <button type="button" class="qty-btn" onclick="stepPdpQty(1)">&plus;</button>
+          </div>
+          <button type="button" id="modalAddBtn" class="btn-primary" style="flex: 1; justify-content: center;">Add to Bag</button>
+          <button type="button" id="modalBuyNowBtn" class="btn-secondary" style="height: 46px; padding: 0 22px; border-radius: var(--radius-full); font-weight: 600; font-size: 14px; white-space: nowrap;">Buy Now</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h2 style="font-size: 26px; margin-bottom: 20px; color: var(--charcoal);">You May Also Like</h2>
+      <div class="products-grid" id="pdpRelatedGrid"></div>
+    </div>
+  </div>
+</main>
+
+  <div class="cart-drawer-backdrop" id="cartBackdrop" onclick="handleCartBackdropClick(event)">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3>Your Bag (<span id="cartDrawerCount">0</span>)</h3>
+        <button type="button" class="cart-close-btn" onclick="toggleCartDrawer(false)">&times;</button>
+      </div>
+      <div class="cart-items-body" id="cartItemsList"></div>
+      <div class="cart-footer" id="cartFooter" style="display:none;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:13px; color:var(--primary); font-weight:600;">
+          <span>Pan-India Delivery</span>
+          <span>FREE (3&ndash;5 Days)</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:14px; font-size:17px; font-weight:700; color:var(--charcoal);">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%; justify-content:center;" onclick="toggleCheckoutForm(true)">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-modal-backdrop" id="checkoutModalBackdrop" onclick="if(event.target.id==='checkoutModalBackdrop')toggleCheckoutForm(false)">
+    <div class="quick-modal-card" style="max-width:540px; grid-template-columns:1fr; padding:28px;">
+      <button type="button" class="modal-close-btn" onclick="toggleCheckoutForm(false)">&times;</button>
+      <span style="font-size:11px; color:var(--primary); font-weight:600; text-transform:uppercase; letter-spacing:0.08em;">Express Studio Checkout</span>
+      <h3 style="font-size:22px; margin:4px 0 14px;">Delivery Details</h3>
+      <div id="checkoutOrderSummary" style="background:var(--cream); border:1px solid var(--border-color); border-radius:12px; padding:14px; margin-bottom:16px;"></div>
+      <form onsubmit="submitCheckoutOrder(event)">
+        <div class="form-field"><label>Full Name</label><input id="coName" required placeholder="e.g. Ananya Rao"></div>
+        <div class="form-field"><label>Mobile / WhatsApp</label><input id="coPhone" required placeholder="+91 98XXX XXXXX"></div>
+        <div class="form-field"><label>City &amp; Pincode</label><input id="coCity" required placeholder="Bengaluru - 560038"></div>
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">Confirm Order</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="quick-modal-backdrop" id="quickModal" onclick="handleModalBackdropClick(event)">
+    <div class="quick-modal-card">
+      <button type="button" class="modal-close-btn" aria-label="Close Quick View" onclick="closeQuickModal()">&times;</button>
+      <div class="qv-media">
+        <div class="qv-main-img-wrap">
+          <img id="qvImg" src="" alt="Quick View" style="transition: opacity 0.18s ease;">
+          <span id="qvAngleBadge" style="position: absolute; bottom: 10px; left: 10px; background: rgba(35, 43, 34, 0.84); color: #FFFFFF; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 9999px; pointer-events: none;">Studio Front</span>
+        </div>
+        <div id="qvAngleGallery" class="qv-thumbs"></div>
+      </div>
+      <div class="qv-body">
+        <span id="qvCategory" style="font-size: 11px; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;"></span>
+        <h3 id="qvTitle" style="font-size: 21px; margin: 4px 0 6px; color: var(--charcoal);"></h3>
+        <div id="qvPrice" style="font-size: 19px; font-weight: 600; color: var(--charcoal); margin-bottom: 10px;"></div>
+        <p id="qvDesc" style="font-size: 13.5px; color: var(--text-muted); line-height: 1.55; margin-bottom: 14px;"></p>
+        <div id="qvSpecs" style="background: var(--cream); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: var(--charcoal); display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px;"></div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto;">
+          <button type="button" id="qvAddBtn" class="btn-primary" style="flex: 1; justify-content: center;">Add to Bag</button>
+          <button type="button" id="qvFullPageBtn" class="btn-secondary" style="height: 46px; padding: 0 18px; border-radius: var(--radius-full); font-weight: 600; font-size: 13.5px; white-space: nowrap;">Full Product Page &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/918660819023?text=Hello%20Macliva%20Care%2C%20I%20am%20browsing%20your%20collection%20and%20have%20a%20question." class="floating-wa-btn" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+  </a>
+
+
+  <footer class="floating-footer-wrap">
+    <div class="container">
+      <div class="floating-footer-card">
+        <div class="floating-footer-top">
+          <div>
+            <img src="../assets/macliva/logo-dark.png?v=2" alt="MACLIVA" style="height: 36px; margin-bottom: 14px;">
+            <p style="font-size: 13.5px; line-height: 1.6; color: var(--text-muted); max-width: 300px;">
+              <strong>MACLIVA HOME DECOR LLP</strong> &mdash; Thoughtfully selected home accents crafted in dense mineral stone composites and hand patinas.
+            </p>
+          </div>
+          <div>
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="categories.html?cat=all">All 25 Pieces</a></li>
+              <li><a href="categories.html?cat=spiritual">Spiritual &amp; Sacred</a></li>
+              <li><a href="categories.html?cat=abstract">Abstract &amp; Vastu</a></li>
+              <li><a href="categories.html?cat=nordic">Tabletop &amp; Pairs</a></li>
+              <li><a href="categories.html?cat=tabletop">Heritage &amp; Barware</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="index.html#materials">Materials &amp; Patina</a></li>
+              <li><a href="index.html#styling">Placement by Room</a></li>
+              <li><a href="about.html">About Macliva</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Help</h4>
+            <ul>
+              <li><a href="contact.html">Contact Studio</a></li>
+              <li><a href="policies.html#shipping">Shipping &amp; Delivery</a></li>
+              <li><a href="policies.html#returns">7-Day Replacement</a></li>
+              <li><a href="policies.html#faqs">Care &amp; FAQs</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="floating-footer-bottom">
+          <div>&copy; 2026 <strong>MACLIVA HOME DECOR LLP</strong>. All Rights Reserved.</div>
+          <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="editorial-link-pill">Back to top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  let pdpQty = 1;
+  let currentProduct = null;
+
+  function stepPdpQty(delta) {
+    pdpQty = Math.max(1, pdpQty + delta);
+    const el = document.getElementById('pdpQtyVal');
+    if (el) el.innerText = pdpQty;
+  }
+
+  function showZoomLens(show) {
+    if (window.innerWidth <= 768) return;
+    const lens = document.getElementById('zoomLens');
+    const pane = document.getElementById('zoomPreviewPane');
+    if (lens) lens.style.display = show ? 'block' : 'none';
+    if (pane) pane.classList.toggle('active', show);
+  }
+
+  function moveZoomLens(e) {
+    const media = document.getElementById('modalMediaMain');
+    const lens = document.getElementById('zoomLens');
+    const pane = document.getElementById('zoomPreviewPane');
+    if (!media || !lens || !pane || window.innerWidth <= 768) return;
+    const rect = media.getBoundingClientRect();
+    let x = e.clientX - rect.left - lens.offsetWidth / 2;
+    let y = e.clientY - rect.top - lens.offsetHeight / 2;
+    x = Math.max(0, Math.min(x, rect.width - lens.offsetWidth));
+    y = Math.max(0, Math.min(y, rect.height - lens.offsetHeight));
+    lens.style.left = x + 'px';
+    lens.style.top = y + 'px';
+    const px = (x / (rect.width - lens.offsetWidth || 1)) * 100;
+    const py = (y / (rect.height - lens.offsetHeight || 1)) * 100;
+    pane.style.backgroundSize = '220%';
+    pane.style.backgroundPosition = px + '% ' + py + '%';
+  }
+
+  function setModalAngle(imgUrl, badgeName, btnEl) {
+    const mImg = document.getElementById('modalImg');
+    if (mImg) {
+      mImg.style.opacity = '0.5';
+      setTimeout(() => { mImg.src = imgUrl; mImg.style.opacity = '1'; }, 100);
+    }
+    const pane = document.getElementById('zoomPreviewPane');
+    if (pane) pane.style.backgroundImage = 'url("' + encodeURI(imgUrl) + '")';
+    const badge = document.getElementById('modalAngleBadge');
+    if (badge) badge.innerText = badgeName;
+    document.querySelectorAll('#modalAngleGallery .modal-thumb-btn').forEach(b => {
+      b.style.borderColor = 'transparent';
+      b.style.opacity = '0.65';
+    });
+    if (btnEl) {
+      btnEl.style.borderColor = 'var(--primary)';
+      btnEl.style.opacity = '1';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const pid = params.get('id') || 'bodhi-buddha';
+    const p = MACLIVA_PRODUCTS.find(item => item.id === pid) || MACLIVA_PRODUCTS[0];
+    currentProduct = p;
+
+    document.title = p.title + ' — MACLIVA';
+    const bc = document.getElementById('pdpBreadcrumb');
+    if (bc) {
+      bc.innerHTML = `<a href="index.html">Home</a> <span>/</span> <a href="categories.html?cat=${p.category}">${p.categoryLabel}</a> <span>/</span> <strong style="color:var(--charcoal);">${p.title}</strong>`;
+    }
+
+    const angles = getProductAngles(p);
+    document.getElementById('modalImg').src = angles[0].img;
+    document.getElementById('modalAngleBadge').innerText = angles[0].name;
+    document.getElementById('modalCategory').innerText = p.categoryLabel;
+    document.getElementById('modalTitle').innerText = p.title;
+    document.getElementById('modalPrice').innerHTML = `₹${p.price.toLocaleString('en-IN')} <span style="font-size:14px;color:var(--text-muted);text-decoration:line-through;margin-left:8px;">₹${p.originalPrice.toLocaleString('en-IN')}</span> <span class="save-tag" style="margin-left:6px;">${p.discount}</span>`;
+    document.getElementById('modalDesc').innerText = p.description;
+    document.getElementById('modalMaterial').innerText = p.material;
+    document.getElementById('modalDimensions').innerText = p.dimensions;
+    document.getElementById('modalWeight').innerText = p.weight;
+
+    const highlightsEl = document.getElementById('modalHighlights');
+    if (highlightsEl) {
+      highlightsEl.innerHTML = `
+        <strong style="display:block; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--primary); margin-bottom:6px;">About This Piece</strong>
+        <ul style="margin:0; padding-left:16px; display:flex; flex-direction:column; gap:4px;">
+          <li><strong>Finish:</strong> ${p.finish}</li>
+          <li><strong>Ideal Placement:</strong> ${p.room}</li>
+          <li><strong>Shipping:</strong> Free Pan-India delivery in 3&ndash;5 days (zero charges)</li>
+        </ul>
+      `;
+    }
+
+    const pane = document.getElementById('zoomPreviewPane');
+    if (pane) pane.style.backgroundImage = `url("${encodeURI(angles[0].img)}")`;
+
+    const angleGallery = document.getElementById('modalAngleGallery');
+    if (angleGallery) {
+      angleGallery.innerHTML = angles.map((a, idx) => `
+        <button type="button" class="modal-thumb-btn" onclick="setModalAngle('${a.img}', '${a.name}', this)" style="border: 2px solid ${idx === 0 ? 'var(--primary)' : 'transparent'}; opacity: ${idx === 0 ? '1' : '0.65'}; border-radius: var(--radius-sm); overflow: hidden; padding: 0; background: #FFFFFF; cursor: pointer; width: 100%; height: 74px; transition: all 0.2s ease;">
+          <img src="${a.img}" alt="${a.name}" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+        </button>
+      `).join('');
+    }
+
+    document.getElementById('modalAddBtn').onclick = () => addToBag(p.id, pdpQty, true);
+    document.getElementById('modalBuyNowBtn').onclick = () => {
+      addToBag(p.id, pdpQty, false);
+      toggleCheckoutForm(true);
+    };
+
+    const relGrid = document.getElementById('pdpRelatedGrid');
+    if (relGrid) {
+      const others = MACLIVA_PRODUCTS.filter(item => item.id !== p.id).slice(0, 4);
+      relGrid.innerHTML = others.map(renderProductCardHtml).join('');
+    }
+  });
+</script>
+</body>
+</html>

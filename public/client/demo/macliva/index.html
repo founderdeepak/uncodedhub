@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MACLIVA — Inspired living. Everyday.</title>
+  <meta name="description" content="MACLIVA HOME DECOR LLP — Curated home sculptures, spiritual idols, and tabletop accents crafted in dense mineral stone composites.">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+  <link rel="icon" type="image/png" href="../assets/macliva/logo-dark.png">
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400,500,600,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="main-header" id="mainHeader">
+    <div class="nav-wrap">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav(true)" aria-label="Open Menu">&#9776;</button>
+        <a href="index.html" class="brand-logo-wrap" title="Macliva Home Décor">
+          <img src="../assets/macliva/logo-dark.png?v=2" alt="Macliva Logo" class="brand-logo-img">
+        </a>
+      </div>
+
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link active" id="navHome">Home</a></li>
+        <li class="nav-dropdown-parent" id="navCatParent">
+          <a href="categories.html" class="nav-link " id="navCategories">Categories &#9662;</a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-drop-col">
+              <h5>Exquisite Decor (25 Live)</h5>
+              <ul class="nav-drop-list">
+                <li><a href="categories.html?cat=all"><span>All 25 Pieces</span><span class="nav-drop-badge">25</span></a></li>
+                <li><a href="categories.html?cat=spiritual"><span>Spiritual &amp; Sacred</span><span class="nav-drop-badge">6</span></a></li>
+                <li><a href="categories.html?cat=abstract"><span>Abstract &amp; Vastu</span><span class="nav-drop-badge">5</span></a></li>
+                <li><a href="categories.html?cat=nordic"><span>Tabletop &amp; Animal Pairs</span><span class="nav-drop-badge">7</span></a></li>
+                <li><a href="categories.html?cat=tabletop"><span>Heritage, Wall &amp; Barware</span><span class="nav-drop-badge">7</span></a></li>
+              </ul>
+            </div>
+            <div class="nav-drop-col">
+              <h5>Expanding Worlds</h5>
+              <ul class="nav-drop-list">
+                <li><a href="categories.html?cat=utilities"><span>Home Utilities</span><span class="nav-drop-badge">Soon</span></a></li>
+                <li><a href="categories.html?cat=kitchen"><span>Kitchen &amp; Bathroom</span><span class="nav-drop-badge">Soon</span></a></li>
+                <li><a href="categories.html?cat=carcare"><span>Car Care</span><span class="nav-drop-badge">Soon</span></a></li>
+                <li><a href="categories.html?cat=wellness"><span>Health &amp; Wellness</span><span class="nav-drop-badge">Soon</span></a></li>
+                <li><a href="categories.html?cat=lifestyle"><span>Lifestyle</span><span class="nav-drop-badge">Soon</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li><a href="about.html" class="nav-link " id="navAbout">About</a></li>
+        <li><a href="contact.html" class="nav-link " id="navContact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="pincode-pill" onclick="checkPincodePrompt()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="pincodeDisplay">Deliver to: <strong>560038 Bangalore</strong></span>
+        </div>
+
+        <button type="button" class="cart-btn-trigger" onclick="toggleCartDrawer(true)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>Bag</span>
+          <span class="cart-count-badge" id="navCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); margin-bottom: 18px;">
+      <img src="../assets/macliva/logo-dark.png?v=2" alt="Macliva Logo" style="height: 32px;">
+      <button type="button" onclick="toggleMobileNav(false)" style="font-size: 28px; color: var(--charcoal); line-height: 1; padding: 4px 8px;">&times;</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; font-weight: 600;">
+      <a href="index.html" style="padding: 10px 8px; border-bottom: 1px solid var(--border-color);">Home</a>
+      <div style="padding: 10px 8px; border-bottom: 1px solid var(--border-color);">
+        <div style="margin-bottom: 8px; color: var(--primary);">Categories (Subcategories)</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px; font-weight: 500;">
+          <a href="categories.html?cat=all" style="padding: 8px; background: var(--cream); border-radius: 8px;">All 25 Pieces</a>
+          <a href="categories.html?cat=spiritual" style="padding: 8px; background: var(--cream); border-radius: 8px;">Spiritual &amp; Sacred</a>
+          <a href="categories.html?cat=abstract" style="padding: 8px; background: var(--cream); border-radius: 8px;">Abstract &amp; Vastu</a>
+          <a href="categories.html?cat=nordic" style="padding: 8px; background: var(--cream); border-radius: 8px;">Tabletop &amp; Pairs</a>
+          <a href="categories.html?cat=tabletop" style="padding: 8px; background: var(--cream); border-radius: 8px;">Heritage &amp; Bar</a>
+          <a href="categories.html?cat=utilities" style="padding: 8px; background: var(--cream); border-radius: 8px;">Home Utilities</a>
+        </div>
+      </div>
+      <a href="about.html" style="padding: 10px 8px; border-bottom: 1px solid var(--border-color);">About Macliva</a>
+      <a href="contact.html" style="padding: 10px 8px; border-bottom: 1px solid var(--border-color);">Contact &amp; Studio</a>
+      <a href="policies.html" style="padding: 10px 8px; border-bottom: 1px solid var(--border-color);">Shipping &amp; Care Guide</a>
+    </div>
+  </div>
+<main id="top">
+  <!-- ==========================================================================
+       3. HERO SECTION (FORMREST-INSPIRED FULLSCREEN SLIDER + PINNED PRODUCT)
+       ========================================================================== -->
+  <section class="hero-section" id="hero">
+    <img id="heroBgImg" src="../assets/macliva/Hero Slide 1 — Widescreen Editorial Banner Golden Buddha Still Life with Lotus Lantern.png" alt="Macliva Home Decor Living Console" class="hero-bg-img">
+    <div class="hero-scrim"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow" id="heroEyebrow">MACLIVA HOME DECOR</div>
+
+        <h1 class="hero-title" id="heroTitle">
+          Inspired living.<br>Everyday.
+        </h1>
+
+        <p class="hero-subtitle" id="heroSubtitle">
+          Beautiful, useful, and thoughtfully selected home decor crafted to make everyday spaces feel warm, calm, and contemporary.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#products" class="btn-primary">
+            <span>Explore the collection</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-bottom-bar">
+      <div class="container hero-bottom-inner">
+        <div class="hero-pinned-card" id="heroPinnedCard" onclick="window.location.href='product.html?id=' + HERO_SLIDES[heroSlideIdx].productId">
+          <img id="heroPinnedThumb" src="../assets/macliva/product-01/img-1.webp" alt="Featured Piece" class="hero-pinned-thumb">
+          <div class="hero-pinned-meta">
+            <strong id="heroPinnedName">Bodhi Tree Buddha</strong>
+            <span id="heroPinnedPrice">₹2,799 • 14" Console</span>
+          </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+
+        <div class="hero-slide-controls">
+          <button class="hero-slide-btn" onclick="stepHeroSlide(-1)" aria-label="Previous slide">&larr;</button>
+          <span id="heroSlideCounter" style="white-space: nowrap;">01 / 03</span>
+          <button class="hero-slide-btn" onclick="stepHeroSlide(1)" aria-label="Next slide">&rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="hero-trust-strip">
+    <div class="container">
+      <div class="hero-guarantees">
+        <div class="guarantee-item">
+          <span class="guarantee-icon" style="color: var(--primary);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          </span>
+          <div class="guarantee-text">
+            <h5>Thoughtful Quality</h5>
+            <p>Selected for lasting finish, balanced weight, and daily durability.</p>
+          </div>
+        </div>
+        <div class="guarantee-item">
+          <span class="guarantee-icon" style="color: var(--primary);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <div class="guarantee-text">
+            <h5>Free Pan-India Delivery</h5>
+            <p>Zero shipping charges across India &bull; No minimum order.</p>
+          </div>
+        </div>
+        <div class="guarantee-item">
+          <span class="guarantee-icon" style="color: var(--primary);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </span>
+          <div class="guarantee-text">
+            <h5>Fast 3&ndash;5 Day Delivery</h5>
+            <p>Dispatches within 24&ndash;48 hours with live tracking.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       3B. ROOM FOR WHAT MATTERS (4-CARD SPACE SHOWCASE)
+       ========================================================================== -->
+  <section class="spaces-section">
+    <div class="container">
+      <div class="editorial-head">
+        <div>
+          <span class="editorial-eyebrow">Find your starting point</span>
+          <h2 class="editorial-title">Decor for<br>what matters.</h2>
+        </div>
+        <a href="#products" class="editorial-link-pill">Explore all 25 pieces &rarr;</a>
+      </div>
+
+      <div class="spaces-grid">
+        <div class="space-card" onclick="window.location.href='categories.html?cat=spiritual'; document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+          <div class="space-img-wrap">
+            <img src="../assets/macliva/product-01/img-1.webp" alt="Spiritual & Sacred Decor">
+            <span class="space-arrow-btn">&nearr;</span>
+          </div>
+          <h4>Spiritual</h4>
+          <p>Buddha idols &amp; calm meditation corners.</p>
+        </div>
+
+        <div class="space-card" onclick="window.location.href='categories.html?cat=sculptures'; document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+          <div class="space-img-wrap">
+            <img src="../assets/macliva/product-03/img-1.webp" alt="Modern Abstract Sculptures">
+            <span class="space-arrow-btn">&nearr;</span>
+          </div>
+          <h4>Sculptures</h4>
+          <p>Expressive silhouettes for living consoles.</p>
+        </div>
+
+        <div class="space-card" onclick="window.location.href='categories.html?cat=tabletop'; document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+          <div class="space-img-wrap">
+            <img src="../assets/macliva/product-04/img-1.webp" alt="Tabletop Accents">
+            <span class="space-arrow-btn">&nearr;</span>
+          </div>
+          <h4>Tabletop</h4>
+          <p>Textured brass &amp; Nordic study accents.</p>
+        </div>
+
+        <div class="space-card" onclick="window.location.href='categories.html?cat=barware'; document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+          <div class="space-img-wrap">
+            <img src="../assets/macliva/product-06/img-1.webp" alt="Hosting & Barware">
+            <span class="space-arrow-btn">&nearr;</span>
+          </div>
+          <h4>Hosting</h4>
+          <p>Conversation-starting dining &amp; bar pieces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       4. CATEGORY FILTER BAR
+       ========================================================================== -->
+  <section class="filter-bar-section" id="categories">
+    <div class="container filter-pills-wrap">
+      <div class="pills-group" style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button class="filter-pill active" onclick="filterCatalog('all', this)">All Products</button>
+        <button class="filter-pill" onclick="filterCatalog('decor', this)">Exquisite Decor</button>
+        <button class="filter-pill" onclick="filterCatalog('utilities', this)">Home Utilities</button>
+        <button class="filter-pill" onclick="filterCatalog('kitchen', this)">Kitchen &amp; Bathroom</button>
+        <button class="filter-pill" onclick="filterCatalog('carcare', this)">Car Care</button>
+        <button class="filter-pill" onclick="filterCatalog('wellness', this)">Health &amp; Wellness</button>
+        <button class="filter-pill" onclick="filterCatalog('lifestyle', this)">Lifestyle</button>
+      </div>
+
+      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+        <input type="text" id="catalog-search" oninput="searchCatalog(this.value)" placeholder="Search collection..." style="padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: #FFFFFF; font-size: 13px; font-family: inherit; outline: none; color: var(--charcoal); width: 200px;">
+        <select class="filter-sort-select" onchange="sortCatalog(this.value)" style="border-radius: var(--radius-sm);">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5. PRODUCT CATALOG GRID (₹2,000 - ₹5,000 RANGE)
+       ========================================================================== -->
+  <section class="products-section" id="products">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 36px;">
+        <span class="section-tag">Curated Launch Range</span>
+        <h2>Exquisite Decor Collection</h2>
+        <p>Thoughtfully selected accents designed to bring warmth, calm, and contemporary elegance into everyday spaces.</p>
+      </div>
+
+      
+      <!-- Category Scope & Expansion Notice -->
+      <div id="categoryRoadmapBanner" style="display: none; background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px 24px; margin-bottom: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <div>
+            <span style="font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.1em;" id="categoryRoadmapTag">Category Roadmap</span>
+            <h4 style="font-size: 17px; color: var(--charcoal); margin: 4px 0 6px;" id="categoryRoadmapTitle">Category Title</h4>
+            <p style="font-size: 13.5px; color: var(--text-muted); margin: 0; max-width: 650px;" id="categoryRoadmapDesc">Category Description</p>
+          </div>
+          <button onclick="openWhatsAppWaitlist()" class="btn-wa-order" style="padding: 9px 18px; font-size: 12.5px; font-weight: 600;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.072-2.127-.521-1.615-.67-2.66-2.307-2.74-2.414-.081-.107-.655-.872-.655-1.66 0-.788.411-1.176.558-1.338.147-.162.323-.203.43-.203.108 0 .216.002.31.007.101.005.236-.039.369.28.138.334.472 1.15.513 1.233.04.084.067.182.013.29-.054.107-.081.175-.162.27-.081.095-.17.212-.243.285-.081.081-.166.17-.071.333.095.162.421.696.903 1.127.621.554 1.144.726 1.306.807.162.081.256.068.351-.041.095-.108.405-.472.513-.634.108-.162.216-.135.364-.081.149.054.945.446 1.107.527.162.081.27.122.31.189.04.068.04.392-.104.797z"/></svg>
+            Inquire Early Access
+          </button>
+        </div>
+      </div>
+      <div class="products-grid" id="productsContainer">
+        <!-- Products will be dynamically rendered and filterable -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5B. DEEP FOREST SPOTLIGHT BANNER ("IN STUDIO" / "IN A ROOM" TOGGLE)
+       ========================================================================== -->
+  <section class="spotlight-section">
+    <div class="container">
+      <div class="spotlight-card">
+        <div>
+          <span class="spotlight-eyebrow">Inspired Living • Everyday</span>
+          <h2 class="spotlight-title">A calmer<br>point of view.</h2>
+          <p class="spotlight-desc">Thoughtfully crafted to anchor consoles, sideboards, and quiet corners — bringing refined warmth to your home without feeling out of reach.</p>
+          <div style="display: flex; align-items: center; gap: 14px; flex-wrap: wrap;">
+            <button class="hero-btn-outline" onclick="window.location.href='product.html?id=bodhi-buddha'">Explore Bodhi Buddha &rarr;</button>
+          </div>
+          <div style="margin-top: 22px;">
+            <div class="spotlight-toggle-wrap">
+              <button class="spotlight-toggle-btn active" id="spotBtnStudio" onclick="toggleSpotlightView('studio')">In studio</button>
+              <button class="spotlight-toggle-btn" id="spotBtnRoom" onclick="toggleSpotlightView('room')">In a room</button>
+            </div>
+          </div>
+        </div>
+        <div class="spotlight-visual">
+          <img id="spotlightImg" src="../assets/macliva/product-01/img-1.webp" alt="Bodhi Tree Serenity Buddha Spotlight">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5C. 3-COLUMN WARM SAND HELP BAR
+       ========================================================================== -->
+  <section class="help-bar-section">
+    <div class="container">
+      <div class="help-bar-card">
+        <div class="help-item">
+          <h5>Closer to the details.</h5>
+          <p>Explore mineral resin casting, hand patinas, and transit foam boxes.</p>
+          <a href="#materials" class="editorial-link-pill">Explore materials &rarr;</a>
+        </div>
+        <div class="help-item">
+          <h5>A question in mind?</h5>
+          <p>Ask our Bengaluru team about gifting, sizing, or delivery slots.</p>
+          <button onclick="openWhatsAppConcierge()" class="editorial-link-pill">Get in touch &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5D. A CLOSER LOOK (MATERIAL & CRAFT ACCORDION)
+       ========================================================================== -->
+  <section class="closer-look-section" id="materials">
+    <div class="container">
+      <div class="editorial-head" style="margin-bottom: 24px;">
+        <div>
+          <span class="editorial-eyebrow">Materials &amp; Details</span>
+          <h2 class="editorial-title">A closer look.</h2>
+        </div>
+      </div>
+
+      <div class="closer-look-grid">
+        <div class="closer-visual-box">
+          <img id="closerLookImg" src="../assets/macliva/product-01/img-3.webp" alt="Material & Finish Detail">
+        </div>
+
+        <div class="material-accordion-list">
+          <div class="material-acc-item active" onclick="selectMaterialAccordion(this, '../assets/macliva/product-01/img-3.webp')">
+            <div class="material-acc-head">
+              <span>Balanced, Lasting Build</span>
+              <span>&minus;</span>
+            </div>
+            <div class="material-acc-body">
+              Each piece is crafted with reassuring weight and clean proportions so it sits steadily on shelves, sideboards, and everyday tables.
+            </div>
+          </div>
+
+          <div class="material-acc-item" onclick="selectMaterialAccordion(this, '../assets/macliva/hangtag-mockup.png')">
+            <div class="material-acc-head">
+              <span>Warm Contemporary Finishes</span>
+              <span>+</span>
+            </div>
+            <div class="material-acc-body">
+              Rich matte textures, brushed gold details, and calm colourways chosen to blend effortlessly with modern Indian home interiors.
+            </div>
+          </div>
+
+          <div class="material-acc-item" onclick="selectMaterialAccordion(this, '../assets/macliva/tote-mockup.png')">
+            <div class="material-acc-head">
+              <span>Safe, Gift-Ready Packaging</span>
+              <span>+</span>
+            </div>
+            <div class="material-acc-body">
+              Packed inside precision-fitted protective foam and neat Macliva presentation boxes — ideal for both your own home and thoughtful gifting.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       5E. BETTER TOGETHER (INTERACTIVE ROOM HOTSPOTS)
+       ========================================================================== -->
+  <section class="better-together-section">
+    <div class="container">
+      <div class="editorial-head" style="margin-bottom: 24px;">
+        <div>
+          <span class="editorial-eyebrow">In Good Company</span>
+          <h2 class="editorial-title">Better together.</h2>
+        </div>
+        <a href="#products" class="editorial-link-pill">Shop the look &rarr;</a>
+      </div>
+
+      <div class="better-together-grid">
+        <div class="hotspot-scene-wrap">
+          <img src="../assets/macliva/Better Together — 3-Product Console Scene Warmly Lit Buddha, Dance, and Owl Display.png" alt="Styled Living Console">
+          <button class="hotspot-dot active" style="left: 22%; top: 52%;" onclick="selectHotspot(0, this)" title="Bodhi Tree Serenity Buddha">1</button>
+          <button class="hotspot-dot" style="left: 52%; top: 48%;" onclick="selectHotspot(1, this)" title="Eternal Embrace Dancing Couple">2</button>
+          <button class="hotspot-dot" style="left: 78%; top: 60%;" onclick="selectHotspot(2, this)" title="Nordic Textured Golden Owl">3</button>
+        </div>
+
+        <div class="together-list">
+          <div class="together-item active" data-hotspot-idx="0" onclick="window.location.href='product.html?id=bodhi-buddha'">
+            <img src="../assets/macliva/product-01/img-1.webp" alt="Bodhi Tree Buddha">
+            <div style="flex: 1;">
+              <strong style="display: block; font-size: 14px; color: var(--charcoal);">Bodhi Tree Serenity Buddha</strong>
+              <span style="font-size: 12.5px; color: var(--text-muted);">₹2,799 &middot; 14" Console</span>
+            </div>
+            <span class="space-arrow-btn" style="position: static; width: 30px; height: 30px; border: 1px solid var(--border-color);">&rarr;</span>
+          </div>
+
+          <div class="together-item" data-hotspot-idx="1" onclick="window.location.href='product.html?id=dancing-couple'">
+            <img src="../assets/macliva/product-03/img-1.webp" alt="Eternal Embrace Dancing Couple">
+            <div style="flex: 1;">
+              <strong style="display: block; font-size: 14px; color: var(--charcoal);">Eternal Embrace Dancing Couple</strong>
+              <span style="font-size: 12.5px; color: var(--text-muted);">₹3,199 &middot; 15" Living Room</span>
+            </div>
+            <span class="space-arrow-btn" style="position: static; width: 30px; height: 30px; border: 1px solid var(--border-color);">&rarr;</span>
+          </div>
+
+          <div class="together-item" data-hotspot-idx="2" onclick="window.location.href='product.html?id=golden-owl'">
+            <img src="../assets/macliva/product-04/img-1.webp" alt="Nordic Textured Golden Owl">
+            <div style="flex: 1;">
+              <strong style="display: block; font-size: 14px; color: var(--charcoal);">Nordic Textured Golden Owl</strong>
+              <span style="font-size: 12.5px; color: var(--text-muted);">₹2,199 &middot; 9" Study Desk</span>
+            </div>
+            <span class="space-arrow-btn" style="position: static; width: 30px; height: 30px; border: 1px solid var(--border-color);">&rarr;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       6. INTERACTIVE ROOM STYLING MATCHER
+       ========================================================================== -->
+  <section class="room-matcher-section" id="styling">
+    <div class="container">
+      <div class="matcher-card">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <span class="section-tag">Sizing &amp; Placement</span>
+          <h2>Placement by Room</h2>
+          <p>Compare proportions, lighting pairing, and surface recommendations before ordering.</p>
+        </div>
+
+        <div class="matcher-tabs">
+          <button class="matcher-tab-btn active" onclick="selectRoom('living', this)">Living Room Console</button>
+          <button class="matcher-tab-btn" onclick="selectRoom('pooja', this)">Meditation Space</button>
+          <button class="matcher-tab-btn" onclick="selectRoom('bar', this)">Dining Sideboard</button>
+          <button class="matcher-tab-btn" onclick="selectRoom('desk', this)">Study Desk</button>
+        </div>
+
+        <div class="matcher-result-grid" id="matcherContent">
+          <!-- Dynamically populated via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       7. BRAND STORY & PACKAGING HONESTY SECTION
+       ========================================================================== -->
+  <section class="brand-story-section" id="story">
+    <div class="container story-grid">
+      <div class="mockup-grid">
+        <img src="../assets/macliva/storefront-mockup.png" alt="Macliva Boutique Storefront" class="mockup-card-img">
+        <img src="../assets/macliva/tote-mockup.png" alt="Macliva Organic Cotton Tote" class="mockup-card-img">
+        <img src="../assets/macliva/hangtag-mockup.png" alt="Macliva Luxury Hangtags" class="mockup-card-img">
+        <img src="../assets/macliva/product-01/img-1.webp" alt="Artisan Bodhi Tree" class="mockup-card-img">
+      </div>
+
+      <div class="story-content">
+        <span style="font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary); display: block; margin-bottom: 8px;">About MACLIVA &bull; Our Vision</span>
+        <h2 style="font-family: var(--font-display); font-size: 32px; color: var(--charcoal); margin-bottom: 14px; line-height: 1.25;">Simple. Elegant. Useful.<br>Trustworthy. Contemporary.</h2>
+        <p style="font-size: 15px; color: var(--charcoal); font-weight: 400; line-height: 1.7; margin-bottom: 14px;">
+          <strong>MACLIVA HOME DECOR LLP</strong> is an India-based contemporary lifestyle brand focused on bringing together beautiful, useful, and thoughtfully selected products for everyday living.
+        </p>
+        <p style="font-size: 14.5px; color: var(--text-muted); line-height: 1.7; margin-bottom: 14px;">
+          Our philosophy is simple: <em>Inspired living. Everyday.</em> Beginning with our Exquisite Decor Collection and expanding across Home Utilities, Kitchen &amp; Bathroom, Car Care, Health &amp; Wellness, and Lifestyle, we design spaces and daily routines to feel cleaner, warmer, and more enjoyable — premium without feeling out of reach.
+        </p>
+
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+          <div>
+            <strong style="display: block; font-size: 14px; color: var(--charcoal); margin-bottom: 4px;">Quality &amp; Everyday Utility</strong>
+            <span style="font-size: 13px; color: var(--text-muted); line-height: 1.5; display: block;">Thoughtfully chosen materials and practical proportions made for real Indian homes.</span>
+          </div>
+          <div>
+            <strong style="display: block; font-size: 14px; color: var(--charcoal); margin-bottom: 4px;">Elegance &amp; Fair Value</strong>
+            <span style="font-size: 13px; color: var(--text-muted); line-height: 1.5; display: block;">Clean, contemporary design with transparent pricing and dependable doorstep care.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MACLIVA 6-CATEGORY BRAND VISION & ROADMAP
+       ========================================================================== -->
+  <section class="story-section" style="background: #E6E7E8; border-bottom: 1px solid var(--border-color); padding: 64px 0;">
+    <div class="container">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; margin-bottom: 36px;">
+        <div>
+          <span style="font-size: 12px; font-weight: 600; color: var(--primary); text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 6px;">Our Expanding Portfolio</span>
+          <h2 class="section-title" style="font-size: 32px;">Everyday Living Across 6 Worlds</h2>
+        </div>
+        <div style="font-size: 13.5px; color: var(--text-muted); max-width: 380px;">
+          Starting with our curated Exquisite Decor launch range and growing thoughtfully across every corner of your daily routine.
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
+        <div style="background: #FFFFFF; border: 1.5px solid var(--primary); border-radius: var(--radius-md); padding: 22px; cursor: pointer;" onclick="window.location.href='categories.html?cat=all'; document.getElementById('products').scrollIntoView({behavior:'smooth'});">
+          <span style="display: inline-block; font-size: 11px; font-weight: 600; background: var(--primary); color: #FFFFFF; padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">Live Now &bull; 25 Pieces</span>
+          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">1. Exquisite Decor Collections</h4>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.55;">Sculptures, spiritual idols, and warm tabletop accents designed to anchor living spaces.</p>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px;">
+          <span style="display: inline-block; font-size: 11px; font-weight: 600; background: #E6E7E8; color: var(--charcoal); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">Expanding Soon</span>
+          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">2. Home Utilities</h4>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.55;">Smart, functional organisers and everyday utility objects that keep homes effortless.</p>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px;">
+          <span style="display: inline-block; font-size: 11px; font-weight: 600; background: #E6E7E8; color: var(--charcoal); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">Expanding Soon</span>
+          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">3. Kitchen &amp; Bathroom</h4>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.55;">Clean, practical upgrades built to bring calm order to daily kitchen and bath routines.</p>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px;">
+          <span style="display: inline-block; font-size: 11px; font-weight: 600; background: #E6E7E8; color: var(--charcoal); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">Expanding Soon</span>
+          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">4. Car Care</h4>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.55;">Thoughtful accessories and essentials designed for cleaner, more pleasant daily drives.</p>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px;">
+          <span style="display: inline-block; font-size: 11px; font-weight: 600; background: #E6E7E8; color: var(--charcoal); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">Expanding Soon</span>
+          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">5. Health &amp; Wellness</h4>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.55;">Calming, mindful additions crafted to support restorative everyday habits at home.</p>
+        </div>
+
+        <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px;">
+          <span style="display: inline-block; font-size: 11px; font-weight: 600; background: #E6E7E8; color: var(--charcoal); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">Expanding Soon</span>
+          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">6. Lifestyle</h4>
+          <p style="font-size: 13px; color: var(--text-muted); line-height: 1.55;">Contemporary everyday objects chosen for quality, simplicity, and thoughtful gifting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       10B. GOOD TO KNOW (SPLIT FAQ ACCORDION)
+       ========================================================================== -->
+  <section class="faq-split-section" id="faq">
+    <div class="container faq-split-grid">
+      <div>
+        <span class="editorial-eyebrow">Good to know</span>
+        <h2 class="editorial-title" style="font-size: 36px; margin-bottom: 12px;">Good to know.</h2>
+        <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 20px;">Clear answers on material weight, transit-safe packaging, and delivery timelines across India.</p>
+        <button onclick="openWhatsAppConcierge()" class="editorial-link-pill">Ask on WhatsApp &rarr;</button>
+      </div>
+
+      <div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleSplitFaq(this)">
+            <span>How are fragile sculptures packed to prevent transit breakage?</span>
+            <span>&minus;</span>
+          </div>
+          <div class="faq-a" style="display: block;">
+            Every piece ships inside a custom-molded high-density EPS foam cavity housed within a double-walled corrugated box, backed by our 7-day zero-cost replacement guarantee.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleSplitFaq(this)">
+            <span>Are these heavyweight pieces or hollow plastic?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-a" style="display: none;">
+            All 6 core pieces are solid cold-cast mineral stone &amp; resin composites weighing between 1.30 kg and 2.10 kg so they sit steadily on consoles, desks, and sideboards.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleSplitFaq(this)">
+            <span>How quickly do orders dispatch across India?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-a" style="display: none;">
+            Orders dispatch within 24&ndash;48 hours with 100% Free Pan-India delivery in 3&ndash;5 days &mdash; zero extra shipping charges.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleSplitFaq(this)">
+            <span>Do you offer corporate or housewarming bulk gifting?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-a" style="display: none;">
+            Yes—reach our studio via the Contact form or WhatsApp concierge for curated gift box pricing on 10+ units.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+  <div class="cart-drawer-backdrop" id="cartBackdrop" onclick="handleCartBackdropClick(event)">
+    <div class="cart-drawer">
+      <div class="cart-header">
+        <h3>Your Bag (<span id="cartDrawerCount">0</span>)</h3>
+        <button type="button" class="cart-close-btn" onclick="toggleCartDrawer(false)">&times;</button>
+      </div>
+      <div class="cart-items-body" id="cartItemsList"></div>
+      <div class="cart-footer" id="cartFooter" style="display:none;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:13px; color:var(--primary); font-weight:600;">
+          <span>Pan-India Delivery</span>
+          <span>FREE (3&ndash;5 Days)</span>
+        </div>
+        <div style="display:flex; justify-content:space-between; margin-bottom:14px; font-size:17px; font-weight:700; color:var(--charcoal);">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%; justify-content:center;" onclick="toggleCheckoutForm(true)">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="quick-modal-backdrop" id="checkoutModalBackdrop" onclick="if(event.target.id==='checkoutModalBackdrop')toggleCheckoutForm(false)">
+    <div class="quick-modal-card" style="max-width:540px; grid-template-columns:1fr; padding:28px;">
+      <button type="button" class="modal-close-btn" onclick="toggleCheckoutForm(false)">&times;</button>
+      <span style="font-size:11px; color:var(--primary); font-weight:600; text-transform:uppercase; letter-spacing:0.08em;">Express Studio Checkout</span>
+      <h3 style="font-size:22px; margin:4px 0 14px;">Delivery Details</h3>
+      <div id="checkoutOrderSummary" style="background:var(--cream); border:1px solid var(--border-color); border-radius:12px; padding:14px; margin-bottom:16px;"></div>
+      <form onsubmit="submitCheckoutOrder(event)">
+        <div class="form-field"><label>Full Name</label><input id="coName" required placeholder="e.g. Ananya Rao"></div>
+        <div class="form-field"><label>Mobile / WhatsApp</label><input id="coPhone" required placeholder="+91 98XXX XXXXX"></div>
+        <div class="form-field"><label>City &amp; Pincode</label><input id="coCity" required placeholder="Bengaluru - 560038"></div>
+        <button type="submit" class="btn-primary" style="width:100%; justify-content:center;">Confirm Order</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="quick-modal-backdrop" id="quickModal" onclick="handleModalBackdropClick(event)">
+    <div class="quick-modal-card">
+      <button type="button" class="modal-close-btn" aria-label="Close Quick View" onclick="closeQuickModal()">&times;</button>
+      <div class="qv-media">
+        <div class="qv-main-img-wrap">
+          <img id="qvImg" src="" alt="Quick View" style="transition: opacity 0.18s ease;">
+          <span id="qvAngleBadge" style="position: absolute; bottom: 10px; left: 10px; background: rgba(35, 43, 34, 0.84); color: #FFFFFF; font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 9999px; pointer-events: none;">Studio Front</span>
+        </div>
+        <div id="qvAngleGallery" class="qv-thumbs"></div>
+      </div>
+      <div class="qv-body">
+        <span id="qvCategory" style="font-size: 11px; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;"></span>
+        <h3 id="qvTitle" style="font-size: 21px; margin: 4px 0 6px; color: var(--charcoal);"></h3>
+        <div id="qvPrice" style="font-size: 19px; font-weight: 600; color: var(--charcoal); margin-bottom: 10px;"></div>
+        <p id="qvDesc" style="font-size: 13.5px; color: var(--text-muted); line-height: 1.55; margin-bottom: 14px;"></p>
+        <div id="qvSpecs" style="background: var(--cream); border: 1px solid var(--border-color); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: var(--charcoal); display: flex; flex-direction: column; gap: 5px; margin-bottom: 16px;"></div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto;">
+          <button type="button" id="qvAddBtn" class="btn-primary" style="flex: 1; justify-content: center;">Add to Bag</button>
+          <button type="button" id="qvFullPageBtn" class="btn-secondary" style="height: 46px; padding: 0 18px; border-radius: var(--radius-full); font-weight: 600; font-size: 13.5px; white-space: nowrap;">Full Product Page &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/918660819023?text=Hello%20Macliva%20Care%2C%20I%20am%20browsing%20your%20collection%20and%20have%20a%20question." class="floating-wa-btn" target="_blank" rel="noopener noreferrer" title="Chat on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
+  </a>
+
+
+  <footer class="floating-footer-wrap">
+    <div class="container">
+      <div class="floating-footer-card">
+        <div class="floating-footer-top">
+          <div>
+            <img src="../assets/macliva/logo-dark.png?v=2" alt="MACLIVA" style="height: 36px; margin-bottom: 14px;">
+            <p style="font-size: 13.5px; line-height: 1.6; color: var(--text-muted); max-width: 300px;">
+              <strong>MACLIVA HOME DECOR LLP</strong> &mdash; Thoughtfully selected home accents crafted in dense mineral stone composites and hand patinas.
+            </p>
+          </div>
+          <div>
+            <h4>Shop</h4>
+            <ul>
+              <li><a href="categories.html?cat=all">All 25 Pieces</a></li>
+              <li><a href="categories.html?cat=spiritual">Spiritual &amp; Sacred</a></li>
+              <li><a href="categories.html?cat=abstract">Abstract &amp; Vastu</a></li>
+              <li><a href="categories.html?cat=nordic">Tabletop &amp; Pairs</a></li>
+              <li><a href="categories.html?cat=tabletop">Heritage &amp; Barware</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <ul>
+              <li><a href="index.html#materials">Materials &amp; Patina</a></li>
+              <li><a href="index.html#styling">Placement by Room</a></li>
+              <li><a href="about.html">About Macliva</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Help</h4>
+            <ul>
+              <li><a href="contact.html">Contact Studio</a></li>
+              <li><a href="policies.html#shipping">Shipping &amp; Delivery</a></li>
+              <li><a href="policies.html#returns">7-Day Replacement</a></li>
+              <li><a href="policies.html#faqs">Care &amp; FAQs</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="floating-footer-bottom">
+          <div>&copy; 2026 <strong>MACLIVA HOME DECOR LLP</strong>. All Rights Reserved.</div>
+          <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;" class="editorial-link-pill">Back to top &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+  let activeCat = 'all';
+  let activeSort = 'featured';
+  let heroSlideIdx = 0;
+
+  function renderHomeCatalog() {
+    const grid = document.getElementById('catalogGrid');
+    if (!grid) return;
+    let list = activeCat === 'all' ? [...MACLIVA_PRODUCTS] : MACLIVA_PRODUCTS.filter(p => p.category === activeCat);
+    if (activeSort === 'price-asc') list.sort((a, b) => a.price - b.price);
+    else if (activeSort === 'price-desc') list.sort((a, b) => b.price - a.price);
+    else if (activeSort === 'name-asc') list.sort((a, b) => a.title.localeCompare(b.title));
+
+    if (list.length === 0) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:48px 20px;background:#fff;border-radius:16px;border:1px solid var(--border-color);"><h3>Coming Soon</h3><p style="color:var(--text-muted);margin-top:6px;">This category is launching shortly. Browse all 25 live Exquisite Decor pieces meanwhile.</p><a href="categories.html?cat=all" class="btn-primary" style="margin-top:14px;display:inline-flex;">View All 25 Pieces</a></div>';
+      return;
+    }
+    grid.innerHTML = list.map(renderProductCardHtml).join('');
+  }
+
+  function filterCatalog(cat, btn) {
+    activeCat = cat;
+    document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    renderHomeCatalog();
+  }
+
+  function sortCatalog(val) {
+    activeSort = val;
+    renderHomeCatalog();
+  }
+
+  function stepHeroSlide(delta) {
+    if (!HERO_SLIDES || !HERO_SLIDES.length) return;
+    heroSlideIdx = (heroSlideIdx + delta + HERO_SLIDES.length) % HERO_SLIDES.length;
+    const s = HERO_SLIDES[heroSlideIdx];
+    const bg = document.getElementById('heroSlideImg');
+    const title = document.getElementById('heroSlideTitle');
+    const sub = document.getElementById('heroSlideSubtitle');
+    const thumb = document.getElementById('heroPinnedThumb');
+    const pTitle = document.getElementById('heroPinnedTitle');
+    const pPrice = document.getElementById('heroPinnedPrice');
+    const counter = document.getElementById('heroSlideCounter');
+    if (bg && s.bg) bg.src = s.bg;
+    if (title && s.title) title.innerText = s.title;
+    if (sub && s.subtitle) sub.innerText = s.subtitle;
+    if (thumb && s.thumb) thumb.src = s.thumb;
+    if (pTitle && s.pinnedTitle) pTitle.innerText = s.pinnedTitle;
+    if (pPrice && s.pinnedPrice) pPrice.innerText = s.pinnedPrice;
+    if (counter) counter.innerText = '0' + (heroSlideIdx + 1) + ' / 0' + HERO_SLIDES.length;
+  }
+
+  function setSpotlightMode(mode) {
+    const img = document.getElementById('spotlightImg');
+    const b1 = document.getElementById('spotBtnStudio');
+    const b2 = document.getElementById('spotBtnRoom');
+    if (!img) return;
+    if (mode === 'room') {
+      img.src = '../assets/macliva/Meditation Space Golden Buddha Meditation Altar.png';
+      b2?.classList.add('active'); b1?.classList.remove('active');
+    } else {
+      img.src = '../assets/macliva/product-01/img-1.webp';
+      b1?.classList.add('active'); b2?.classList.remove('active');
+    }
+  }
+
+  function selectMaterialAccordion(el, imgPath) {
+    document.querySelectorAll('.material-acc-item').forEach(i => {
+      i.classList.remove('active');
+      const sp = i.querySelector('.material-acc-head span:last-child');
+      if (sp) sp.innerText = '+';
+    });
+    el.classList.add('active');
+    const sp = el.querySelector('.material-acc-head span:last-child');
+    if (sp) sp.innerHTML = '&minus;';
+    const img = document.getElementById('closerLookImg');
+    if (img && imgPath) img.src = imgPath;
+  }
+
+  function selectRoom(roomKey, btnEl) {
+    document.querySelectorAll('.matcher-tab-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    const content = document.getElementById('matcherContent');
+    if (!content) return;
+    const rooms = {
+      living: { title: 'Living Room Console & Coffee Table', desc: 'Anchor marble or teak consoles with paired silhouettes that catch warm evening light.', img: '../assets/macliva/product-03/img-6.webp', pid: 'dancing-couple', cta: 'Shop Dancing Couple' },
+      meditation: { title: 'Meditation & Pooja Sanctuary', desc: 'Serene cold-cast Buddha idols with antique gold canopies crafted for calm corners.', img: '../assets/macliva/product-01/img-6.webp', pid: 'bodhi-buddha', cta: 'Shop Bodhi Buddha' },
+      dining: { title: 'Dining Sideboard & Hosting', desc: 'Conversational centrepieces and sculptural wine holders for effortless entertaining.', img: '../assets/macliva/product-06/img-5.webp', pid: 'wine-holder', cta: 'Shop Wine Holder' },
+      study: { title: 'Executive Study & Bookshelf', desc: 'Compact weighted pieces that add character to oak shelves and work desks.', img: '../assets/macliva/product-04/img-5.webp', pid: 'golden-owl', cta: 'Shop Golden Owl' }
+    };
+    const r = rooms[roomKey] || rooms.living;
+    content.innerHTML = `
+      <div style="display:grid; grid-template-columns:1.05fr 0.95fr; gap:28px; align-items:center;">
+        <img src="${r.img}" alt="${r.title}" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:16px;">
+        <div>
+          <span style="font-size:11.5px; color:var(--primary); font-weight:600; text-transform:uppercase; letter-spacing:0.08em;">Curated Placement</span>
+          <h3 style="font-size:28px; margin:8px 0 12px; color:var(--charcoal);">${r.title}</h3>
+          <p style="font-size:15px; color:var(--text-muted); line-height:1.65; margin-bottom:20px;">${r.desc}</p>
+          <a href="product.html?id=${r.pid}" class="btn-primary">${r.cta} &rarr;</a>
+        </div>
+      </div>
+    `;
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderHomeCatalog();
+    selectRoom('living', document.querySelector('.matcher-tab-btn.active'));
+  });
+</script>
+</body>
+</html>
