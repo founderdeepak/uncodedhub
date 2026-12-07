@@ -2456,6 +2456,116 @@
       .floating-footer-card {
         padding: 28px 20px !important;
       }
+      .mobile-menu-btn {
+        display: inline-flex !important;
+      }
+    }
+
+    /* Categories Mega Dropdown + Dedicated About/Contact Subpage + Mobile Drawer */
+    .nav-dropdown-parent {
+      position: relative;
+    }
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      width: 520px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lg);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+      text-align: left;
+    }
+    .nav-dropdown-parent:hover .nav-dropdown-menu,
+    .nav-dropdown-parent.open .nav-dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .nav-drop-col h5 {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .nav-drop-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .nav-drop-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--charcoal);
+    }
+    .nav-drop-list a:hover {
+      background: var(--cream);
+      color: var(--primary);
+    }
+    .nav-drop-badge {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: #E6E7E8;
+      padding: 2px 7px;
+      border-radius: 9999px;
+    }
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--cream);
+      color: var(--charcoal);
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .mobile-nav-drawer {
+      position: fixed;
+      inset: 0;
+      background: #FFFFFF;
+      z-index: 980;
+      display: none;
+      flex-direction: column;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .mobile-nav-drawer.open {
+      display: flex;
+    }
+    .subpage-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 940;
+      display: none;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .subpage-overlay.open {
+      display: flex;
     }
 
 </style>
@@ -2467,16 +2577,42 @@
        ========================================================================== -->
   <header class="main-header" id="mainHeader">
     <div class="nav-wrap">
-      <a href="#hero" class="brand-logo-wrap" title="Macliva Home Décor">
-        <img src="assets/macliva/logo-dark.png?v=2" alt="Macliva Logo" class="brand-logo-img">
-      </a>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav(true)" aria-label="Open Menu">&#9776;</button>
+        <a href="#hero" onclick="goHomeView()" class="brand-logo-wrap" title="Macliva Home Décor">
+          <img src="assets/macliva/logo-dark.png?v=2" alt="Macliva Logo" class="brand-logo-img">
+        </a>
+      </div>
 
       <ul class="nav-menu">
-        <li><a href="#hero" class="nav-link active">Home</a></li>
-        <li><a href="#products" class="nav-link">Collection</a></li>
-        <li><a href="#materials" class="nav-link">Materials</a></li>
-        <li><a href="#faq" class="nav-link">FAQs</a></li>
-        <li><a href="#contact" class="nav-link">Contact</a></li>
+        <li><a href="#hero" onclick="goHomeView()" class="nav-link active" id="navHome">Home</a></li>
+        <li class="nav-dropdown-parent" id="navCatParent">
+          <a href="#products" onclick="event.preventDefault(); document.getElementById('navCatParent').classList.toggle('open');" class="nav-link" id="navCategories">Categories &#9662;</a>
+          <div class="nav-dropdown-menu">
+            <div class="nav-drop-col">
+              <h5>Exquisite Decor (25 Live)</h5>
+              <ul class="nav-drop-list">
+                <li><a href="#products" onclick="selectCategoryFromNav('all')"><span>All 25 Pieces</span><span class="nav-drop-badge">25</span></a></li>
+                <li><a href="#products" onclick="selectCategoryFromNav('spiritual')"><span>Spiritual &amp; Sacred</span><span class="nav-drop-badge">6</span></a></li>
+                <li><a href="#products" onclick="selectCategoryFromNav('abstract')"><span>Abstract &amp; Vastu</span><span class="nav-drop-badge">5</span></a></li>
+                <li><a href="#products" onclick="selectCategoryFromNav('nordic')"><span>Tabletop &amp; Animal Pairs</span><span class="nav-drop-badge">7</span></a></li>
+                <li><a href="#products" onclick="selectCategoryFromNav('tabletop')"><span>Heritage, Wall &amp; Barware</span><span class="nav-drop-badge">7</span></a></li>
+              </ul>
+            </div>
+            <div class="nav-drop-col">
+              <h5>Expanding Worlds</h5>
+              <ul class="nav-drop-list">
+                <li><a href="#products" onclick="selectCategoryFromNav('utilities')"><span>Home Utilities</span><span class="nav-drop-badge">Soon</span></a></li>
+                <li><a href="#products" onclick="selectCategoryFromNav('kitchen')"><span>Kitchen &amp; Bathroom</span><span class="nav-drop-badge">Soon</span></a></li>
+                <li><a href="#products" onclick="selectCategoryFromNav('carcare')"><span>Car Care</span><span class="nav-drop-badge">Soon</span></a></li>
+                <li><a href="#products" onclick="selectCategoryFromNav('wellness')"><span>Health &amp; Wellness</span><span class="nav-drop-badge">Soon</span></a></li>
+                <li><a href="#products" onclick="selectCategoryFromNav('lifestyle')"><span>Lifestyle</span><span class="nav-drop-badge">Soon</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li><a href="#page=about" onclick="event.preventDefault(); openPage('about');" class="nav-link" id="navAbout">About</a></li>
+        <li><a href="#page=contact" onclick="event.preventDefault(); openPage('contact');" class="nav-link" id="navContact">Contact</a></li>
       </ul>
 
       <div class="nav-right">
@@ -2493,6 +2629,45 @@
       </div>
     </div>
   </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-nav-drawer" id="mobileNavDrawer">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); margin-bottom: 18px;">
+      <img src="assets/macliva/logo-dark.png?v=2" alt="Macliva Logo" style="height: 32px;">
+      <button type="button" onclick="toggleMobileNav(false)" style="font-size: 28px; color: var(--charcoal); line-height: 1; padding: 4px 8px;">&times;</button>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px; font-size: 16px; font-weight: 600;">
+      <a href="#hero" onclick="toggleMobileNav(false); goHomeView();" style="padding: 10px 8px; border-bottom: 1px solid var(--border-color);">Home</a>
+      <div style="padding: 10px 8px; border-bottom: 1px solid var(--border-color);">
+        <div style="margin-bottom: 8px; color: var(--primary);">Categories (Subcategories)</div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 13px; font-weight: 500;">
+          <a href="#products" onclick="toggleMobileNav(false); selectCategoryFromNav('all');" style="padding: 8px; background: var(--cream); border-radius: 8px;">All 25 Pieces</a>
+          <a href="#products" onclick="toggleMobileNav(false); selectCategoryFromNav('spiritual');" style="padding: 8px; background: var(--cream); border-radius: 8px;">Spiritual &amp; Sacred</a>
+          <a href="#products" onclick="toggleMobileNav(false); selectCategoryFromNav('abstract');" style="padding: 8px; background: var(--cream); border-radius: 8px;">Abstract &amp; Vastu</a>
+          <a href="#products" onclick="toggleMobileNav(false); selectCategoryFromNav('nordic');" style="padding: 8px; background: var(--cream); border-radius: 8px;">Tabletop &amp; Pairs</a>
+          <a href="#products" onclick="toggleMobileNav(false); selectCategoryFromNav('tabletop');" style="padding: 8px; background: var(--cream); border-radius: 8px;">Heritage &amp; Bar</a>
+          <a href="#products" onclick="toggleMobileNav(false); selectCategoryFromNav('utilities');" style="padding: 8px; background: var(--cream); border-radius: 8px;">Home Utilities</a>
+        </div>
+      </div>
+      <a href="#page=about" onclick="event.preventDefault(); toggleMobileNav(false); openPage('about');" style="padding: 10px 8px; border-bottom: 1px solid var(--border-color);">About Macliva</a>
+      <a href="#page=contact" onclick="event.preventDefault(); toggleMobileNav(false); openPage('contact');" style="padding: 10px 8px; border-bottom: 1px solid var(--border-color);">Contact &amp; Care</a>
+    </div>
+  </div>
+
+  <!-- Dedicated Full-Page About / Contact Subpage Overlay -->
+  <div class="subpage-overlay" id="subpageOverlay">
+    <div class="pdp-topbar">
+      <div class="pdp-topbar-inner">
+        <button type="button" class="pdp-back-btn" onclick="closeSubpage()">&larr; Back to Store</button>
+        <div class="pdp-breadcrumb" id="subpageBreadcrumb">Home &nbsp;/&nbsp; Page</div>
+        <button class="cart-btn-trigger" onclick="toggleCartDrawer(true)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span>Bag</span>
+        </button>
+      </div>
+    </div>
+    <div id="subpageContent" style="max-width: 1160px; width: calc(100% - 32px); margin: 32px auto 64px;"></div>
+  </div>
 
   <!-- ==========================================================================
        3. HERO SECTION (FORMREST-INSPIRED FULLSCREEN SLIDER + PINNED PRODUCT)
@@ -4605,12 +4780,130 @@ Please share delivery confirmation and payment link.
       `;
     }
 
+    // SUBCATEGORY FILTERING FROM MAIN MENU & DEDICATED ABOUT / CONTACT PAGES
+    function selectCategoryFromNav(cat) {
+      closeSubpage();
+      closeQuickModal();
+      document.getElementById('navCatParent')?.classList.remove('open');
+      if (['spiritual', 'abstract', 'nordic', 'tabletop'].includes(cat)) {
+        currentFilter = cat;
+        document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+        const banner = document.getElementById('categoryRoadmapBanner');
+        if (banner) banner.style.display = 'none';
+        renderCatalog();
+      } else {
+        filterCatalog(cat, null);
+      }
+      document.getElementById('products')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function goHomeView() {
+      closeSubpage();
+      closeQuickModal();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileNav(open) {
+      const dr = document.getElementById('mobileNavDrawer');
+      if (!dr) return;
+      dr.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    function openPage(pageKey) {
+      closeQuickModal();
+      const ov = document.getElementById('subpageOverlay');
+      const bc = document.getElementById('subpageBreadcrumb');
+      const body = document.getElementById('subpageContent');
+      if (!ov || !body) return;
+
+      if (pageKey === 'about') {
+        if (bc) bc.innerHTML = 'Home &nbsp;/&nbsp; <strong style="color:var(--charcoal);">About MACLIVA</strong>';
+        body.innerHTML = `
+          <div style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:24px; padding:40px 32px; box-shadow:var(--shadow-sm);">
+            <span class="editorial-eyebrow">About MACLIVA HOME DECOR LLP</span>
+            <h1 style="font-size:44px; line-height:1.1; margin-bottom:16px; color:var(--charcoal);">Inspired living. Everyday.</h1>
+            <p style="font-size:16.5px; color:var(--charcoal); max-width:760px; line-height:1.7; margin-bottom:16px;">
+              <strong>MACLIVA HOME DECOR LLP</strong> is an India-based contemporary lifestyle brand focused on bringing together beautiful, useful, and thoughtfully selected products for everyday living.
+            </p>
+            <p style="font-size:15px; color:var(--text-muted); max-width:760px; line-height:1.7; margin-bottom:32px;">
+              We believe everyday spaces and daily routines should feel calmer, cleaner, and more enjoyable — <strong>premium without appearing expensive or inaccessible</strong>. Beginning with our 25-piece Exquisite Decor Collection, Macliva is expanding across Home Utilities, Kitchen &amp; Bathroom, Car Care, Health &amp; Wellness, and Lifestyle.
+            </p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-bottom:32px;">
+              <div style="background:var(--cream); padding:20px; border-radius:16px; border:1px solid var(--border-color);">
+                <h4 style="font-size:16px; margin-bottom:6px;">Simple &amp; Contemporary</h4>
+                <p style="font-size:13px; color:var(--text-muted);">Clean, uncluttered design shaped for modern Indian homes.</p>
+              </div>
+              <div style="background:var(--cream); padding:20px; border-radius:16px; border:1px solid var(--border-color);">
+                <h4 style="font-size:16px; margin-bottom:6px;">Quality &amp; Everyday Utility</h4>
+                <p style="font-size:13px; color:var(--text-muted);">Lasting finishes, balanced proportions, and reliable care.</p>
+              </div>
+              <div style="background:var(--cream); padding:20px; border-radius:16px; border:1px solid var(--border-color);">
+                <h4 style="font-size:16px; margin-bottom:6px;">Honest Value &amp; Trust</h4>
+                <p style="font-size:13px; color:var(--text-muted);">Free Pan-India delivery in 3–5 days with a 7-day replacement promise.</p>
+              </div>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="button" class="btn-primary" onclick="closeSubpage(); document.getElementById('products').scrollIntoView({behavior:'smooth'});">Explore All 25 Pieces &rarr;</button>
+              <button type="button" class="editorial-link-pill" onclick="openPage('contact')">Contact Our Team &rarr;</button>
+            </div>
+          </div>
+        `;
+      } else if (pageKey === 'contact') {
+        if (bc) bc.innerHTML = 'Home &nbsp;/&nbsp; <strong style="color:var(--charcoal);">Contact &amp; Customer Care</strong>';
+        body.innerHTML = `
+          <div style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:24px; padding:40px 32px; box-shadow:var(--shadow-sm);">
+            <span class="editorial-eyebrow">Customer Care &amp; Studio</span>
+            <h1 style="font-size:40px; line-height:1.1; margin-bottom:12px; color:var(--charcoal);">We're here to help.</h1>
+            <p style="font-size:15px; color:var(--text-muted); max-width:680px; margin-bottom:28px;">Questions on dimensions, care, bulk gifting, or order tracking? Reach our Bengaluru team directly.</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px;">
+              <div style="background:var(--cream); border:1px solid var(--border-color); border-radius:16px; padding:24px; display:flex; flex-direction:column; gap:12px;">
+                <h3 style="font-size:20px;">MACLIVA HOME DECOR LLP</h3>
+                <p style="font-size:13.5px; color:var(--text-muted);">Bengaluru, Karnataka, India</p>
+                <p style="font-size:13.5px;"><strong>Hours:</strong> Mon &ndash; Sat, 10:00 AM &ndash; 7:00 PM IST</p>
+                <p style="font-size:13.5px;"><strong>Email:</strong> care@macliva.com</p>
+                <p style="font-size:13.5px;"><strong>Phone / WhatsApp:</strong> +91 86608 19023</p>
+                <button type="button" class="btn-primary" style="margin-top:8px; justify-content:center;" onclick="openWhatsAppConcierge()">Chat on WhatsApp</button>
+              </div>
+              <div style="background:var(--cream); border:1px solid var(--border-color); border-radius:16px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+                <div>
+                  <h3 style="font-size:20px; margin-bottom:8px;">Policies &amp; Support</h3>
+                  <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:14px;">Free Pan-India delivery in 3&ndash;5 days (dispatched within 24&ndash;48 hrs) and 7-day replacement guarantee.</p>
+                </div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                  <button type="button" class="editorial-link-pill" onclick="openPolicyModal('shipping')">Shipping Info</button>
+                  <button type="button" class="editorial-link-pill" onclick="openPolicyModal('returns')">7-Day Returns</button>
+                  <button type="button" class="editorial-link-pill" onclick="openPolicyModal('faqs')">FAQs</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      ov.classList.add('open');
+      ov.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+      try { history.replaceState(null, '', '#page=' + pageKey); } catch (e) {}
+    }
+
+    function closeSubpage() {
+      const ov = document.getElementById('subpageOverlay');
+      if (ov) ov.classList.remove('open');
+      document.body.style.overflow = '';
+      try { if (location.hash.startsWith('#page=')) history.replaceState(null, '', '#hero'); } catch (e) {}
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       renderCatalog();
       selectRoom('living', document.querySelector('.matcher-tab-btn.active'));
       if (location.hash && location.hash.startsWith('#product=')) {
         const pid = location.hash.replace('#product=', '').trim();
         openQuickModal(pid);
+      } else if (location.hash === '#page=about') {
+        openPage('about');
+      } else if (location.hash === '#page=contact') {
+        openPage('contact');
       }
     });
   
