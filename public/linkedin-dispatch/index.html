@@ -666,6 +666,16 @@ Whenever you or someone you know (friends, family, or colleagues) ever talks abo
 
               <!-- Right: Quick Actions -->
               <div class="flex items-center flex-wrap gap-2 w-full lg:w-auto justify-end">
+                <button
+                  type="button"
+                  data-copy="name"
+                  data-idx="${i}"
+                  class="px-3 py-1.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 border border-emerald-500/30 transition cursor-pointer"
+                  title="Copy Full Name to search on LinkedIn"
+                >
+                  <span>📋 Copy Name</span>
+                </button>
+
                 <a 
                   href="${escapeHTML(url)}" 
                   target="_blank" 
@@ -782,6 +792,9 @@ Whenever you or someone you know (friends, family, or colleagues) ever talks abo
       } else if (type === 'reply') {
         text = item.copy.followup;
         label = `Follow-Up Reply for ${cleanName}`;
+      } else if (type === 'name') {
+        text = cleanName;
+        label = `Name "${cleanName}"`;
       }
 
       navigator.clipboard.writeText(text).then(() => {
