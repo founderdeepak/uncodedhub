@@ -15,7 +15,7 @@
 <body>
   <header class="main-header" id="mainHeader">
     <div class="nav-wrap">
-      <div style="display: flex; align-items: center; gap: 10px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
         <button type="button" class="mobile-menu-btn" onclick="toggleMobileNav(true)" aria-label="Open Menu">&#9776;</button>
         <a href="index.html" class="brand-logo-wrap" title="Macliva Home Décor">
           <img src="../assets/macliva/logo-dark.png?v=2" alt="Macliva Logo" class="brand-logo-img">
@@ -24,11 +24,12 @@
 
       <ul class="nav-menu">
         <li><a href="index.html" class="nav-link active" id="navHome">Home</a></li>
+        <li><a href="categories.html?cat=all" class="nav-link">Shop All</a></li>
         <li class="nav-dropdown-parent" id="navCatParent">
           <a href="categories.html" class="nav-link " id="navCategories">Categories &#9662;</a>
           <div class="nav-dropdown-menu">
             <div class="nav-drop-col">
-              <h5>Exquisite Decor (25 Live)</h5>
+              <h5>Home Decor (25 Live)</h5>
               <ul class="nav-drop-list">
                 <li><a href="categories.html?cat=all"><span>All 25 Pieces</span><span class="nav-drop-badge">25</span></a></li>
                 <li><a href="categories.html?cat=spiritual"><span>Spiritual &amp; Sacred</span><span class="nav-drop-badge">6</span></a></li>
@@ -54,11 +55,9 @@
       </ul>
 
       <div class="nav-right">
-        <div class="pincode-pill" onclick="checkPincodePrompt()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span id="pincodeDisplay">Deliver to: <strong>560038 Bangalore</strong></span>
-        </div>
-
+        <a href="categories.html" aria-label="Search Collection" title="Search Collection" style="width:38px;height:38px;border-radius:9999px;border:1px solid var(--border-color);display:inline-flex;align-items:center;justify-content:center;color:var(--charcoal);background:#fff;text-decoration:none;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </a>
         <button type="button" class="cart-btn-trigger" onclick="toggleCartDrawer(true)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
           <span>Bag</span>
@@ -120,16 +119,7 @@
     </div>
 
     <div class="hero-bottom-bar">
-      <div class="container hero-bottom-inner">
-        <div class="hero-pinned-card" id="heroPinnedCard" onclick="window.location.href='product.html?id=' + HERO_SLIDES[heroSlideIdx].productId">
-          <img id="heroPinnedThumb" src="../assets/macliva/product-01/img-1.webp" alt="Featured Piece" class="hero-pinned-thumb">
-          <div class="hero-pinned-meta">
-            <strong id="heroPinnedName">Bodhi Tree Buddha</strong>
-            <span id="heroPinnedPrice">₹2,799 • 14" Console</span>
-          </div>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </div>
-
+      <div class="container hero-bottom-inner" style="justify-content: flex-end;">
         <div class="hero-slide-controls">
           <button class="hero-slide-btn" onclick="stepHeroSlide(-1)" aria-label="Previous slide">&larr;</button>
           <span id="heroSlideCounter" style="white-space: nowrap;">01 / 03</span>
@@ -226,28 +216,36 @@
     </div>
   </section>
 
-  <!-- ==========================================================================
-       4. CATEGORY FILTER BAR
-       ========================================================================== -->
-  <section class="filter-bar-section" id="categories">
-    <div class="container filter-pills-wrap">
-      <div class="pills-group" style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button class="filter-pill active" onclick="filterCatalog('all', this)">All Products</button>
-        <button class="filter-pill" onclick="filterCatalog('decor', this)">Exquisite Decor</button>
-        <button class="filter-pill" onclick="filterCatalog('utilities', this)">Home Utilities</button>
-        <button class="filter-pill" onclick="filterCatalog('kitchen', this)">Kitchen &amp; Bathroom</button>
-        <button class="filter-pill" onclick="filterCatalog('carcare', this)">Car Care</button>
-        <button class="filter-pill" onclick="filterCatalog('wellness', this)">Health &amp; Wellness</button>
-        <button class="filter-pill" onclick="filterCatalog('lifestyle', this)">Lifestyle</button>
+  <!-- Transform Your Home (3-Card Curated Collections — Placed Above Exquisite Decor) -->
+  <section style="padding:64px 0; background:#FAF6F0; border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color);">
+    <div class="container">
+      <div style="text-align:center; max-width:620px; margin:0 auto 36px;">
+        <span class="editorial-eyebrow">Curated Worlds</span>
+        <h2 style="font-size:36px; line-height:1.15; margin-bottom:10px; color:var(--charcoal);">Transform Your Home</h2>
+        <p style="font-size:15px; color:var(--text-muted);">Explore our collection and find the timeless handcrafted pieces to elevate every corner.</p>
       </div>
-
-      <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-        <input type="text" id="catalog-search" oninput="searchCatalog(this.value)" placeholder="Search collection..." style="padding: 8px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); background: #FFFFFF; font-size: 13px; font-family: inherit; outline: none; color: var(--charcoal); width: 200px;">
-        <select class="filter-sort-select" onchange="sortCatalog(this.value)" style="border-radius: var(--radius-sm);">
-          <option value="featured">Sort: Featured</option>
-          <option value="price-low">Price: Low to High</option>
-          <option value="price-high">Price: High to Low</option>
-        </select>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px;">
+        <a href="categories.html?cat=spiritual" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:transform 0.2s ease;">
+          <img src="../assets/macliva/product-01/img-5.webp" alt="Spiritual & Sacred" style="width:100%; aspect-ratio:1/1; object-fit:cover; display:block;">
+          <div style="padding:18px 20px; text-align:center;">
+            <h3 style="font-size:18px; margin-bottom:4px;">Spiritual &amp; Sacred</h3>
+            <span style="font-size:13px; color:var(--primary); font-weight:600;">6 Sculptures &rarr;</span>
+          </div>
+        </a>
+        <a href="categories.html?cat=abstract" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:transform 0.2s ease;">
+          <img src="../assets/macliva/product-03/img-5.webp" alt="Modern Abstract & Vastu" style="width:100%; aspect-ratio:1/1; object-fit:cover; display:block;">
+          <div style="padding:18px 20px; text-align:center;">
+            <h3 style="font-size:18px; margin-bottom:4px;">Abstract &amp; Vastu</h3>
+            <span style="font-size:13px; color:var(--primary); font-weight:600;">5 Sculptures &rarr;</span>
+          </div>
+        </a>
+        <a href="categories.html?cat=tabletop" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:transform 0.2s ease;">
+          <img src="../assets/macliva/product-06/img-5.webp" alt="Heritage & Barware" style="width:100%; aspect-ratio:1/1; object-fit:cover; display:block;">
+          <div style="padding:18px 20px; text-align:center;">
+            <h3 style="font-size:18px; margin-bottom:4px;">Heritage &amp; Barware</h3>
+            <span style="font-size:13px; color:var(--primary); font-weight:600;">7 Accents &rarr;</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -263,61 +261,12 @@
         <p>Thoughtfully selected accents designed to bring warmth, calm, and contemporary elegance into everyday spaces.</p>
       </div>
 
-      
-      <!-- Category Scope & Expansion Notice -->
-      <div id="categoryRoadmapBanner" style="display: none; background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 20px 24px; margin-bottom: 24px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-          <div>
-            <span style="font-size: 11px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.1em;" id="categoryRoadmapTag">Category Roadmap</span>
-            <h4 style="font-size: 17px; color: var(--charcoal); margin: 4px 0 6px;" id="categoryRoadmapTitle">Category Title</h4>
-            <p style="font-size: 13.5px; color: var(--text-muted); margin: 0; max-width: 650px;" id="categoryRoadmapDesc">Category Description</p>
-          </div>
-          <button onclick="openWhatsAppWaitlist()" class="btn-wa-order" style="padding: 9px 18px; font-size: 12.5px; font-weight: 600;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.312.045-.694.072-2.127-.521-1.615-.67-2.66-2.307-2.74-2.414-.081-.107-.655-.872-.655-1.66 0-.788.411-1.176.558-1.338.147-.162.323-.203.43-.203.108 0 .216.002.31.007.101.005.236-.039.369.28.138.334.472 1.15.513 1.233.04.084.067.182.013.29-.054.107-.081.175-.162.27-.081.095-.17.212-.243.285-.081.081-.166.17-.071.333.095.162.421.696.903 1.127.621.554 1.144.726 1.306.807.162.081.256.068.351-.041.095-.108.405-.472.513-.634.108-.162.216-.135.364-.081.149.054.945.446 1.107.527.162.081.27.122.31.189.04.068.04.392-.104.797z"/></svg>
-            Inquire Early Access
-          </button>
-        </div>
-      </div>
       <div class="products-grid" id="productsContainer">
-        <!-- Products will be dynamically rendered and filterable -->
+        <!-- Products will be dynamically rendered -->
       </div>
 
       <div style="text-align:center; margin-top:34px;">
         <a href="categories.html?cat=all" class="editorial-link-pill" style="padding:12px 28px; font-size:14.5px; font-weight:600;">View All 25 Pieces &rarr;</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Transform Your Home (3-Card Curated Collections) -->
-  <section style="padding:64px 0; background:#FAF6F0; border-top:1px solid var(--border-color); border-bottom:1px solid var(--border-color);">
-    <div class="container">
-      <div style="text-align:center; max-width:620px; margin:0 auto 36px;">
-        <span class="editorial-eyebrow">Curated Worlds</span>
-        <h2 style="font-size:36px; line-height:1.15; margin-bottom:10px; color:var(--charcoal);">Transform Your Home</h2>
-        <p style="font-size:15px; color:var(--text-muted);">Explore our collection and find the timeless handcrafted pieces to elevate every corner.</p>
-      </div>
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:22px;">
-        <a href="categories.html?cat=spiritual" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:transform 0.2s ease;">
-          <img src="../assets/macliva/product-01/img-5.webp" alt="Spiritual & Sacred" style="width:100%; aspect-ratio:4/3; object-fit:cover; display:block;">
-          <div style="padding:18px 20px; text-align:center;">
-            <h3 style="font-size:18px; margin-bottom:4px;">Spiritual &amp; Sacred</h3>
-            <span style="font-size:13px; color:var(--primary); font-weight:600;">6 Sculptures &rarr;</span>
-          </div>
-        </a>
-        <a href="categories.html?cat=abstract" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:transform 0.2s ease;">
-          <img src="../assets/macliva/product-03/img-5.webp" alt="Modern Abstract & Vastu" style="width:100%; aspect-ratio:4/3; object-fit:cover; display:block;">
-          <div style="padding:18px 20px; text-align:center;">
-            <h3 style="font-size:18px; margin-bottom:4px;">Abstract &amp; Vastu</h3>
-            <span style="font-size:13px; color:var(--primary); font-weight:600;">5 Sculptures &rarr;</span>
-          </div>
-        </a>
-        <a href="categories.html?cat=tabletop" style="background:#FFFFFF; border:1px solid var(--border-color); border-radius:16px; overflow:hidden; text-decoration:none; color:inherit; display:block; transition:transform 0.2s ease;">
-          <img src="../assets/macliva/product-06/img-5.webp" alt="Heritage & Barware" style="width:100%; aspect-ratio:4/3; object-fit:cover; display:block;">
-          <div style="padding:18px 20px; text-align:center;">
-            <h3 style="font-size:18px; margin-bottom:4px;">Heritage &amp; Barware</h3>
-            <span style="font-size:13px; color:var(--primary); font-weight:600;">7 Accents &rarr;</span>
-          </div>
-        </a>
       </div>
     </div>
   </section>
@@ -554,37 +503,37 @@
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px;">
         <div style="background: #FFFFFF; border: 1.5px solid var(--primary); border-radius: var(--radius-md); padding: 22px; cursor: pointer;" onclick="window.location.href='categories.html?cat=all'; document.getElementById('products').scrollIntoView({behavior:'smooth'});">
           <span style="display: inline-block; font-size: 11px; font-weight: 600; background: var(--primary); color: #FFFFFF; padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">Live Now &bull; 25 Pieces</span>
-          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">1. Exquisite Decor Collections</h4>
+          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">Home Decor</h4>
           <p style="font-size: 13px; color: var(--text-muted); line-height: 1.55;">Sculptures, spiritual idols, and warm tabletop accents designed to anchor living spaces.</p>
         </div>
 
         <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px;">
           <span style="display: inline-block; font-size: 11px; font-weight: 600; background: #E6E7E8; color: var(--charcoal); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">Expanding Soon</span>
-          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">2. Home Utilities</h4>
+          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">Home Utilities</h4>
           <p style="font-size: 13px; color: var(--text-muted); line-height: 1.55;">Smart, functional organisers and everyday utility objects that keep homes effortless.</p>
         </div>
 
         <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px;">
           <span style="display: inline-block; font-size: 11px; font-weight: 600; background: #E6E7E8; color: var(--charcoal); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">Expanding Soon</span>
-          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">3. Kitchen &amp; Bathroom</h4>
+          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">Kitchen &amp; Bathroom</h4>
           <p style="font-size: 13px; color: var(--text-muted); line-height: 1.55;">Clean, practical upgrades built to bring calm order to daily kitchen and bath routines.</p>
         </div>
 
         <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px;">
           <span style="display: inline-block; font-size: 11px; font-weight: 600; background: #E6E7E8; color: var(--charcoal); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">Expanding Soon</span>
-          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">4. Car Care</h4>
+          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">Car Care</h4>
           <p style="font-size: 13px; color: var(--text-muted); line-height: 1.55;">Thoughtful accessories and essentials designed for cleaner, more pleasant daily drives.</p>
         </div>
 
         <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px;">
           <span style="display: inline-block; font-size: 11px; font-weight: 600; background: #E6E7E8; color: var(--charcoal); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">Expanding Soon</span>
-          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">5. Health &amp; Wellness</h4>
+          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">Health &amp; Wellness</h4>
           <p style="font-size: 13px; color: var(--text-muted); line-height: 1.55;">Calming, mindful additions crafted to support restorative everyday habits at home.</p>
         </div>
 
         <div style="background: #FFFFFF; border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 22px;">
           <span style="display: inline-block; font-size: 11px; font-weight: 600; background: #E6E7E8; color: var(--charcoal); padding: 3px 10px; border-radius: 9999px; margin-bottom: 10px;">Expanding Soon</span>
-          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">6. Lifestyle</h4>
+          <h4 style="font-size: 17px; margin-bottom: 6px; color: var(--charcoal);">Lifestyle</h4>
           <p style="font-size: 13px; color: var(--text-muted); line-height: 1.55;">Contemporary everyday objects chosen for quality, simplicity, and thoughtful gifting.</p>
         </div>
       </div>
@@ -798,19 +747,13 @@
     if (!HERO_SLIDES || !HERO_SLIDES.length) return;
     heroSlideIdx = (heroSlideIdx + delta + HERO_SLIDES.length) % HERO_SLIDES.length;
     const s = HERO_SLIDES[heroSlideIdx];
-    const bg = document.getElementById('heroSlideImg');
-    const title = document.getElementById('heroSlideTitle');
-    const sub = document.getElementById('heroSlideSubtitle');
-    const thumb = document.getElementById('heroPinnedThumb');
-    const pTitle = document.getElementById('heroPinnedTitle');
-    const pPrice = document.getElementById('heroPinnedPrice');
+    const bg = document.getElementById('heroBgImg');
+    const title = document.getElementById('heroTitle');
+    const sub = document.getElementById('heroSubtitle');
     const counter = document.getElementById('heroSlideCounter');
     if (bg && s.bg) bg.src = s.bg;
     if (title && s.title) title.innerText = s.title;
     if (sub && s.subtitle) sub.innerText = s.subtitle;
-    if (thumb && s.thumb) thumb.src = s.thumb;
-    if (pTitle && s.pinnedTitle) pTitle.innerText = s.pinnedTitle;
-    if (pPrice && s.pinnedPrice) pPrice.innerText = s.pinnedPrice;
     if (counter) counter.innerText = '0' + (heroSlideIdx + 1) + ' / 0' + HERO_SLIDES.length;
   }
 
@@ -820,12 +763,16 @@
     const b2 = document.getElementById('spotBtnRoom');
     if (!img) return;
     if (mode === 'room') {
-      img.src = '../assets/macliva/Meditation Space Golden Buddha Meditation Altar.png';
+      img.src = '../assets/macliva/product-01/img-5.webp';
       b2?.classList.add('active'); b1?.classList.remove('active');
     } else {
       img.src = '../assets/macliva/product-01/img-1.webp';
       b1?.classList.add('active'); b2?.classList.remove('active');
     }
+  }
+
+  function toggleSpotlightView(mode) {
+    setSpotlightMode(mode);
   }
 
   function selectMaterialAccordion(el, imgPath) {
@@ -854,8 +801,8 @@
     };
     const r = rooms[roomKey] || rooms.living;
     content.innerHTML = `
-      <div style="display:grid; grid-template-columns:1.05fr 0.95fr; gap:28px; align-items:center;">
-        <img src="${r.img}" alt="${r.title}" style="width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:16px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:28px; align-items:center;">
+        <img src="${r.img}" alt="${r.title}" style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:16px;">
         <div>
           <span style="font-size:11.5px; color:var(--primary); font-weight:600; text-transform:uppercase; letter-spacing:0.08em;">Curated Placement</span>
           <h3 style="font-size:28px; margin:8px 0 12px; color:var(--charcoal);">${r.title}</h3>
