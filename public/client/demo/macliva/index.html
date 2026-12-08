@@ -748,13 +748,23 @@
     heroSlideIdx = (heroSlideIdx + delta + HERO_SLIDES.length) % HERO_SLIDES.length;
     const s = HERO_SLIDES[heroSlideIdx];
     const bg = document.getElementById('heroBgImg');
+    const eyebrow = document.getElementById('heroEyebrow');
     const title = document.getElementById('heroTitle');
     const sub = document.getElementById('heroSubtitle');
     const counter = document.getElementById('heroSlideCounter');
-    if (bg && s.bg) bg.src = s.bg;
-    if (title && s.title) title.innerText = s.title;
+    if (bg) bg.src = (window.innerWidth <= 768 && s.bgMobile) ? s.bgMobile : s.bg;
+    if (eyebrow && s.eyebrow) eyebrow.innerText = s.eyebrow;
+    if (title && s.title) title.innerHTML = s.title;
     if (sub && s.subtitle) sub.innerText = s.subtitle;
     if (counter) counter.innerText = '0' + (heroSlideIdx + 1) + ' / 0' + HERO_SLIDES.length;
+  }
+
+  function selectHotspot(idx, dotEl) {
+    document.querySelectorAll('.hotspot-dot').forEach(d => d.classList.remove('active'));
+    if (dotEl) dotEl.classList.add('active');
+    document.querySelectorAll('.together-item').forEach(item => {
+      item.classList.toggle('active', Number(item.getAttribute('data-hotspot-idx')) === idx);
+    });
   }
 
   function setSpotlightMode(mode) {
@@ -794,21 +804,45 @@
     const content = document.getElementById('matcherContent');
     if (!content) return;
     const rooms = {
-      living: { title: 'Living Room Console & Coffee Table', desc: 'Anchor marble or teak consoles with paired silhouettes that catch warm evening light.', img: '../assets/macliva/product-03/img-6.webp', pid: 'dancing-couple', cta: 'Shop Dancing Couple' },
-      meditation: { title: 'Meditation & Pooja Sanctuary', desc: 'Serene cold-cast Buddha idols with antique gold canopies crafted for calm corners.', img: '../assets/macliva/product-01/img-6.webp', pid: 'bodhi-buddha', cta: 'Shop Bodhi Buddha' },
-      dining: { title: 'Dining Sideboard & Hosting', desc: 'Conversational centrepieces and sculptural wine holders for effortless entertaining.', img: '../assets/macliva/product-06/img-5.webp', pid: 'wine-holder', cta: 'Shop Wine Holder' },
-      study: { title: 'Executive Study & Bookshelf', desc: 'Compact weighted pieces that add character to oak shelves and work desks.', img: '../assets/macliva/product-04/img-5.webp', pid: 'golden-owl', cta: 'Shop Golden Owl' }
+      living: {
+        title: 'Living Room Console & Coffee Table',
+        desc: 'Anchor marble or teak consoles with paired silhouettes that catch warm evening light without crowding your space.',
+        img: '../assets/macliva/product-03/img-6.webp',
+        pid: 'dancing-couple',
+        cta: 'Shop Dancing Couple'
+      },
+      pooja: {
+        title: 'Meditation & Pooja Sanctuary',
+        desc: 'Serene cold-cast Buddha idols with antique gold canopies crafted for calm morning and evening altars.',
+        img: '../assets/macliva/product-01/img-6.webp',
+        pid: 'bodhi-buddha',
+        cta: 'Shop Bodhi Buddha'
+      },
+      bar: {
+        title: 'Dining Sideboard & Hosting',
+        desc: 'Conversational centrepieces and sculptural wine holders crafted for effortless entertaining.',
+        img: '../assets/macliva/product-06/img-5.webp',
+        pid: 'wine-holder',
+        cta: 'Shop Wine Holder'
+      },
+      desk: {
+        title: 'Executive Study & Bookshelf',
+        desc: 'Compact weighted pieces that add warmth and character to oak shelves and work desks.',
+        img: '../assets/macliva/product-04/img-5.webp',
+        pid: 'golden-owl',
+        cta: 'Shop Golden Owl'
+      }
     };
     const r = rooms[roomKey] || rooms.living;
     content.innerHTML = `
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:28px; align-items:center;">
-        <img src="${r.img}" alt="${r.title}" style="width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:16px;">
-        <div>
-          <span style="font-size:11.5px; color:var(--primary); font-weight:600; text-transform:uppercase; letter-spacing:0.08em;">Curated Placement</span>
-          <h3 style="font-size:28px; margin:8px 0 12px; color:var(--charcoal);">${r.title}</h3>
-          <p style="font-size:15px; color:var(--text-muted); line-height:1.65; margin-bottom:20px;">${r.desc}</p>
-          <a href="product.html?id=${r.pid}" class="btn-primary">${r.cta} &rarr;</a>
-        </div>
+      <div style="display:flex; justify-content:center;">
+        <img src="${r.img}" alt="${r.title}" style="width:100%; max-width:420px; aspect-ratio:1/1; object-fit:cover; border-radius:16px; display:block;">
+      </div>
+      <div>
+        <span style="font-size:11.5px; color:var(--primary); font-weight:600; text-transform:uppercase; letter-spacing:0.08em;">Curated Placement</span>
+        <h3 style="font-size:30px; line-height:1.2; margin:8px 0 12px; color:var(--charcoal);">${r.title}</h3>
+        <p style="font-size:15.5px; color:var(--text-muted); line-height:1.65; margin-bottom:22px; max-width:520px;">${r.desc}</p>
+        <a href="product.html?id=${r.pid}" class="btn-primary">${r.cta} &rarr;</a>
       </div>
     `;
   }

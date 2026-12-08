@@ -3126,3 +3126,26 @@
   font-weight: 500;
   letter-spacing: 0.01em;
 }
+
+/* V5 Hero Top Framing & Room Matcher Clean 2-Column Layout */
+.hero-section {
+  padding-top: 64px;
+}
+
+.hero-bg-img {
+  object-position: center 18% !important;
+}
+
+.matcher-result-grid {
+  display: grid !important;
+  grid-template-columns: minmax(260px, 420px) 1fr !important;
+  gap: 32px !important;
+  align-items: center !important;
+}
+
+@media screen and (max-width: 768px) {
+  .matcher-result-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+}
