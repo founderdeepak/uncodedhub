@@ -40,7 +40,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Warm Heritage',
         style: 'Heritage Editorial',
-        image: '/demos/assets/demo-01-interior/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-01-interior/01_Hero_Showcase.webp',
         palette: ['#F8F5EE', '#876239', '#191512'],
         accentHex: '#876239',
       },
@@ -64,7 +64,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Heritage Estate',
         style: 'Aristocratic Editorial',
-        image: '/demos/assets/demo-02-real-estate/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-02-real-estate/01_Hero_Showcase.webp',
         palette: ['#FAF8F5', '#1E3A2F', '#D4AF37'],
         accentHex: '#1E3A2F',
       },
@@ -88,7 +88,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Nordic Sanctuary',
         style: 'Calming Organic Healthcare',
-        image: '/demos/assets/demo-03-dental-clinic/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-03-dental-clinic/01_Hero_Showcase.webp',
         palette: ['#F7F9F8', '#2D5A4C', '#E8DED1'],
         accentHex: '#2D5A4C',
       },
@@ -112,7 +112,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Fine-Art Editorial',
         style: 'Warm Filmic Masterpiece',
-        image: '/demos/assets/demo-04-wedding-photography/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-04-wedding-photography/01_Hero_Showcase.webp',
         palette: ['#FBF9F5', '#8C6D58', '#2C2523'],
         accentHex: '#8C6D58',
       },
@@ -136,7 +136,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Industrial Craft',
         style: 'Solid Timber & Architectural Steel',
-        image: '/demos/assets/demo-05-home-renovation/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-05-home-renovation/01_Hero_Showcase.webp',
         palette: ['#F5F3EF', '#8B5A2B', '#222222'],
         accentHex: '#8B5A2B',
       },
@@ -160,7 +160,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Bespoke Executive',
         style: 'C-Suite Quiet Luxury',
-        image: '/demos/assets/demo-06-executive-coaching/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-06-executive-coaching/01_Hero_Showcase.webp',
         palette: ['#F6F4F0', '#1C2833', '#B38B59'],
         accentHex: '#B38B59',
       },
@@ -184,7 +184,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Oxford Collegiate',
         style: 'Ivy Academic Heritage',
-        image: '/demos/assets/demo-07-educational-academy/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-07-educational-academy/01_Hero_Showcase.webp',
         palette: ['#F9F7F2', '#1E3A8A', '#B45309'],
         accentHex: '#1E3A8A',
       },
@@ -208,7 +208,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Industrial Iron',
         style: 'Heavy Barbells & Raw Steel',
-        image: '/demos/assets/demo-08-gym-fitness-club/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-08-gym-fitness-club/01_Hero_Showcase.webp',
         palette: ['#0E0E10', '#EF4444', '#E4E4E7'],
         accentHex: '#EF4444',
       },
@@ -232,7 +232,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Savile Row Slate',
         style: 'Institutional M&A Advisory',
-        image: '/demos/assets/demo-09-business-portfolio/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-09-business-portfolio/01_Hero_Showcase.webp',
         palette: ['#0F172A', '#1E293B', '#D97706'],
         accentHex: '#D97706',
       },
@@ -256,7 +256,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Ubud Botanical',
         style: 'Lush Forest Bathhouse',
-        image: '/demos/assets/demo-10-spa-wellness/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-10-spa-wellness/01_Hero_Showcase.webp',
         palette: ['#121A16', '#22302A', '#C48A54'],
         accentHex: '#C48A54',
       },
@@ -280,7 +280,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Paris Noir Haute Couture',
         style: 'Parisian Balayage & Bridal',
-        image: '/demos/assets/demo-11-salon-beauty/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-11-salon-beauty/01_Hero_Showcase.webp',
         palette: ['#0F1115', '#1F252E', '#D4AF37'],
         accentHex: '#D4AF37',
       },
@@ -304,7 +304,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Stealth Obsidian & Kinetic Blaze',
         style: 'Executive Kinesiology & Lab',
-        image: '/demos/assets/demo-12-fitness-coach/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-12-fitness-coach/01_Hero_Showcase.webp',
         palette: ['#0B0D11', '#141820', '#F97316'],
         accentHex: '#F97316',
       },
@@ -328,7 +328,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Rishikesh Ochre & Teakwood',
         style: 'Sacred Himalayan Shala',
-        image: '/demos/assets/demo-13-yoga-meditation/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-13-yoga-meditation/01_Hero_Showcase.webp',
         palette: ['#1A140F', '#241D17', '#C27D38'],
         accentHex: '#C27D38',
       },
@@ -352,7 +352,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Neo-Brutalist Acid',
         style: 'Avant-Garde Kinetic Agency',
-        image: '/demos/assets/demo-14-creative-portfolio/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-14-creative-portfolio/01_Hero_Showcase.webp',
         palette: ['#F4F4F0', '#A3E635', '#0A0A0A'],
         accentHex: '#A3E635',
       },
@@ -376,7 +376,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Clinical Cobalt',
         style: 'Accredited NABL Precision',
-        image: '/demos/assets/demo-15-healthcare-diagnostics/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-15-healthcare-diagnostics/01_Hero_Showcase.webp',
         palette: ['#F0F6FF', '#1D4ED8', '#1E293B'],
         accentHex: '#1D4ED8',
       },
@@ -400,7 +400,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Trusted Medical Navy',
         style: 'Senior Specialist OPD',
-        image: '/demos/assets/demo-16-clinic-polyclinic/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-16-clinic-polyclinic/01_Hero_Showcase.webp',
         palette: ['#F8FAFC', '#0369A1', '#0F172A'],
         accentHex: '#0369A1',
       },
@@ -424,7 +424,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Harley Surgical Navy',
         style: 'Robotic Arthroplasty Specialist',
-        image: '/demos/assets/demo-17-doctor-specialist/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-17-doctor-specialist/01_Hero_Showcase.webp',
         palette: ['#F1F5F9', '#0F172A', '#0284C7'],
         accentHex: '#0284C7',
       },
@@ -448,7 +448,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Smoked Charcoal & Amber',
         style: 'Wood-Fired Hearth',
-        image: '/demos/assets/demo-18-restaurant/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-18-restaurant/01_Hero_Showcase.webp',
         palette: ['#0D0B0A', '#E07A5F', '#D4A373'],
         accentHex: '#E07A5F',
       },
@@ -472,7 +472,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Judicial Navy & Brass',
         style: 'Commercial Chambers',
-        image: '/demos/assets/demo-19-law-firm/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-19-law-firm/01_Hero_Showcase.webp',
         palette: ['#070B14', '#C59B27', '#F1F5F9'],
         accentHex: '#C59B27',
       },
@@ -496,7 +496,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Cosmic Violet & Gold',
         style: 'Celestial Vedic Sanctuary',
-        image: '/demos/assets/demo-20-astrology/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-20-astrology/01_Hero_Showcase.webp',
         palette: ['#080512', '#F4C430', '#D97706'],
         accentHex: '#F4C430',
       },
@@ -520,7 +520,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Industrial Slate & Amber',
         style: 'Heavy Infrastructure',
-        image: '/demos/assets/demo-21-construction/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-21-construction/01_Hero_Showcase.webp',
         palette: ['#0A0D14', '#F59E0B', '#F9FAFB'],
         accentHex: '#F59E0B',
       },
@@ -544,7 +544,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Swiss Financial Navy',
         style: 'Big-4 Advisory Caliber',
-        image: '/demos/assets/demo-22-accounting/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-22-accounting/01_Hero_Showcase.webp',
         palette: ['#070B19', '#00D2FF', '#F8FAFC'],
         accentHex: '#00D2FF',
       },
@@ -567,7 +567,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Warm Earth Stone',
         style: 'Earthy Minimalist',
-        image: '/demos/assets/demo-23-architects/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-23-architects/01_Hero_Showcase.webp',
         palette: ['#0F0E0D', '#D4A373', '#F4EFEA'],
         accentHex: '#D4A373',
       },
@@ -590,7 +590,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Deep Plantation',
         style: 'Colonial Heritage',
-        image: '/demos/assets/demo-24-hotels/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-24-hotels/01_Hero_Showcase.webp',
         palette: ['#0A120E', '#C49A45', '#F4EFEA'],
         accentHex: '#C49A45',
       },
@@ -613,7 +613,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Cyber Terminal',
         style: 'Data Grid Dark',
-        image: '/demos/assets/demo-25-marketing/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-25-marketing/01_Hero_Showcase.webp',
         palette: ['#080E14', '#00E599', '#F4EFEA'],
         accentHex: '#00E599',
       },
@@ -636,7 +636,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Wall Street Navy',
         style: 'Executive Blue',
-        image: '/demos/assets/demo-26-recruitment/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-26-recruitment/01_Hero_Showcase.webp',
         palette: ['#080C16', '#60A5FA', '#F4EFEA'],
         accentHex: '#60A5FA',
       },
@@ -659,7 +659,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Amber Apothecary',
         style: 'Dark Botanical',
-        image: '/demos/assets/demo-27-ecommerce/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-27-ecommerce/01_Hero_Showcase.webp',
         palette: ['#0C0A09', '#F59E0B', '#F4EFEA'],
         accentHex: '#F59E0B',
       },
@@ -682,7 +682,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Deep Sage Garden',
         style: 'Botanical Earth',
-        image: '/demos/assets/demo-28-landscaping/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-28-landscaping/01_Hero_Showcase.webp',
         palette: ['#07120B', '#86EFAC', '#F4EFEA'],
         accentHex: '#86EFAC',
       },
@@ -705,7 +705,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Regal Amethyst',
         style: 'Palace Luxury',
-        image: '/demos/assets/demo-29-events/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-29-events/01_Hero_Showcase.webp',
         palette: ['#110819', '#E879F9', '#F4EFEA'],
         accentHex: '#E879F9',
       },
@@ -728,7 +728,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Clinical Cyan',
         style: 'Sterile Trust',
-        image: '/demos/assets/demo-30-veterinary/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-30-veterinary/01_Hero_Showcase.webp',
         palette: ['#06131D', '#38BDF8', '#F4EFEA'],
         accentHex: '#38BDF8',
       },
@@ -751,7 +751,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Carbon Rosso',
         style: 'Supercar Racing',
-        image: '/demos/assets/demo-31-automotive/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-31-automotive/01_Hero_Showcase.webp',
         palette: ['#120707', '#F87171', '#F4EFEA'],
         accentHex: '#F87171',
       },
@@ -774,7 +774,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Clean Teal',
         style: 'Sterile Hygiene',
-        image: '/demos/assets/demo-32-cleaning/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-32-cleaning/01_Hero_Showcase.webp',
         palette: ['#061615', '#2DD4BF', '#F4EFEA'],
         accentHex: '#2DD4BF',
       },
@@ -797,7 +797,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Industrial Forge',
         style: 'Heavy Tooling',
-        image: '/demos/assets/demo-33-manufacturing/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-33-manufacturing/01_Hero_Showcase.webp',
         palette: ['#140A04', '#FB923C', '#F4EFEA'],
         accentHex: '#FB923C',
       },
@@ -820,7 +820,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Emerald Vault',
         style: 'Sovereign Wealth',
-        image: '/demos/assets/demo-34-financial/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-34-financial/01_Hero_Showcase.webp',
         palette: ['#06140D', '#F59E0B', '#F4EFEA'],
         accentHex: '#F59E0B',
       },
@@ -843,7 +843,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Fleet Cobalt',
         style: 'Heavy Highway',
-        image: '/demos/assets/demo-35-logistics/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-35-logistics/01_Hero_Showcase.webp',
         palette: ['#08101E', '#60A5FA', '#F4EFEA'],
         accentHex: '#60A5FA',
       },
@@ -866,7 +866,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Royal Crimson Gold',
         style: 'Heritage Bridal',
-        image: '/demos/assets/demo-36-jewellery/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-36-jewellery/01_Hero_Showcase.webp',
         palette: ['#14060B', '#FBBF24', '#F4EFEA'],
         accentHex: '#FBBF24',
       },
@@ -889,7 +889,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Warm Scandinavian Oak',
         style: 'Nordic Flex',
-        image: '/demos/assets/demo-37-coworking/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-37-coworking/01_Hero_Showcase.webp',
         palette: ['#130E05', '#FDE047', '#F4EFEA'],
         accentHex: '#FDE047',
       },
@@ -912,7 +912,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Sovereign Diplomatic',
         style: 'Consular Navy',
-        image: '/demos/assets/demo-38-immigration/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-38-immigration/01_Hero_Showcase.webp',
         palette: ['#080E1D', '#93C5FD', '#F4EFEA'],
         accentHex: '#93C5FD',
       },
@@ -935,7 +935,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Solar Flare Gold',
         style: 'Renewable Power',
-        image: '/demos/assets/demo-39-solar/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-39-solar/01_Hero_Showcase.webp',
         palette: ['#130F04', '#FACC15', '#F4EFEA'],
         accentHex: '#FACC15',
       },
@@ -958,7 +958,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Warm Croissant Crust',
         style: 'French Boulangerie',
-        image: '/demos/assets/demo-40-bakeries/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-40-bakeries/01_Hero_Showcase.webp',
         palette: ['#120A04', '#FBBF24', '#F4EFEA'],
         accentHex: '#FBBF24',
       },
@@ -981,7 +981,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Copper Kettle Amber',
         style: 'Industrial Taproom',
-        image: '/demos/assets/demo-41-breweries/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-41-breweries/01_Hero_Showcase.webp',
         palette: ['#110903', '#F59E0B', '#F4EFEA'],
         accentHex: '#F59E0B',
       },
@@ -1004,7 +1004,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Tactical Cyber Green',
         style: 'Intrusion Radar',
-        image: '/demos/assets/demo-42-security/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-42-security/01_Hero_Showcase.webp',
         palette: ['#05140E', '#34D399', '#F4EFEA'],
         accentHex: '#34D399',
       },
@@ -1027,7 +1027,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Cryo Ice Blue',
         style: 'Precision Thermal',
-        image: '/demos/assets/demo-43-hvac/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-43-hvac/01_Hero_Showcase.webp',
         palette: ['#06131D', '#38BDF8', '#F4EFEA'],
         accentHex: '#38BDF8',
       },
@@ -1050,7 +1050,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Shield Forest',
         style: 'Certified Bio-Shield',
-        image: '/demos/assets/demo-44-pest/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-44-pest/01_Hero_Showcase.webp',
         palette: ['#06150B', '#4ADE80', '#F4EFEA'],
         accentHex: '#4ADE80',
       },
@@ -1073,7 +1073,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Kraft Transit Amber',
         style: 'Heavy Packaging',
-        image: '/demos/assets/demo-45-movers/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-45-movers/01_Hero_Showcase.webp',
         palette: ['#130C04', '#FBBF24', '#F4EFEA'],
         accentHex: '#FBBF24',
       },
@@ -1096,7 +1096,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Royal Crimson Gold',
         style: 'Maharaja Feast',
-        image: '/demos/assets/demo-46-caterers/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-46-caterers/01_Hero_Showcase.webp',
         palette: ['#140606', '#F59E0B', '#F4EFEA'],
         accentHex: '#F59E0B',
       },
@@ -1119,7 +1119,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Spring Meadow Green',
         style: 'Natural Play',
-        image: '/demos/assets/demo-47-daycares/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-47-daycares/01_Hero_Showcase.webp',
         palette: ['#06140D', '#34D399', '#F4EFEA'],
         accentHex: '#34D399',
       },
@@ -1142,7 +1142,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Speedway Yellow',
         style: 'Road Safety Amber',
-        image: '/demos/assets/demo-48-driving/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-48-driving/01_Hero_Showcase.webp',
         palette: ['#120F04', '#FDE047', '#F4EFEA'],
         accentHex: '#FDE047',
       },
@@ -1165,7 +1165,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Zeiss Sapphire',
         style: 'Clinical Precision',
-        image: '/demos/assets/demo-49-optometry/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-49-optometry/01_Hero_Showcase.webp',
         palette: ['#06131D', '#38BDF8', '#F4EFEA'],
         accentHex: '#38BDF8',
       },
@@ -1188,7 +1188,7 @@ export const PROJECTS: Project[] = [
       {
         name: 'Pure Water Aqua',
         style: 'Sanitized Hydration',
-        image: '/demos/assets/demo-50-home/01_Hero_Showcase.png',
+        image: '/demos/assets/demo-50-home/01_Hero_Showcase.webp',
         palette: ['#06131D', '#06B6D4', '#F4EFEA'],
         accentHex: '#06B6D4',
       },
