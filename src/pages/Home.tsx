@@ -4,7 +4,6 @@ import { Link } from 'react-router-dom';
 import { Reveal, Shell } from '../components/primitives';
 import { LeadMagnetForm } from '../components/ui/LeadMagnetForm';
 import {
-  IconTimer,
   IconQuill,
   IconBolt,
   IconCompass,
@@ -144,11 +143,19 @@ export default function Home({ onBook }: HomeProps) {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [heroBuildIdx, setHeroBuildIdx] = useState(0);
   const [heroAutoPaused, setHeroAutoPaused] = useState(false);
+  const [heroViewport, setHeroViewport] = useState<'desktop' | 'mobile'>('desktop');
+  const [heroLiveReady, setHeroLiveReady] = useState(false);
   const [baSetIdx, setBaSetIdx] = useState(0);
   const [baPos, setBaPos] = useState(50);
   const [baPaused, setBaPaused] = useState(false);
   const baBoxRef = useRef<HTMLDivElement | null>(null);
   const baDraggingRef = useRef(false);
+
+  useEffect(() => {
+    // Hydrate live interactive iframe right after initial paint so LCP stays sub-0.8s
+    const timer = setTimeout(() => setHeroLiveReady(true), 600);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (heroAutoPaused) return;
@@ -331,20 +338,15 @@ export default function Home({ onBook }: HomeProps) {
                 </div>
               </div>
 
-              {/* Right Column: Interactive Live Demo Showcase Browser */}
+              {/* Right Column: Real Interactive Live Demo Preview Stage */}
               <div className="lg:col-span-6">
                 <div
-                  className="relative bg-[#0E1116] border border-white/15 rounded-[24px] overflow-hidden shadow-xl"
+                  className="relative bg-[#0E1116] border border-white/15 rounded-[24px] overflow-hidden shadow-2xl"
                   onMouseEnter={() => setHeroAutoPaused(true)}
                   onMouseLeave={() => setHeroAutoPaused(false)}
                 >
-                  {/* Browser chrome top bar with interactive niche tabs */}
-                  <div className="bg-[#090B0E] px-4 py-3 flex items-center justify-between gap-2 border-b border-white/10">
-                    <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                    </div>
+                  {/* Browser chrome top bar: Industry Tabs + Desktop/Mobile Toggle */}
+                  <div className="bg-[#090B0E] px-3.5 py-2.5 flex items-center justify-between gap-2 border-b border-white/10">
                     <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
                       {HERO_SHOWCASE_BUILDS.map((b, idx) => (
                         <button
@@ -361,55 +363,102 @@ export default function Home({ onBook }: HomeProps) {
                         </button>
                       ))}
                     </div>
+
+                    <div className="hidden sm:flex items-center gap-1 bg-white/5 p-0.5 rounded-lg border border-white/10 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => { setHeroViewport('desktop'); setHeroAutoPaused(true); }}
+                        className={`px-2 py-1 rounded text-[10px] font-mono cursor-pointer transition-colors ${
+                          heroViewport === 'desktop' ? 'bg-white text-[#090B0E] font-semibold' : 'text-white/70 hover:text-white'
+                        }`}
+                        title="Desktop Live View"
+                      >
+                        Desktop
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => { setHeroViewport('mobile'); setHeroAutoPaused(true); }}
+                        className={`px-2 py-1 rounded text-[10px] font-mono cursor-pointer transition-colors ${
+                          heroViewport === 'mobile' ? 'bg-white text-[#090B0E] font-semibold' : 'text-white/70 hover:text-white'
+                        }`}
+                        title="Mobile Live View"
+                      >
+                        Mobile
+                      </button>
+                    </div>
                   </div>
 
-                  {/* Live Showcase Visual */}
-                  <div className="relative aspect-[16/10] overflow-hidden bg-[#141820]">
+                  {/* Interactive Live Preview Canvas */}
+                  <div className="relative aspect-[16/11] overflow-hidden bg-[#141820] flex items-center justify-center">
+                    {/* Eager LCP poster image rendered immediately on first paint */}
                     <img
                       src={activeHeroBuild.img}
                       alt={activeHeroBuild.title}
                       width={1200}
-                      height={750}
+                      height={825}
                       loading="eager"
                       fetchPriority="high"
                       decoding="async"
-                      className="w-full h-full object-cover transition-opacity duration-300"
-                    />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#090B0E]/90 via-[#090B0E]/15 to-transparent pointer-events-none"
+                      className="absolute inset-0 w-full h-full object-cover"
                     />
 
-                    {/* Top-right speed badge */}
-                    <div className="absolute top-3.5 right-3.5 bg-[#090B0E]/90 border border-white/15 px-3 py-1.5 rounded-full flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                      <span className="text-[11px] font-mono text-white font-medium">99/100 Lighthouse</span>
-                    </div>
+                    {/* Real Interactive Live Website Iframe (Desktop 1280px scaled cleanly, or Mobile 390px phone frame) */}
+                    {heroLiveReady && (
+                      heroViewport === 'desktop' ? (
+                        <div className="absolute inset-0 overflow-hidden bg-[#0E1116]">
+                          <iframe
+                            key={activeHeroBuild.id + '-desktop'}
+                            src={activeHeroBuild.url}
+                            title={`Live interactive preview: ${activeHeroBuild.title}`}
+                            style={{
+                              width: '215%',
+                              height: '215%',
+                              transform: 'scale(0.4651)',
+                              transformOrigin: 'top left',
+                              border: 0,
+                            }}
+                            className="bg-white"
+                          />
+                        </div>
+                      ) : (
+                        <div className="relative z-10 h-[90%] aspect-[9/16] rounded-[20px] border-[4px] border-[#262B35] bg-white overflow-hidden shadow-2xl">
+                          <iframe
+                            key={activeHeroBuild.id + '-mobile'}
+                            src={activeHeroBuild.url}
+                            title={`Mobile interactive preview: ${activeHeroBuild.title}`}
+                            style={{
+                              width: '150%',
+                              height: '150%',
+                              transform: 'scale(0.6667)',
+                              transformOrigin: 'top left',
+                              border: 0,
+                            }}
+                          />
+                        </div>
+                      )
+                    )}
 
-                    {/* Bottom Interactive Bar with Direct Live Demo Link */}
-                    <div className="absolute bottom-3.5 left-3.5 right-3.5 bg-[#12151C]/95 border border-white/15 p-3.5 rounded-xl flex items-center justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="text-xs sm:text-sm font-semibold text-white truncate">{activeHeroBuild.title}</p>
-                        <p className="text-[11px] font-mono text-emerald-400 truncate">{activeHeroBuild.metric}</p>
-                      </div>
-                      <a
-                        href={activeHeroBuild.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="shrink-0 bg-white text-[#090B0E] hover:bg-emerald-400 transition-colors px-3 py-1.5 rounded-lg text-xs font-semibold font-mono whitespace-nowrap"
-                      >
-                        Open Live Build ↗
-                      </a>
+                    {/* Top-left LIVE badge */}
+                    <div className="absolute top-3 left-3 z-20 bg-[#090B0E]/90 border border-white/15 px-2.5 py-1 rounded-full flex items-center gap-1.5 pointer-events-none">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true" />
+                      <span className="text-[10px] font-mono text-white font-semibold tracking-wider">LIVE INTERACTIVE PREVIEW</span>
                     </div>
                   </div>
 
-                  {/* Bottom editorial sprint strip */}
-                  <div className="px-5 py-3 bg-[#0E1116] border-t border-white/10 flex items-center justify-between text-xs text-white/75">
-                    <span className="flex items-center gap-1.5">
-                      <IconTimer className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>7 working days sprint · Zero templates</span>
-                    </span>
-                    <span className="font-mono text-emerald-400 font-semibold">On time or 100% free</span>
+                  {/* Bottom interactive bar with title + Open Full Demo CTA */}
+                  <div className="px-4 py-3 bg-[#0E1116] border-t border-white/10 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-xs sm:text-sm font-semibold text-white truncate">{activeHeroBuild.title}</p>
+                      <p className="text-[11px] font-mono text-emerald-400 truncate">Scroll or click inside · {activeHeroBuild.metric}</p>
+                    </div>
+                    <a
+                      href={activeHeroBuild.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 bg-emerald-500 text-[#090B0E] hover:bg-white transition-colors px-3 py-1.5 rounded-lg text-xs font-semibold font-mono whitespace-nowrap"
+                    >
+                      Full Screen ↗
+                    </a>
                   </div>
                 </div>
               </div>
