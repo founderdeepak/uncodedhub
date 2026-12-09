@@ -1183,7 +1183,23 @@
       }
     }
 
-    </style>
+    
+/* UH_WIRED_ASSETS_V1 */
+.uh-demo-hero-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; margin-bottom: 14px; display: block; border: 1px solid rgba(255,255,255,0.12); }
+.uh-demo-card-img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; margin-bottom: 14px; display: block; }
+.uh-ba-section { padding: 64px 0; }
+.uh-ba-box { position: relative; max-width: 960px; margin: 24px auto 0; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; border: 1px solid rgba(148,163,184,0.28); cursor: ew-resize; user-select: none; }
+.uh-ba-box img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.uh-ba-before { position: absolute; inset: 0; width: 50%; overflow: hidden; z-index: 2; }
+.uh-ba-before img { width: 100%; max-width: none; height: 100%; object-fit: cover; }
+.uh-ba-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff; z-index: 4; transform: translateX(-50%); box-shadow: 0 0 12px rgba(0,0,0,0.45); pointer-events: none; }
+.uh-ba-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 42px; height: 42px; border-radius: 50%; background: #fff; color: #0f172a; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
+.uh-ba-tag { position: absolute; bottom: 14px; z-index: 5; padding: 5px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600; background: rgba(15,23,42,0.82); color: #fff; pointer-events: none; }
+.uh-craft-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 960px; margin: 36px auto 0; }
+.uh-craft-card { border-radius: 14px; overflow: hidden; border: 1px solid rgba(148,163,184,0.22); background: rgba(255,255,255,0.03); }
+.uh-craft-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+
+</style>
 <style id="uncoded-universal-mobile-engine">
 
   /* ==========================================================================
@@ -1577,6 +1593,7 @@
       </div>
 
       <div class="hero-visual-card">
+        <img src="assets/demo-33-manufacturing/01_Hero_Showcase.png" alt="Featured Showcase" class="uh-demo-hero-img">
         <div class="spec-header">
           <h4>Active Spindle Telemetry</h4>
           <span class="status-pill">DMG Mori 5-Axis Live</span>
@@ -1699,6 +1716,7 @@
 
       <div class="services-grid">
         <div class="service-card">
+          <img src="assets/demo-33-manufacturing/02_Work_01.png" alt="Service Visual 1" class="uh-demo-card-img">
           <div>
             <div class="service-num">01 / AEROSPACE &amp; DEFENSE</div>
             <h3>Airframe &amp; Propulsion Structures</h3>
@@ -1713,6 +1731,7 @@
         </div>
 
         <div class="service-card">
+          <img src="assets/demo-33-manufacturing/03_Work_02.png" alt="Service Visual 2" class="uh-demo-card-img">
           <div>
             <div class="service-num">02 / MEDICAL &amp; SURGICAL</div>
             <h3>Implants &amp; Robotic End-Effectors</h3>
@@ -1727,6 +1746,7 @@
         </div>
 
         <div class="service-card">
+          <img src="assets/demo-33-manufacturing/04_Work_03.png" alt="Service Visual 3" class="uh-demo-card-img">
           <div>
             <div class="service-num">03 / RAPID TOOLING &amp; DIES</div>
             <h3>Wire EDM &amp; Micro-Milling</h3>
@@ -1744,6 +1764,30 @@
   </section>
 
   <!-- Case Studies -->
+  
+  <section class="uh-ba-section" id="comparison">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-eyebrow">Transformation &amp; Proof</div>
+        <h2 class="section-title">Before &amp; After Upgrade</h2>
+        <p class="section-subtitle">Slide or watch the live comparison between legacy setups and our upgraded digital &amp; visual standard.</p>
+      </div>
+      <div class="uh-ba-box comparison-container" id="comparisonBox">
+        <img src="assets/demo-33-manufacturing/08_After_Finished.png" alt="After Upgrade">
+        <div class="uh-ba-before" id="beforeImageBox">
+          <img src="assets/demo-33-manufacturing/07_Before_Raw.png" alt="Before Upgrade">
+        </div>
+        <div class="uh-ba-handle" id="sliderHandle"><div class="uh-ba-knob">&harr;</div></div>
+        <span class="uh-ba-tag" style="left:14px;">Before</span>
+        <span class="uh-ba-tag" style="right:14px;">After</span>
+      </div>
+      <div class="uh-craft-grid">
+        <div class="uh-craft-card"><img src="assets/demo-33-manufacturing/09_Founder_Or_Expert.png" alt="Leadership & Craft"></div>
+        <div class="uh-craft-card"><img src="assets/demo-33-manufacturing/10_Process_Detail.png" alt="Process & Precision"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="case-section" id="case-studies">
     <div class="container">
       <div class="section-head">
@@ -1754,6 +1798,7 @@
 
       <div class="case-grid">
         <div class="case-card">
+          <img src="assets/demo-33-manufacturing/05_Work_04.png" alt="Case Study 1" class="uh-demo-card-img">
           <div class="case-tag">Satellite Subsystem &bull; ISRO / IN-SPACe Tier-1</div>
           <h3>Monolithic Star Tracker Optical Housing</h3>
           <p>Machined from aerospace-grade Titanium Ti-6Al-4V billet with internal weight-reduction pockets (0.4mm wall thickness) maintaining sub-5 micron bore concentricity under thermal cycle testing.</p>
@@ -1774,6 +1819,7 @@
         </div>
 
         <div class="case-card">
+          <img src="assets/demo-33-manufacturing/06_Work_05.png" alt="Case Study 2" class="uh-demo-card-img">
           <div class="case-tag">Surgical Robotics &bull; European OEM</div>
           <h3>Multi-Axis Articulated Wrist Joint</h3>
           <p>Micro-milled surgical robotic end-effector components in SS316L, vacuum heat treated to HRC 44, with integrated cable channels and zero burrs under 50x optical magnification.</p>
@@ -2026,5 +2072,6 @@
     // Initialize on load
     updateRfqCalculation();
   </script>
+  <script src="auto-slider.js"></script>
 </body>
 </html>
