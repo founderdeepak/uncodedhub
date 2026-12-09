@@ -17,9 +17,13 @@
     '#gymSlider',
     '#renovationSlider',
     '#colorGradeSlider',
+    '#dentalDiffBox',
+    '#interiorDiffBox',
+    '#estateDiffBox',
     '#transformation-slider',
     '#diligence-slider',
     '.comparison-slider-wrap',
+    '.compare-container',
     '.comparison-container',
     '.before-after-container'
   ];
@@ -36,34 +40,32 @@
     const clamped = Math.max(2, Math.min(98, pct));
     const rounded = Math.round(clamped * 10) / 10;
 
-    // 1. CSS custom properties (architects, jewellery, renovation, wedding, automotive)
+    // 1. CSS custom properties (architects, jewellery, renovation, wedding, automotive, dental, interior, real-estate)
     container.style.setProperty('--slider-pos', rounded + '%');
     container.style.setProperty('--clip-pos', rounded + '%');
 
-    // 2. Range input (architects, jewellery, automotive)
+    // 2. Range input (architects, jewellery, automotive, renovation, wedding)
     const range = container.querySelector('input[type="range"]') || document.getElementById('sliderRange');
     if (range) {
       range.value = Math.round(rounded);
     }
 
-    // 3. Before/After overlay layers across all templates
-    const beforeWrap =
-      container.querySelector('#beforeImageBox, #beforeImage, #eduBeforeWrap, #execBeforeWrap, #gymBeforeWrap, .before-image, .before-layer, .slider-before-wrap');
-    const afterWrap =
-      container.querySelector('#afterLayer, #afterImage, .after-layer');
-    const clipImg =
-      container.querySelector('#sliderBeforeImg');
+    // 3. Explicit overlay / clip layers across all template families
+    const clipImg = container.querySelector('#sliderBeforeImg');
+    const beforeBox = container.querySelector('#beforeImageBox, #beforeImage, #eduBeforeWrap, #execBeforeWrap, #gymBeforeWrap, .slider-before-wrap');
+    const afterClipImg = container.querySelector('#afterImage');
 
     if (clipImg) {
       clipImg.style.clipPath = `polygon(0 0, ${rounded}% 0, ${rounded}% 100%, 0 100%)`;
       clipImg.style.webkitClipPath = `polygon(0 0, ${rounded}% 0, ${rounded}% 100%, 0 100%)`;
-    } else if (beforeWrap && !container.style.getPropertyValue('--slider-pos').trim() && (document.getElementById('beforeImageBox') || document.getElementById('eduBeforeWrap') || document.getElementById('execBeforeWrap') || document.getElementById('gymBeforeWrap') || document.getElementById('beforeImage'))) {
-      beforeWrap.style.width = rounded + '%';
     }
-
-    if (afterWrap && afterWrap.id === 'afterImage') {
-      afterWrap.style.clipPath = `polygon(${rounded}% 0%, 100% 0%, 100% 100%, ${rounded}% 100%)`;
-      afterWrap.style.webkitClipPath = `polygon(${rounded}% 0%, 100% 0%, 100% 100%, ${rounded}% 100%)`;
+    if (beforeBox) {
+      beforeBox.style.width = rounded + '%';
+    }
+    // In astrology.html & law-firm.html, #afterImage is the clipped top layer (no #beforeImage exists)
+    if (afterClipImg && !beforeBox) {
+      afterClipImg.style.clipPath = `polygon(${rounded}% 0%, 100% 0%, 100% 100%, ${rounded}% 100%)`;
+      afterClipImg.style.webkitClipPath = `polygon(${rounded}% 0%, 100% 0%, 100% 100%, ${rounded}% 100%)`;
     }
 
     // 4. Divider line & handle knob
@@ -78,7 +80,6 @@
     const container = findSliderContainer();
     if (!container) return;
 
-    // Ensure touch scrolling doesn't break horizontal drag
     container.style.touchAction = 'pan-y';
     container.style.cursor = 'ew-resize';
 
@@ -103,7 +104,6 @@
       applySliderPercent(container, pct);
     }
 
-    // Unified Pointer/Mouse/Touch Drag Support
     container.addEventListener('mousedown', (e) => {
       if (e.target.closest('button.uh-auto-toggle-btn')) return;
       isDragging = true;
@@ -154,7 +154,6 @@
     container.addEventListener('mouseenter', () => { isAutoPaused = true; });
     container.addEventListener('mouseleave', () => { if (!manualPaused && !isDragging) isAutoPaused = false; });
 
-    // Inject subtle Sri-Ayyanar-style Auto Sweep control button below the slider
     const parentTarget = container.parentElement || container;
     if (!document.getElementById('uhAutoSweepBtn') && parentTarget) {
       const wrap = document.createElement('div');
@@ -174,7 +173,6 @@
       container.insertAdjacentElement('afterend', wrap);
     }
 
-    // Smooth continuous sine-wave auto-sweep (20% <-> 80%)
     setInterval(() => {
       if (isAutoPaused || manualPaused || isDragging) return;
       phase += 0.035;
