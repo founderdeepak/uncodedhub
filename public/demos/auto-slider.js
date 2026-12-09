@@ -1,6 +1,7 @@
 /* ==========================================================================
-   UNCODED HUB — UNIVERSAL BEFORE/AFTER SLIDER & AUTO-MOVER ENGINE
-   Matches the Sri Ayyanar Sirpakalai auto-sweep + zero-conflict drag UX.
+   UNCODED HUB — UNIVERSAL BEFORE/AFTER SLIDER & AUTO-MOVER ENGINE (NO-SQUISH)
+   Uses full-width 100% overlay + CSS clip-path wipe (identical to Sri Ayyanar)
+   so both Before & After images stay locked pixel-for-pixel with zero squishing.
    ========================================================================== */
 (function () {
   if (window.__UNCODED_AUTO_SLIDER_INIT__) return;
@@ -39,37 +40,50 @@
   function applySliderPercent(container, pct) {
     const clamped = Math.max(2, Math.min(98, pct));
     const rounded = Math.round(clamped * 10) / 10;
+    const rightInset = Math.round((100 - rounded) * 10) / 10;
 
     // 1. CSS custom properties (architects, jewellery, renovation, wedding, automotive, dental, interior, real-estate)
     container.style.setProperty('--slider-pos', rounded + '%');
     container.style.setProperty('--clip-pos', rounded + '%');
 
-    // 2. Range input (architects, jewellery, automotive, renovation, wedding)
+    // 2. Range input if present
     const range = container.querySelector('input[type="range"]') || document.getElementById('sliderRange');
     if (range) {
       range.value = Math.round(rounded);
     }
 
-    // 3. Explicit overlay / clip layers across all template families
+    // 3. No-squish clip-path overlays
     const clipImg = container.querySelector('#sliderBeforeImg');
-    const beforeBox = container.querySelector('#beforeImageBox, #beforeImage, #eduBeforeWrap, #execBeforeWrap, #gymBeforeWrap, .slider-before-wrap');
+    const beforeBox = container.querySelector('#comparisonOverlay, .comparison-overlay, #beforeImageBox, #eduBeforeWrap, #execBeforeWrap, #gymBeforeWrap, .slider-before-wrap, .uh-ba-before');
     const afterClipImg = container.querySelector('#afterImage');
 
     if (clipImg) {
-      clipImg.style.clipPath = `polygon(0 0, ${rounded}% 0, ${rounded}% 100%, 0 100%)`;
-      clipImg.style.webkitClipPath = `polygon(0 0, ${rounded}% 0, ${rounded}% 100%, 0 100%)`;
+      clipImg.style.width = '100%';
+      clipImg.style.clipPath = `inset(0 ${rightInset}% 0 0)`;
+      clipImg.style.webkitClipPath = `inset(0 ${rightInset}% 0 0)`;
     }
+
     if (beforeBox) {
-      beforeBox.style.width = rounded + '%';
+      // Lock wrapper to 100% container width so inner <img> never compresses/squishes!
+      beforeBox.style.width = '100%';
+      beforeBox.style.clipPath = `inset(0 ${rightInset}% 0 0)`;
+      beforeBox.style.webkitClipPath = `inset(0 ${rightInset}% 0 0)`;
+      const innerImg = beforeBox.querySelector('img');
+      if (innerImg) {
+        innerImg.style.width = '100%';
+        innerImg.style.maxWidth = 'none';
+      }
     }
-    // In astrology.html & law-firm.html, #afterImage is the clipped top layer (no #beforeImage exists)
+
+    // In astrology.html & law-firm.html, #afterImage is the top clipped layer (no beforeBox)
     if (afterClipImg && !beforeBox) {
-      afterClipImg.style.clipPath = `polygon(${rounded}% 0%, 100% 0%, 100% 100%, ${rounded}% 100%)`;
-      afterClipImg.style.webkitClipPath = `polygon(${rounded}% 0%, 100% 0%, 100% 100%, ${rounded}% 100%)`;
+      afterClipImg.style.width = '100%';
+      afterClipImg.style.clipPath = `inset(0 0 0 ${rounded}%)`;
+      afterClipImg.style.webkitClipPath = `inset(0 0 0 ${rounded}%)`;
     }
 
     // 4. Divider line & handle knob
-    const handle = container.querySelector('#sliderHandle, #eduHandle, #execHandle, #gymHandle, .slider-handle, .slider-handle-button, .slider-curtain-handle');
+    const handle = container.querySelector('#sliderHandle, #eduHandle, #execHandle, #gymHandle, .slider-handle, .slider-handle-button, .slider-curtain-handle, .uh-ba-handle');
     if (handle) handle.style.left = rounded + '%';
 
     const divider = container.querySelector('#dividerLine, #sliderLine, .slider-divider-line');
@@ -82,6 +96,9 @@
 
     container.style.touchAction = 'pan-y';
     container.style.cursor = 'ew-resize';
+
+    // Initialize cleanly at 50% with no-squish clip-path
+    applySliderPercent(container, 50);
 
     let isDragging = false;
     let isAutoPaused = false;
