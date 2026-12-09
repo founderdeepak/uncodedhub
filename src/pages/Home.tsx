@@ -1,10 +1,9 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Reveal, Shell } from '../components/primitives';
 import { LeadMagnetForm } from '../components/ui/LeadMagnetForm';
 import {
-  IconGauge,
   IconTimer,
   IconQuill,
   IconBolt,
@@ -50,6 +49,62 @@ const FEATURED_DEMO_IDS = [
   'real-estate',
 ];
 
+const HERO_SHOWCASE_BUILDS = [
+  {
+    id: 'architects',
+    label: 'Architecture',
+    title: 'Atelier Vastu · Architectural Practice',
+    metric: '0.7s LCP · Live Scope & Budget Estimator',
+    img: '/demos/assets/demo-23-architects/01_Hero_Showcase.png',
+    url: '/demos/architects.html',
+  },
+  {
+    id: 'interior-design',
+    label: 'Interior Studio',
+    title: 'Kaveri Atelier · Luxury Interiors',
+    metric: '0.8s LCP · Before/After Room Slider',
+    img: '/demos/assets/demo-01-interior/01_Hero_Showcase.png',
+    url: '/demos/interior-design.html',
+  },
+  {
+    id: 'dental-clinic',
+    label: 'Dental Clinic',
+    title: 'Aurelia Dental · Implant & Smile Studio',
+    metric: '0.7s LCP · 1-Click Chair Booking Flow',
+    img: '/demos/assets/demo-03-dental-clinic/01_Hero_Showcase.png',
+    url: '/demos/dental-clinic.html',
+  },
+  {
+    id: 'real-estate',
+    label: 'Luxury Estates',
+    title: 'Veritas Estates · High-Ticket Advisory',
+    metric: '0.8s LCP · Interactive Diligence Showcase',
+    img: '/demos/assets/demo-02-real-estate/01_Hero_Showcase.png',
+    url: '/demos/real-estate.html',
+  },
+];
+
+const HERO_BA_SETS = [
+  {
+    id: 'interior',
+    label: 'Interior Design Studio',
+    beforeLabel: 'Before · Generic Template Look',
+    afterLabel: 'After · Uncoded Hub Bespoke Build',
+    beforeImg: '/demos/assets/demo-01-interior/07_Before_Raw.png',
+    afterImg: '/demos/assets/demo-01-interior/08_After_Finished.png',
+    demoUrl: '/demos/interior-design.html',
+  },
+  {
+    id: 'bakery',
+    label: 'Artisanal Brand Showcase',
+    beforeLabel: 'Before · Plain Mass-Market Visuals',
+    afterLabel: 'After · High-Trust Editorial Craft',
+    beforeImg: '/demos/assets/demo-40-bakeries/07_Before_Raw.png',
+    afterImg: '/demos/assets/demo-40-bakeries/08_After_Finished.png',
+    demoUrl: '/demos/bakeries-patisseries.html',
+  },
+];
+
 const HOMEPAGE_FAQS = [
   {
     q: 'What does Uncoded Hub build?',
@@ -87,6 +142,44 @@ const HOMEPAGE_FAQS = [
 
 export default function Home({ onBook }: HomeProps) {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [heroBuildIdx, setHeroBuildIdx] = useState(0);
+  const [heroAutoPaused, setHeroAutoPaused] = useState(false);
+  const [baSetIdx, setBaSetIdx] = useState(0);
+  const [baPos, setBaPos] = useState(50);
+  const [baPaused, setBaPaused] = useState(false);
+  const baBoxRef = useRef<HTMLDivElement | null>(null);
+  const baDraggingRef = useRef(false);
+
+  useEffect(() => {
+    if (heroAutoPaused) return;
+    const t = setInterval(() => {
+      setHeroBuildIdx((prev) => (prev + 1) % HERO_SHOWCASE_BUILDS.length);
+    }, 4500);
+    return () => clearInterval(t);
+  }, [heroAutoPaused]);
+
+  useEffect(() => {
+    if (baPaused) return;
+    let phase = 0;
+    const t = setInterval(() => {
+      if (baDraggingRef.current) return;
+      phase += 0.04;
+      setBaPos(Math.round((50 + 28 * Math.sin(phase)) * 10) / 10);
+    }, 35);
+    return () => clearInterval(t);
+  }, [baPaused]);
+
+  const updateBaFromClientX = (clientX: number) => {
+    const el = baBoxRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (!rect.width) return;
+    const pct = Math.max(4, Math.min(96, ((clientX - rect.left) / rect.width) * 100));
+    setBaPos(Math.round(pct * 10) / 10);
+  };
+
+  const activeHeroBuild = HERO_SHOWCASE_BUILDS[heroBuildIdx];
+  const activeBaSet = HERO_BA_SETS[baSetIdx];
 
   const handleBooking = () => {
     if (onBook) {
@@ -238,101 +331,85 @@ export default function Home({ onBook }: HomeProps) {
                 </div>
               </div>
 
-              {/* Right Column: Grounded Specimen Card (Rule 7: matched radius, Rule 9: no glow shadows, Rule 12: no glassmorphism) */}
+              {/* Right Column: Interactive Live Demo Showcase Browser */}
               <div className="lg:col-span-6">
-                <div className="relative bg-paper-raised border border-rule-strong rounded-[24px] overflow-hidden shadow-sm">
-                  {/* Browser chrome top bar: matched inner radius */}
-                  <div className="bg-ink px-4 py-2.5 flex items-center justify-between border-b border-white/10">
-                    <div className="flex items-center gap-1.5" aria-hidden="true">
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/20" />
+                <div
+                  className="relative bg-[#0E1116] border border-white/15 rounded-[24px] overflow-hidden shadow-xl"
+                  onMouseEnter={() => setHeroAutoPaused(true)}
+                  onMouseLeave={() => setHeroAutoPaused(false)}
+                >
+                  {/* Browser chrome top bar with interactive niche tabs */}
+                  <div className="bg-[#090B0E] px-4 py-3 flex items-center justify-between gap-2 border-b border-white/10">
+                    <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
                     </div>
-                    <div className="flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
-                      <span className="font-mono text-[11px] text-white/80">
-                        Client Specimen · Verified 7-Day Sprint Build
-                      </span>
+                    <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                      {HERO_SHOWCASE_BUILDS.map((b, idx) => (
+                        <button
+                          key={b.id}
+                          type="button"
+                          onClick={() => { setHeroBuildIdx(idx); setHeroAutoPaused(true); }}
+                          className={`px-2.5 py-1 rounded-md font-mono text-[11px] whitespace-nowrap transition-colors cursor-pointer ${
+                            idx === heroBuildIdx
+                              ? 'bg-emerald-500 text-[#090B0E] font-semibold'
+                              : 'text-white/70 hover:text-white hover:bg-white/10'
+                          }`}
+                        >
+                          {b.label}
+                        </button>
+                      ))}
                     </div>
-                    <span className="text-[10px] font-mono text-signal-bright font-semibold">VERIFIED</span>
                   </div>
 
-                  {/* Visual Media with Solid Grounded Metric Cards */}
-                  <div className="relative aspect-[16/11] overflow-hidden bg-paper">
-                    <picture>
-                      <source media="(max-width: 767px)" srcSet="/hero-section-mobile.webp" />
-                      <img
-                        src="/hero-section.webp"
-                        alt="Business owner reviewing his high-converting custom website delivered by Uncoded Hub"
-                        width={1200}
-                        height={800}
-                        loading="eager"
-                        fetchPriority="high"
-                        decoding="async"
-                        className="w-full h-full object-cover object-[70%_25%]"
-                      />
-                    </picture>
-
-                    {/* Gradient scrim for legibility */}
+                  {/* Live Showcase Visual */}
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[#141820]">
+                    <img
+                      src={activeHeroBuild.img}
+                      alt={activeHeroBuild.title}
+                      width={1200}
+                      height={750}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="w-full h-full object-cover transition-opacity duration-300"
+                    />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/20 to-transparent pointer-events-none"
+                      className="absolute inset-0 bg-gradient-to-t from-[#090B0E]/90 via-[#090B0E]/15 to-transparent pointer-events-none"
                     />
 
-                    {/* Floating Solid Gauge Card (Rule 1: solid stroke, Rule 12: solid dark bg) */}
-                    <div className="absolute top-4 right-4 bg-[#12141a] border border-white/15 p-3.5 rounded-xl text-paper shadow-md max-w-[200px]">
-                      <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-white/10">
-                        <span className="text-[10px] font-semibold text-white/80">Lighthouse Score</span>
-                        <span className="text-[10px] font-semibold text-emerald-400 font-mono">99 / 100</span>
-                      </div>
-                      <div className="relative w-full h-11 flex items-center justify-center">
-                        <svg className="w-24 h-12 overflow-visible" viewBox="0 0 100 50">
-                          <path
-                            d="M 10 50 A 40 40 0 0 1 90 50"
-                            fill="none"
-                            stroke="rgba(255,255,255,0.15)"
-                            strokeWidth="8"
-                            strokeLinecap="round"
-                          />
-                          <path
-                            d="M 10 50 A 40 40 0 0 1 88 45"
-                            fill="none"
-                            stroke="#10b981"
-                            strokeWidth="8"
-                            strokeLinecap="round"
-                          />
-                        </svg>
-                        <div className="absolute bottom-0 text-center">
-                          <span className="text-xs font-mono font-medium text-white">Pre-Sold Standard</span>
-                        </div>
-                      </div>
-                      <p className="text-[9px] text-white/70 text-center mt-1">Verified on 4G cellular networks</p>
+                    {/* Top-right speed badge */}
+                    <div className="absolute top-3.5 right-3.5 bg-[#090B0E]/90 border border-white/15 px-3 py-1.5 rounded-full flex items-center gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                      <span className="text-[11px] font-mono text-white font-medium">99/100 Lighthouse</span>
                     </div>
 
-                    {/* Floating Bottom Metric Bar */}
-                    <div className="absolute bottom-4 left-4 right-4 bg-paper border border-rule-strong p-3 rounded-xl shadow-md flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <span className="w-8 h-8 rounded-lg bg-signal/10 text-signal flex items-center justify-center shrink-0">
-                          <IconGauge className="w-4 h-4" />
-                        </span>
-                        <div>
-                          <p className="text-xs font-semibold text-ink leading-tight">Lighthouse 99 · 0.8s Load Speed</p>
-                          <p className="text-[11px] text-muted">Zero bloatware · Handcrafted React &amp; Vite</p>
-                        </div>
+                    {/* Bottom Interactive Bar with Direct Live Demo Link */}
+                    <div className="absolute bottom-3.5 left-3.5 right-3.5 bg-[#12151C]/95 border border-white/15 p-3.5 rounded-xl flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-xs sm:text-sm font-semibold text-white truncate">{activeHeroBuild.title}</p>
+                        <p className="text-[11px] font-mono text-emerald-400 truncate">{activeHeroBuild.metric}</p>
                       </div>
-                      <span className="text-[10px] bg-ink text-paper px-2.5 py-1 rounded-md font-mono font-medium">
-                        0.8s FCP
-                      </span>
+                      <a
+                        href={activeHeroBuild.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="shrink-0 bg-white text-[#090B0E] hover:bg-emerald-400 transition-colors px-3 py-1.5 rounded-lg text-xs font-semibold font-mono whitespace-nowrap"
+                      >
+                        Open Live Build &nearr;
+                      </a>
                     </div>
                   </div>
 
-                  {/* Bottom editorial info strip */}
-                  <div className="px-5 py-3 bg-paper border-t border-rule flex items-center justify-between text-xs">
-                    <span className="text-muted flex items-center gap-1.5">
-                      <IconTimer className="w-3.5 h-3.5 text-signal" />
-                      <span>7 working days sprint</span>
+                  {/* Bottom editorial sprint strip */}
+                  <div className="px-5 py-3 bg-[#0E1116] border-t border-white/10 flex items-center justify-between text-xs text-white/75">
+                    <span className="flex items-center gap-1.5">
+                      <IconTimer className="w-3.5 h-3.5 text-emerald-400" />
+                      <span>7 working days sprint · Zero templates</span>
                     </span>
-                    <span className="font-mono text-signal font-semibold">On time or 100% free</span>
+                    <span className="font-mono text-emerald-400 font-semibold">On time or 100% free</span>
                   </div>
                 </div>
               </div>
@@ -357,6 +434,109 @@ export default function Home({ onBook }: HomeProps) {
                 <p className="text-xs text-muted leading-relaxed font-sans [text-wrap:pretty]">
                   Deepak codes the system; Geetha directs design and messaging. Zero junior delegates or outsourced middlemen.
                 </p>
+              </div>
+            </div>
+          </Reveal>
+        </Shell>
+      </section>
+
+      {/* ── 01B. Interactive Before / After Proof Showcase (Zero-Squish Wipe) ── */}
+      <section className="py-16 sm:py-24 bg-[#0D1014] text-paper border-b border-white/10">
+        <Shell>
+          <Reveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+              <div className="max-w-2xl">
+                <div className="text-xs font-mono text-emerald-400 mb-2">Interactive Studio Proof</div>
+                <h2 className="font-display text-3xl sm:text-4xl text-white font-normal tracking-tight [text-wrap:balance]">
+                  See the visual &amp; conversion difference in 3 seconds.
+                </h2>
+              </div>
+              <div className="flex items-center gap-2 flex-wrap">
+                {HERO_BA_SETS.map((set, idx) => (
+                  <button
+                    key={set.id}
+                    type="button"
+                    onClick={() => setBaSetIdx(idx)}
+                    className={`px-3.5 py-2 rounded-full text-xs font-mono transition-colors cursor-pointer ${
+                      idx === baSetIdx
+                        ? 'bg-emerald-500 text-[#090B0E] font-semibold'
+                        : 'bg-white/10 text-white/80 hover:bg-white/20'
+                    }`}
+                  >
+                    {set.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div
+              ref={baBoxRef}
+              onMouseEnter={() => setBaPaused(true)}
+              onMouseLeave={() => { baDraggingRef.current = false; setBaPaused(false); }}
+              onMouseDown={(e) => { baDraggingRef.current = true; setBaPaused(true); updateBaFromClientX(e.clientX); }}
+              onMouseMove={(e) => { if (baDraggingRef.current) updateBaFromClientX(e.clientX); }}
+              onMouseUp={() => { baDraggingRef.current = false; }}
+              onTouchStart={(e) => { baDraggingRef.current = true; setBaPaused(true); if (e.touches[0]) updateBaFromClientX(e.touches[0].clientX); }}
+              onTouchMove={(e) => { if (baDraggingRef.current && e.touches[0]) updateBaFromClientX(e.touches[0].clientX); }}
+              onTouchEnd={() => { baDraggingRef.current = false; }}
+              className="relative w-full aspect-[16/9] max-h-[540px] rounded-2xl overflow-hidden border border-white/15 cursor-ew-resize select-none shadow-2xl bg-[#141820]"
+            >
+              <img
+                src={activeBaSet.afterImg}
+                alt={activeBaSet.afterLabel}
+                loading="lazy"
+                className="w-full h-full object-cover pointer-events-none"
+              />
+              <div
+                style={{ clipPath: `inset(0 ${100 - baPos}% 0 0)` }}
+                className="absolute inset-0 w-full h-full pointer-events-none"
+              >
+                <img
+                  src={activeBaSet.beforeImg}
+                  alt={activeBaSet.beforeLabel}
+                  loading="lazy"
+                  className="w-full h-full object-cover pointer-events-none"
+                />
+              </div>
+              <div
+                style={{ left: `${baPos}%` }}
+                className="absolute top-0 bottom-0 w-[2px] bg-white -translate-x-1/2 pointer-events-none shadow-[0_0_14px_rgba(0,0,0,0.6)]"
+              >
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white text-[#090B0E] font-bold flex items-center justify-center shadow-lg text-sm">
+                  &harr;
+                </div>
+              </div>
+              <span className="absolute bottom-4 left-4 bg-[#090B0E]/85 text-white text-xs font-mono px-3 py-1.5 rounded-full border border-white/15 pointer-events-none">
+                {activeBaSet.beforeLabel}
+              </span>
+              <span className="absolute bottom-4 right-4 bg-emerald-500 text-[#090B0E] text-xs font-mono font-semibold px-3 py-1.5 rounded-full pointer-events-none">
+                {activeBaSet.afterLabel}
+              </span>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+              <button
+                type="button"
+                onClick={() => setBaPaused((p) => !p)}
+                className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-mono cursor-pointer transition-colors"
+              >
+                {baPaused ? '▶ Watch Auto Sweep' : '⏸ Pause Auto Sweep'}
+              </button>
+              <div className="flex items-center gap-4">
+                <a
+                  href={activeBaSet.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-mono text-emerald-400 hover:underline"
+                >
+                  Open This Live Demo &nearr;
+                </a>
+                <Link
+                  to="/portfolio/"
+                  className="px-4 py-2 rounded-full bg-white text-[#090B0E] hover:bg-emerald-400 transition-colors text-xs font-mono font-semibold"
+                >
+                  Explore 50+ Live Demos &rarr;
+                </Link>
               </div>
             </div>
           </Reveal>
