@@ -50,6 +50,14 @@ const FEATURED_DEMO_IDS = [
 
 const HERO_SHOWCASE_BUILDS = [
   {
+    id: 'flagship',
+    label: 'Flagship Studio',
+    title: 'Bespoke Web Architecture · Desktop + Mobile',
+    metric: '0.7s LCP · Sub-Second Responsive Craft',
+    img: '/showcase/hero-studio-display.webp',
+    url: '/portfolio/',
+  },
+  {
     id: 'architects',
     label: 'Architecture',
     title: 'Atelier Vastu · Architectural Practice',
@@ -85,22 +93,13 @@ const HERO_SHOWCASE_BUILDS = [
 
 const HERO_BA_SETS = [
   {
-    id: 'interior',
-    label: 'Interior Design Studio',
-    beforeLabel: 'Before · Generic Template Look',
-    afterLabel: 'After · Uncoded Hub Bespoke Build',
-    beforeImg: '/demos/assets/demo-01-interior/07_Before_Raw.png',
-    afterImg: '/demos/assets/demo-01-interior/08_After_Finished.png',
-    demoUrl: '/demos/interior-design.html',
-  },
-  {
-    id: 'bakery',
-    label: 'Artisanal Brand Showcase',
-    beforeLabel: 'Before · Plain Mass-Market Visuals',
-    afterLabel: 'After · High-Trust Editorial Craft',
-    beforeImg: '/demos/assets/demo-40-bakeries/07_Before_Raw.png',
-    afterImg: '/demos/assets/demo-40-bakeries/08_After_Finished.png',
-    demoUrl: '/demos/bakeries-patisseries.html',
+    id: 'web-redesign',
+    label: 'Website Transformation',
+    beforeLabel: 'Before · Slow 4.8s Generic Template',
+    afterLabel: 'After · 0.7s Uncoded Hub Flagship',
+    beforeImg: '/showcase/website-before.webp',
+    afterImg: '/showcase/website-after.webp',
+    demoUrl: '/portfolio/',
   },
 ];
 
@@ -461,36 +460,24 @@ export default function Home({ onBook }: HomeProps) {
               onTouchEnd={() => { baDraggingRef.current = false; }}
               className="relative w-full aspect-[16/9] max-h-[540px] rounded-2xl overflow-hidden border border-white/15 cursor-ew-resize select-none shadow-2xl bg-[#141820]"
             >
-              {/* After: Clean Uncoded Hub Website UI */}
+              {/* After: Uncoded Hub Custom Flagship Website on Identical Monitor */}
               <img
-                src={activeHeroBuild.img}
-                alt={`After: ${activeHeroBuild.title}`}
+                src={activeBaSet.afterImg}
+                alt={activeBaSet.afterLabel}
                 loading="lazy"
-                className="w-full h-full object-cover object-top pointer-events-none"
+                className="w-full h-full object-cover pointer-events-none"
               />
-              {/* Before: Dated Cluttered Template UI Comparison */}
+              {/* Before: Cluttered 4.8s Generic Website on Identical Monitor */}
               <div
                 style={{ clipPath: `inset(0 ${100 - baPos}% 0 0)` }}
-                className="absolute inset-0 w-full h-full pointer-events-none bg-[#E5E7EB] text-[#1F2937] flex flex-col"
+                className="absolute inset-0 w-full h-full pointer-events-none"
               >
-                <div className="bg-[#1D4ED8] text-white px-4 py-2 text-[11px] font-sans flex items-center justify-between">
-                  <span className="font-bold">GENERIC BUSINESS TEMPLATE v2.1</span>
-                  <span>Home | Services | Gallery | About | Contact | Blog</span>
-                </div>
-                <div className="flex-1 p-6 sm:p-10 grid grid-cols-12 gap-4 items-center bg-[#F3F4F6]">
-                  <div className="col-span-12 sm:col-span-7 space-y-3">
-                    <div className="inline-block bg-yellow-300 text-black text-[10px] font-bold px-2 py-0.5">WELCOME TO OUR COMPANY WEBSITE</div>
-                    <div className="text-xl sm:text-3xl font-serif font-bold text-[#111827] leading-tight">We Provide Quality Services Since 2012. Call Us Today!</div>
-                    <div className="text-xs sm:text-sm text-[#4B5563]">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Click below to fill out our contact form or email info@company.com.</div>
-                    <div className="flex gap-2 pt-1">
-                      <span className="bg-[#2563EB] text-white text-xs px-3 py-1.5 rounded-sm font-bold">SUBMIT ENQUIRY</span>
-                      <span className="bg-[#D1D5DB] text-[#374151] text-xs px-3 py-1.5 rounded-sm">Read More...</span>
-                    </div>
-                  </div>
-                  <div className="hidden sm:flex col-span-5 h-48 bg-[#D1D5DB] border-2 border-dashed border-[#9CA3AF] items-center justify-center text-xs text-[#6B7280] font-mono text-center p-4">
-                    [ Stock Image 1.2 MB — Slow 4.8s Load ]
-                  </div>
-                </div>
+                <img
+                  src={activeBaSet.beforeImg}
+                  alt={activeBaSet.beforeLabel}
+                  loading="lazy"
+                  className="w-full h-full object-cover pointer-events-none"
+                />
               </div>
               <div
                 style={{ left: `${baPos}%` }}
@@ -501,10 +488,10 @@ export default function Home({ onBook }: HomeProps) {
                 </div>
               </div>
               <span className="absolute bottom-4 left-4 bg-[#090B0E]/85 text-white text-xs font-mono px-3 py-1.5 rounded-full border border-white/15 pointer-events-none">
-                Before · Generic Template (4.8s Load)
+                {activeBaSet.beforeLabel}
               </span>
               <span className="absolute bottom-4 right-4 bg-emerald-500 text-[#090B0E] text-xs font-mono font-semibold px-3 py-1.5 rounded-full pointer-events-none">
-                After · {activeHeroBuild.title}
+                {activeBaSet.afterLabel}
               </span>
             </div>
 
