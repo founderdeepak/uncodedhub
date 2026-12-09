@@ -398,7 +398,7 @@ export default function Home({ onBook }: HomeProps) {
                         rel="noopener noreferrer"
                         className="shrink-0 bg-white text-[#090B0E] hover:bg-emerald-400 transition-colors px-3 py-1.5 rounded-lg text-xs font-semibold font-mono whitespace-nowrap"
                       >
-                        Open Live Build &nearr;
+                        Open Live Build ↗
                       </a>
                     </div>
                   </div>
@@ -529,7 +529,7 @@ export default function Home({ onBook }: HomeProps) {
                   rel="noopener noreferrer"
                   className="text-xs font-mono text-emerald-400 hover:underline"
                 >
-                  Open This Live Demo &nearr;
+                  Open This Live Demo ↗
                 </a>
                 <Link
                   to="/portfolio/"
