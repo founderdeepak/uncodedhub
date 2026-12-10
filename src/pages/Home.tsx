@@ -42,9 +42,7 @@ interface HomeProps {
 const FEATURED_DEMO_IDS = [
   'interior-design',
   'dental-clinic',
-  'gym-fitness-club',
-  'financial-advisors',
-  'caterers',
+  'architects',
   'real-estate',
 ];
 
@@ -363,6 +361,97 @@ export default function Home({ onBook }: HomeProps) {
         </Shell>
       </section>
 
+      {/* ── 02. Selected Work (2x2 Swiss Editorial Portfolio Grid) ─────── */}
+      <section id="demos" className="py-20 sm:py-28 bg-paper border-b border-rule">
+        <Shell>
+          <Reveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+              <div className="max-w-2xl">
+                <div className="text-xs font-mono text-signal uppercase tracking-wider mb-2">
+                  Selected Work · Live Concepts
+                </div>
+                <h2 className="font-display text-3xl sm:text-5xl text-ink font-normal tracking-tight [text-wrap:balance]">
+                  Good design speaks for itself.
+                </h2>
+                <p className="text-muted text-sm sm:text-base mt-3 leading-relaxed [text-wrap:pretty]">
+                  Four flagship industry concepts built to show our design, speed, and booking architecture
+                  before you spend a rupee. Sample concepts, never mislabeled as commissioned client work.
+                </p>
+              </div>
+
+              <Link
+                to="/portfolio/"
+                className="btn-primary !py-3 !px-6 text-xs rounded-full shrink-0 inline-flex items-center gap-2 self-start md:self-auto"
+              >
+                <span>Explore All 50 Live Concepts</span>
+                <span>→</span>
+              </Link>
+            </div>
+          </Reveal>
+
+          {/* 2x2 Swiss Editorial Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 mb-12">
+            {featuredDemos.map((demo) => {
+              const thumbnail =
+                demo.themes?.[0]?.image || '/demos/thumbnails/interior-design-theme1.webp';
+              return (
+                <Reveal key={demo.id}>
+                  <article className="group flex flex-col">
+                    <a
+                      href={demo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block relative aspect-[16/10] rounded-xl overflow-hidden bg-paper-sunken border border-rule group-hover:border-ink/35 transition-colors mb-5"
+                    >
+                      <img
+                        src={thumbnail}
+                        alt={demo.client}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                      />
+                    </a>
+
+                    <div className="flex items-center justify-between gap-3 mb-2">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-signal">
+                        {demo.sector} · Live Concept
+                      </span>
+                      <span className="text-[11px] font-mono text-muted">
+                        {demo.conversionEngine}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-2xl text-ink font-normal tracking-tight mb-2">
+                      <a
+                        href={demo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-signal transition-colors"
+                      >
+                        {demo.client}
+                      </a>
+                    </h3>
+
+                    <p className="text-sm text-muted leading-relaxed line-clamp-2 mb-4 [text-wrap:pretty]">
+                      {demo.summary}
+                    </p>
+
+                    <a
+                      href={demo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono font-medium text-ink hover:text-signal transition-colors self-start"
+                    >
+                      <span>View live concept</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </article>
+                </Reveal>
+              );
+            })}
+          </div>
+        </Shell>
+      </section>
+
       {/* ── 02. The Customer Problem (Grounded Solid Obsidian Surface) ── */}
       {/* Rule 9: No glow orbs. Rule 17: Pure solid ink surface. Rule 12: No glassmorphism. Rule 5: No headline badge. */}
       <section className="py-24 sm:py-32 bg-ink text-paper relative border-b border-white/10">
@@ -628,98 +717,6 @@ export default function Home({ onBook }: HomeProps) {
                 </div>
               </div>
             </Reveal>
-          </div>
-        </Shell>
-      </section>
-
-      {/* ── 05. Featured Demos (6 Diverse Examples + Link to 50) ─────── */}
-      <section id="demos" className="py-20 sm:py-28 bg-paper border-b border-rule">
-        <Shell>
-          <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-              <div className="max-w-2xl">
-                <div className="text-xs font-mono text-signal mb-2">Live Specimens</div>
-                <h2 className="font-display text-3xl sm:text-5xl text-ink font-normal tracking-tight [text-wrap:balance]">
-                  Don&apos;t just imagine your new website. See it.
-                </h2>
-                <p className="text-muted text-sm sm:text-base mt-3 leading-relaxed [text-wrap:pretty]">
-                  We&apos;ve created 50 live website demos for different industries. Explore the
-                  design, test the features, and see how your website could be built around your
-                  business. Every demo is a sample concept, not a claim of completed client work.
-                </p>
-              </div>
-
-              <Link
-                to="/portfolio/"
-                className="btn-primary !py-3.5 !px-6 text-xs rounded-full shrink-0 shadow-xs inline-flex items-center gap-2 self-start md:self-auto"
-              >
-                <span>Explore All 50 Demos</span>
-                <span>→</span>
-              </Link>
-            </div>
-          </Reveal>
-
-          {/* 6 Curated Demos Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-            {featuredDemos.map((demo) => {
-              const thumbnail =
-                demo.themes?.[0]?.image || '/demos/thumbnails/interior-design-theme1.webp';
-              return (
-                <Reveal key={demo.id}>
-                  <div className="group h-full rounded-2xl bg-paper-sunken border border-rule hover:border-ink/30 transition-all flex flex-col justify-between overflow-hidden shadow-xs">
-                    <div>
-                      {/* Image Preview */}
-                      <div className="relative aspect-[16/10] overflow-hidden bg-ink/5 border-b border-rule">
-                        <img
-                          src={thumbnail}
-                          alt={demo.client}
-                          loading="lazy"
-                          className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
-                        />
-                        <div className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-ink text-paper text-[10px] font-mono uppercase tracking-wider">
-                          {demo.sector}
-                        </div>
-                      </div>
-
-                      {/* Content */}
-                      <div className="p-6">
-                        <h3 className="font-display text-xl text-ink font-medium mb-2">
-                          {demo.client}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-muted leading-relaxed line-clamp-2 mb-4 [text-wrap:pretty]">
-                          {demo.summary}
-                        </p>
-                        <div className="text-[11px] font-mono text-ink-soft bg-paper px-3 py-1.5 rounded-md border border-rule inline-block mb-2">
-                          {demo.conversionEngine}
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Action */}
-                    <div className="p-6 pt-0">
-                      <a
-                        href={demo.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-between w-full p-3 rounded-lg bg-ink text-paper hover:bg-signal transition-colors text-xs font-mono font-medium shadow-xs"
-                      >
-                        <span>Open Live Demo</span>
-                        <span>↗</span>
-                      </a>
-                    </div>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-
-          <div className="text-center">
-            <Link
-              to="/portfolio/"
-              className="inline-flex items-center gap-2 text-xs font-mono text-signal hover:underline"
-            >
-              <span>View all 50 industry demos across Medical, Legal, Architecture &amp; More →</span>
-            </Link>
           </div>
         </Shell>
       </section>
