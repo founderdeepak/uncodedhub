@@ -60,31 +60,36 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Inter", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
 
-  /* ── Ground & ink (Editorial Raspberry Swiss Studio System) ──── */
-  --color-paper: #F9F6F3;
-  --color-paper-raised: #FFFFFF;
-  --color-paper-sunk: #E9E5DF;
-  --color-paper-sunken: #E9E5DF;
-  --color-blush: #F4DCE5;
-  --color-ink: #242024;
-  --color-ink-soft: #3D373B;
-  --color-muted: #62565A;
-  --color-rule: #E9E5DF;
-  --color-rule-strong: #D6D0C8;
+  /* ── Ground & ink ────────────────────────────────────────────────
+     Warm paper, warm near-black. Nothing here is pure #FFF or #000 —
+     pure values are the fastest way to look machine-made. */
+  --color-paper: #f5f3ef;
+  --color-paper-raised: #fbfaf8;
+  --color-paper-sunk: #edeae4;
+  --color-ink: #14130f;
+  --color-ink-soft: #38352e;
+  --color-muted: #5f5b53;
+  --color-rule: #ddd8ce;
+  --color-rule-strong: #c4bdb0;
 
-  /* ── Reversed (kept for dark UI chrome / footer accents) ────── */
-  --color-ink-raised: #2E292E;
-  --color-on-ink: #F9F6F3;
-  --color-on-ink-muted: #D5CDD1;
-  --color-rule-on-ink: #3D373B;
+  /* ── Reversed (for full-bleed ink sections) ──────────────────── */
+  --color-ink-raised: #1e1c17;
+  --color-on-ink: #f5f3ef;
+  --color-on-ink-muted: #b8b3a8;
+  --color-rule-on-ink: #302d26;
 
-  /* ── Signal (Editorial Raspberry Palette) ─────────────────────
-     Brand Raspberry #A71950, Deep Raspberry #8F1747, Rose #D65B83,
-     Blush #F4DCE5. Clears WCAG AA 4.5:1+ on #F9F6F3 and #FFFFFF. */
-  --color-signal: #A71950;
-  --color-signal-deep: #8F1747;
-  --color-signal-bright: #D65B83;
-  --color-signal-wash: #F4DCE5;
+  /* ── Signal ──────────────────────────────────────────────────────
+     Raspberry, per the brand's chosen swatch (#E30B58). Tuned to #C7074B
+     so small 11px text (.label eyebrows like "THE PROCESS", "THE GUARANTEE",
+     "STANDARDS") clears the 4.5:1 WCAG AA floor on BOTH the standard
+     paper ground (#F5F3EF -> 5.33:1) and the darker sunk ground
+     (#EDEAE4 -> 4.91:1). Visually indistinguishable from the brand hue,
+     ensuring the site's stated AA guarantee is strictly met everywhere.
+     signal-bright is a lighter tint for the same hue on ink
+     backgrounds (6.4:1 there). */
+  --color-signal: #c7074b;
+  --color-signal-bright: #ff5c96;
+  --color-signal-wash: #fbe8ef;
 
   /* ── Fluid type scale ────────────────────────────────────────────
      One ladder, roughly 1.4–1.6× between steps, used everywhere. The
@@ -251,13 +256,13 @@ body {
 }
 
 .btn-primary {
-  background: var(--color-signal);
-  color: #FFFFFF;
-  border-color: var(--color-signal);
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
 }
 .btn-primary:hover:not(:disabled) {
-  background: var(--color-signal-deep);
-  border-color: var(--color-signal-deep);
+  background: var(--color-signal);
+  border-color: var(--color-signal);
 }
 
 .btn-ghost {
@@ -774,13 +779,13 @@ body {
   line-height: 1.2;
   padding: 0.625rem 0.625rem 0.625rem 1.75rem;
   border-radius: 9999px;
-  background: linear-gradient(180deg, var(--color-signal) 0%, var(--color-signal-deep) 100%);
-  color: #FFFFFF;
-  border: 1px solid var(--color-signal-deep);
+  background: linear-gradient(180deg, #d80953 0%, var(--color-signal) 100%);
+  color: var(--color-paper);
+  border: 1px solid #9e043a;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 0 0 4px rgba(167, 25, 80, 0.14),
-    0 14px 32px -6px rgba(143, 23, 71, 0.36);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 0 4px rgba(199, 7, 75, 0.14),
+    0 14px 32px -6px rgba(199, 7, 75, 0.42);
   cursor: pointer;
   transition:
     background 0.28s var(--ease-out-quint),
@@ -791,17 +796,17 @@ body {
 
 @media (hover: hover) {
   .btn-hero-cta:hover {
-    background: linear-gradient(180deg, var(--color-signal-deep) 0%, #6e1036 100%);
-    border-color: #6e1036;
+    background: linear-gradient(180deg, #1d1d1b 0%, var(--color-ink) 100%);
+    border-color: var(--color-ink);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      0 0 0 5px rgba(167, 25, 80, 0.22),
-      0 18px 38px -6px rgba(36, 32, 36, 0.28);
+      0 0 0 5px rgba(199, 7, 75, 0.22),
+      0 18px 38px -6px rgba(17, 17, 16, 0.36);
     transform: translateY(-2px);
   }
   .btn-hero-cta:hover .btn-hero-cta-badge {
-    background: #FFFFFF;
-    color: var(--color-signal-deep);
+    background: var(--color-signal);
+    color: var(--color-paper);
     transform: translateX(2px);
   }
 }
@@ -937,63 +942,6 @@ body {
   .melius-pos-p2 { width: 125px; height: 185px; }
   .melius-pos-p3 { width: 145px; height: 235px; }
   .melius-pos-p4 { width: 175px; height: 290px; }
-}
-
-/* ═══════════════════════════════════════════════════════════════════
-   EDITORIAL RASPBERRY — LIGHT-FIRST SECTION SYSTEM
-   Per BRAND_BOOK.md: Keep Charcoal (#242024) primarily for typography
-   rather than large dark backgrounds across all pages & blogs.
-   ═══════════════════════════════════════════════════════════════════ */
-main section.bg-ink,
-main section[class*="bg-[#0E0C0A]"] {
-  background-color: var(--color-paper-sunk) !important;
-  color: var(--color-ink) !important;
-  border-color: var(--color-rule-strong) !important;
-}
-
-main section.bg-ink h1,
-main section.bg-ink h2,
-main section.bg-ink h3,
-main section.bg-ink h4,
-main section.bg-ink .text-paper,
-main section[class*="bg-[#0E0C0A]"] h1,
-main section[class*="bg-[#0E0C0A]"] h2,
-main section[class*="bg-[#0E0C0A]"] h3,
-main section[class*="bg-[#0E0C0A]"] h4,
-main section[class*="bg-[#0E0C0A]"] .text-paper {
-  color: var(--color-ink) !important;
-}
-
-main section.bg-ink .text-on-ink-muted,
-main section.bg-ink [class*="text-white/"],
-main section[class*="bg-[#0E0C0A]"] .text-on-ink-muted,
-main section[class*="bg-[#0E0C0A]"] [class*="text-white/"] {
-  color: var(--color-muted) !important;
-}
-
-main section.bg-ink .text-signal-bright,
-main section[class*="bg-[#0E0C0A]"] .text-signal-bright {
-  color: var(--color-signal) !important;
-}
-
-main section.bg-ink [class*="bg-[#14161c]"],
-main section.bg-ink [class*="bg-white/"],
-main section[class*="bg-[#0E0C0A]"] [class*="bg-[#14161c]"],
-main section[class*="bg-[#0E0C0A]"] [class*="bg-white/"] {
-  background-color: var(--color-paper-raised) !important;
-  border-color: var(--color-rule-strong) !important;
-}
-
-main section.bg-ink [class*="border-white/"],
-main section[class*="bg-[#0E0C0A]"] [class*="border-white/"] {
-  border-color: var(--color-rule-strong) !important;
-}
-
-main section.bg-ink .btn-primary,
-main section.bg-ink .btn-hero-cta,
-main section[class*="bg-[#0E0C0A]"] .btn-primary,
-main section[class*="bg-[#0E0C0A]"] .btn-hero-cta {
-  color: #FFFFFF !important;
 }
 
 /* Defer layout and paint of below-the-fold light sections until scrolled near */

@@ -443,23 +443,24 @@ export default function Home({ onBook }: HomeProps) {
         </Shell>
       </section>
 
-      {/* ── 02. The Customer Problem (Editorial Soft Grey + White Cards) ── */}
-      <section className="py-24 sm:py-32 bg-paper-sunk text-ink relative border-b border-rule">
+      {/* ── 02. The Customer Problem (Grounded Solid Obsidian Surface) ── */}
+      {/* Rule 9: No glow orbs. Rule 17: Pure solid ink surface. Rule 12: No glassmorphism. Rule 5: No headline badge. */}
+      <section className="py-24 sm:py-32 bg-ink text-paper relative border-b border-white/10">
         <Shell>
           <Reveal>
             <div className="max-w-3xl mb-14">
-              <div className="text-xs font-mono text-signal font-medium mb-3">Why We Built Uncoded Hub</div>
-              <h2 className="font-display text-3xl sm:text-5xl text-ink font-normal tracking-tight mb-6 [text-wrap:balance]">
+              <div className="text-xs font-mono text-signal-bright mb-3">Why We Built Uncoded Hub</div>
+              <h2 className="font-display text-3xl sm:text-5xl text-paper font-normal tracking-tight mb-6 [text-wrap:balance]">
                 Getting a good website shouldn&apos;t be this difficult.
               </h2>
-              <div className="text-base sm:text-lg text-muted leading-relaxed space-y-4 font-normal [text-wrap:pretty]">
+              <div className="text-base sm:text-lg text-white/80 leading-relaxed space-y-4 font-normal [text-wrap:pretty]">
                 <p>
                   You&apos;ve probably heard the stories. Projects that take months. Prices that
                   keep changing. People who sell you the project but disappear when the actual work
                   begins.
                 </p>
                 <p>
-                  <strong className="text-signal font-medium">That&apos;s not how we work.</strong> You
+                  <strong className="text-signal-bright font-medium">That&apos;s not how we work.</strong> You
                   speak directly with the people building your website. Deepak handles the
                   engineering. Geetha handles the design. Your scope and price are agreed before work
                   begins. Your website belongs to you.
@@ -472,68 +473,68 @@ export default function Home({ onBook }: HomeProps) {
             </div>
           </Reveal>
 
-          {/* Rule 10: Clean neutral hairline borders on crisp White cards */}
+          {/* Rule 10: Clean neutral hairline borders. Rule 11: Varied layout cards */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Reveal delay={0.05}>
-              <div className="p-7 rounded-2xl bg-paper-raised border border-rule hover:border-rule-strong transition-colors flex flex-col justify-between h-full">
+              <div className="p-7 rounded-2xl bg-[#14161c] border border-white/10 hover:border-white/20 transition-colors flex flex-col justify-between h-full">
                 <div>
-                  <span className="text-xs font-mono text-signal block mb-2 font-medium">
+                  <span className="text-xs font-mono text-signal-bright block mb-2 font-medium">
                     01 · Direct Contact
                   </span>
-                  <h3 className="font-display text-xl text-ink font-medium mb-3">
+                  <h3 className="font-display text-xl text-paper font-medium mb-3">
                     Direct Founder Accountability
                   </h3>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed [text-wrap:pretty]">
+                  <p className="text-xs sm:text-sm text-white/70 leading-relaxed [text-wrap:pretty]">
                     You never deal with account executives or junior middlemen. You collaborate
                     directly with the two senior specialists who write every line of code and design
                     every screen.
                   </p>
                 </div>
-                <div className="pt-5 mt-6 border-t border-rule text-xs font-mono text-ink flex items-center gap-2">
-                  <span className="text-signal">✓</span>
+                <div className="pt-5 mt-6 border-t border-white/10 text-xs font-mono text-white/90 flex items-center gap-2">
+                  <span className="text-signal-bright">✓</span>
                   <span>Direct Slack &amp; Loom check-ins</span>
                 </div>
               </div>
             </Reveal>
 
             <Reveal delay={0.1}>
-              <div className="p-7 rounded-2xl bg-paper-raised border border-rule hover:border-rule-strong transition-colors flex flex-col justify-between h-full">
+              <div className="p-7 rounded-2xl bg-[#14161c] border border-white/10 hover:border-white/20 transition-colors flex flex-col justify-between h-full">
                 <div>
-                  <span className="text-xs font-mono text-signal block mb-2 font-medium">
+                  <span className="text-xs font-mono text-signal-bright block mb-2 font-medium">
                     02 · Fixed Schedule
                   </span>
-                  <h3 className="font-display text-xl text-ink font-medium mb-3">
+                  <h3 className="font-display text-xl text-paper font-medium mb-3">
                     Fixed 7-Day Sprint Protocol
                   </h3>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed [text-wrap:pretty]">
+                  <p className="text-xs sm:text-sm text-white/70 leading-relaxed [text-wrap:pretty]">
                     Instead of dragging your project across 4 months of status calls, we agree on a
                     tight, fixed scope and deliver your complete website in seven working days.
                   </p>
                 </div>
-                <div className="pt-5 mt-6 border-t border-rule text-xs font-mono text-ink flex items-center gap-2">
-                  <span className="text-signal">✓</span>
+                <div className="pt-5 mt-6 border-t border-white/10 text-xs font-mono text-white/90 flex items-center gap-2">
+                  <span className="text-signal-bright">✓</span>
                   <span>On time or 100% free guarantee</span>
                 </div>
               </div>
             </Reveal>
 
             <Reveal delay={0.15}>
-              <div className="p-7 rounded-2xl bg-paper-raised border border-rule hover:border-rule-strong transition-colors flex flex-col justify-between h-full">
+              <div className="p-7 rounded-2xl bg-[#14161c] border border-white/10 hover:border-white/20 transition-colors flex flex-col justify-between h-full">
                 <div>
-                  <span className="text-xs font-mono text-signal block mb-2 font-medium">
+                  <span className="text-xs font-mono text-signal-bright block mb-2 font-medium">
                     03 · Zero Lock-In
                   </span>
-                  <h3 className="font-display text-xl text-ink font-medium mb-3">
+                  <h3 className="font-display text-xl text-paper font-medium mb-3">
                     100% Client Ownership
                   </h3>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed [text-wrap:pretty]">
+                  <p className="text-xs sm:text-sm text-white/70 leading-relaxed [text-wrap:pretty]">
                     We don&apos;t hold your digital assets hostage. You receive your complete clean
                     GitHub repository, domain credentials, and design files with zero monthly maintenance
                     traps.
                   </p>
                 </div>
-                <div className="pt-5 mt-6 border-t border-rule text-xs font-mono text-ink flex items-center gap-2">
-                  <span className="text-signal">✓</span>
+                <div className="pt-5 mt-6 border-t border-white/10 text-xs font-mono text-white/90 flex items-center gap-2">
+                  <span className="text-signal-bright">✓</span>
                   <span>Full source code &amp; IP transfer</span>
                 </div>
               </div>
@@ -901,18 +902,19 @@ export default function Home({ onBook }: HomeProps) {
         </Shell>
       </section>
 
-      {/* ── 12. Final Closing Call-to-Action (Editorial Blush Surface) ── */}
-      <section className="py-24 sm:py-32 bg-blush text-ink text-center relative border-t border-rule">
+      {/* ── 12. Final Closing Call-to-Action (Solid Obsidian Surface) ──── */}
+      {/* Rule 9: No glow orbs. Rule 17: Pure solid ink surface. Rule 12: No glassmorphism. Rule 5: No badge. */}
+      <section className="py-24 sm:py-32 bg-ink text-paper text-center relative border-t border-white/10">
         <Shell width="narrow">
           <Reveal>
             <div className="max-w-2xl mx-auto relative z-10">
-              <div className="text-xs font-mono text-signal font-medium mb-3">Get Started</div>
+              <div className="text-xs font-mono text-signal-bright mb-3">Get Started</div>
 
-              <h2 className="font-display text-3xl sm:text-5xl text-ink font-normal tracking-tight leading-tight mb-6 [text-wrap:balance]">
+              <h2 className="font-display text-3xl sm:text-5xl text-paper font-normal tracking-tight leading-tight mb-6 [text-wrap:balance]">
                 Ready for a website that works harder for your business?
               </h2>
 
-              <p className="text-muted text-sm sm:text-base leading-relaxed mb-10 [text-wrap:pretty]">
+              <p className="text-white/80 text-sm sm:text-base leading-relaxed mb-10 [text-wrap:pretty]">
                 Let&apos;s talk about your business, what your customers need, and what your website
                 should help you achieve. You&apos;ll leave with a clear idea of the right approach,
                 the price, and the next steps — even if we&apos;re not the right fit.
@@ -925,7 +927,7 @@ export default function Home({ onBook }: HomeProps) {
                   className="btn-hero-cta group cursor-pointer"
                 >
                   <span className="flex items-center gap-2.5">
-                    <span className="w-2 h-2 rounded-full bg-white/90" aria-hidden="true" />
+                    <span className="w-2 h-2 rounded-full bg-paper/90" aria-hidden="true" />
                     <span>Book Your Free 20-Minute Call</span>
                   </span>
                   <span className="btn-hero-cta-badge" aria-hidden="true">
@@ -937,21 +939,21 @@ export default function Home({ onBook }: HomeProps) {
                   href="https://wa.me/918660819023?text=Hi%20Deepak%20and%20Geetha,%20I'd%20like%20to%20discuss%20a%20website%20for%20my%20business."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-8 py-4 rounded-full border border-rule-strong hover:border-signal text-ink font-mono text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-2 bg-paper-raised"
+                  className="px-8 py-4 rounded-full border border-white/20 hover:border-white/40 text-paper font-mono text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-2 bg-[#181c24]"
                 >
                   <span>WhatsApp Co-Founders Directly</span>
                   <span>↗</span>
                 </a>
               </div>
 
-              <p className="text-xs font-mono text-muted mb-8">
+              <p className="text-xs font-mono text-white/70 mb-8">
                 Prefer to explain your project in writing?{' '}
-                <Link to="/contact/" className="text-signal underline font-medium">
+                <Link to="/contact/" className="text-signal-bright underline">
                   Send us a project brief →
                 </Link>
               </p>
 
-              <div className="pt-6 border-t border-ink/10 flex flex-col items-center justify-center gap-2">
+              <div className="pt-6 border-t border-white/10 flex flex-col items-center justify-center gap-2">
                 <div className="flex items-center -space-x-2">
                   <img
                     src="/deepak.webp"
@@ -968,7 +970,7 @@ export default function Home({ onBook }: HomeProps) {
                     height={40}
                   />
                 </div>
-                <div className="text-xs font-mono text-muted">
+                <div className="text-xs font-mono text-white/70">
                   Deepak &amp; Geetha · Bengaluru, India · Working worldwide
                 </div>
               </div>
