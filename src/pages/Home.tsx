@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Reveal, Shell } from '../components/primitives';
@@ -51,70 +51,58 @@ const FEATURED_DEMO_IDS = [
 const HERO_TUNNEL_CARDS = [
   {
     posClass: 'melius-pos-m4',
-    title: 'Atelier Vastu · Architecture',
+    title: 'Architecture Studios',
     img: '/demos/assets/demo-23-architects/01_Hero_Showcase.webp',
     url: '/demos/architects.html',
   },
   {
     posClass: 'melius-pos-m3',
-    title: 'Kaveri Atelier · Interiors',
+    title: 'Interior Designers',
     img: '/demos/assets/demo-01-interior/01_Hero_Showcase.webp',
     url: '/demos/interior-design.html',
   },
   {
     posClass: 'melius-pos-m2',
-    title: 'Aurelia Dental · Smile Studio',
+    title: 'Dental & Implant Clinics',
     img: '/demos/assets/demo-03-dental-clinic/01_Hero_Showcase.webp',
     url: '/demos/dental-clinic.html',
   },
   {
     posClass: 'melius-pos-m1',
-    title: 'Veritas Estates · Luxury Advisory',
-    img: '/demos/assets/demo-02-real-estate/01_Hero_Showcase.webp',
-    url: '/demos/real-estate.html',
+    title: 'Specialist Doctors',
+    img: '/demos/assets/demo-17-doctor-specialist/01_Hero_Showcase.webp',
+    url: '/demos/doctor-specialist.html',
   },
   {
     posClass: 'melius-pos-0',
-    title: 'Uncoded Hub · Flagship Studio',
-    img: '/showcase/hero-studio-display.webp',
-    url: '/portfolio/',
+    title: 'Luxury Real Estate',
+    img: '/demos/assets/demo-02-real-estate/01_Hero_Showcase.webp',
+    url: '/demos/real-estate.html',
     eager: true,
   },
   {
     posClass: 'melius-pos-p1',
-    title: 'Apex Advisory · Executive Coaching',
+    title: 'Executive Coaching',
     img: '/demos/assets/demo-06-executive-coaching/01_Hero_Showcase.webp',
     url: '/demos/executive-coaching.html',
   },
   {
     posClass: 'melius-pos-p2',
-    title: 'Osteria · Fine Dining',
-    img: '/demos/assets/demo-18-restaurant/01_Hero_Showcase.webp',
-    url: '/demos/restaurant.html',
+    title: 'Law Firms & Legal',
+    img: '/demos/assets/demo-19-law-firm/01_Hero_Showcase.webp',
+    url: '/demos/law-firm.html',
   },
   {
     posClass: 'melius-pos-p3',
-    title: 'Nexus Growth · Performance Agency',
-    img: '/demos/assets/demo-25-marketing/01_Hero_Showcase.webp',
-    url: '/demos/marketing-agencies.html',
-  },
-  {
-    posClass: 'melius-pos-p4',
-    title: 'Zaveri & Co · Fine Jewellery',
+    title: 'Fine Jewellery & D2C',
     img: '/demos/assets/demo-36-jewellery/01_Hero_Showcase.webp',
     url: '/demos/jewellery-stores.html',
   },
-];
-
-const HERO_BA_SETS = [
   {
-    id: 'web-redesign',
-    label: 'Website Transformation',
-    beforeLabel: 'Before · Slow 4.8s Generic Template',
-    afterLabel: 'After · 0.7s Uncoded Hub Flagship',
-    beforeImg: '/showcase/website-before.webp',
-    afterImg: '/showcase/website-after.webp',
-    demoUrl: '/portfolio/',
+    posClass: 'melius-pos-p4',
+    title: 'Boutique Hotels & Resorts',
+    img: '/demos/assets/demo-24-hotels/01_Hero_Showcase.webp',
+    url: '/demos/hotels-resorts.html',
   },
 ];
 
@@ -156,33 +144,6 @@ const HOMEPAGE_FAQS = [
 export default function Home({ onBook }: HomeProps) {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [tunnelOffset, setTunnelOffset] = useState(0);
-  const [baSetIdx, setBaSetIdx] = useState(0);
-  const [baPos, setBaPos] = useState(50);
-  const [baPaused, setBaPaused] = useState(false);
-  const baBoxRef = useRef<HTMLDivElement | null>(null);
-  const baDraggingRef = useRef(false);
-
-  useEffect(() => {
-    if (baPaused) return;
-    let phase = 0;
-    const t = setInterval(() => {
-      if (baDraggingRef.current) return;
-      phase += 0.04;
-      setBaPos(Math.round((50 + 28 * Math.sin(phase)) * 10) / 10);
-    }, 35);
-    return () => clearInterval(t);
-  }, [baPaused]);
-
-  const updateBaFromClientX = (clientX: number) => {
-    const el = baBoxRef.current;
-    if (!el) return;
-    const rect = el.getBoundingClientRect();
-    if (!rect.width) return;
-    const pct = Math.max(4, Math.min(96, ((clientX - rect.left) / rect.width) * 100));
-    setBaPos(Math.round(pct * 10) / 10);
-  };
-
-  const activeBaSet = HERO_BA_SETS[baSetIdx];
 
   const handleBooking = () => {
     if (onBook) {
@@ -396,111 +357,6 @@ export default function Home({ onBook }: HomeProps) {
                 <p className="text-xs text-muted leading-relaxed font-sans [text-wrap:pretty]">
                   Deepak codes the system; Geetha directs design and messaging. Zero junior delegates or outsourced middlemen.
                 </p>
-              </div>
-            </div>
-          </Reveal>
-        </Shell>
-      </section>
-
-      {/* ── 01B. Interactive Before / After Proof Showcase (Zero-Squish Wipe) ── */}
-      <section className="py-16 sm:py-24 bg-[#0D1014] text-paper border-b border-white/10">
-        <Shell>
-          <Reveal>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-              <div className="max-w-2xl">
-                <div className="text-xs font-mono text-emerald-400 mb-2">Interactive Studio Proof</div>
-                <h2 className="font-display text-3xl sm:text-4xl text-white font-normal tracking-tight [text-wrap:balance]">
-                  See the visual &amp; conversion difference in 3 seconds.
-                </h2>
-              </div>
-              <div className="flex items-center gap-2 flex-wrap">
-                {HERO_BA_SETS.map((set, idx) => (
-                  <button
-                    key={set.id}
-                    type="button"
-                    onClick={() => setBaSetIdx(idx)}
-                    className={`px-3.5 py-2 rounded-full text-xs font-mono transition-colors cursor-pointer ${
-                      idx === baSetIdx
-                        ? 'bg-emerald-500 text-[#090B0E] font-semibold'
-                        : 'bg-white/10 text-white/80 hover:bg-white/20'
-                    }`}
-                  >
-                    {set.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div
-              ref={baBoxRef}
-              onMouseEnter={() => setBaPaused(true)}
-              onMouseLeave={() => { baDraggingRef.current = false; setBaPaused(false); }}
-              onMouseDown={(e) => { baDraggingRef.current = true; setBaPaused(true); updateBaFromClientX(e.clientX); }}
-              onMouseMove={(e) => { if (baDraggingRef.current) updateBaFromClientX(e.clientX); }}
-              onMouseUp={() => { baDraggingRef.current = false; }}
-              onTouchStart={(e) => { baDraggingRef.current = true; setBaPaused(true); if (e.touches[0]) updateBaFromClientX(e.touches[0].clientX); }}
-              onTouchMove={(e) => { if (baDraggingRef.current && e.touches[0]) updateBaFromClientX(e.touches[0].clientX); }}
-              onTouchEnd={() => { baDraggingRef.current = false; }}
-              className="relative w-full aspect-[16/9] max-h-[540px] rounded-2xl overflow-hidden border border-white/15 cursor-ew-resize select-none shadow-2xl bg-[#141820]"
-            >
-              {/* After: Uncoded Hub Custom Flagship Website on Identical Monitor */}
-              <img
-                src={activeBaSet.afterImg}
-                alt={activeBaSet.afterLabel}
-                loading="lazy"
-                className="w-full h-full object-cover pointer-events-none"
-              />
-              {/* Before: Cluttered 4.8s Generic Website on Identical Monitor */}
-              <div
-                style={{ clipPath: `inset(0 ${100 - baPos}% 0 0)` }}
-                className="absolute inset-0 w-full h-full pointer-events-none"
-              >
-                <img
-                  src={activeBaSet.beforeImg}
-                  alt={activeBaSet.beforeLabel}
-                  loading="lazy"
-                  className="w-full h-full object-cover pointer-events-none"
-                />
-              </div>
-              <div
-                style={{ left: `${baPos}%` }}
-                className="absolute top-0 bottom-0 w-[2px] bg-white -translate-x-1/2 pointer-events-none shadow-[0_0_14px_rgba(0,0,0,0.6)]"
-              >
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white text-[#090B0E] font-bold flex items-center justify-center shadow-lg text-sm">
-                  &harr;
-                </div>
-              </div>
-              <span className="absolute bottom-4 left-4 bg-[#090B0E]/85 text-white text-xs font-mono px-3 py-1.5 rounded-full border border-white/15 pointer-events-none">
-                {activeBaSet.beforeLabel}
-              </span>
-              <span className="absolute bottom-4 right-4 bg-emerald-500 text-[#090B0E] text-xs font-mono font-semibold px-3 py-1.5 rounded-full pointer-events-none">
-                {activeBaSet.afterLabel}
-              </span>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-              <button
-                type="button"
-                onClick={() => setBaPaused((p) => !p)}
-                className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-mono cursor-pointer transition-colors"
-              >
-                {baPaused ? '▶ Watch Auto Sweep' : '⏸ Pause Auto Sweep'}
-              </button>
-              <div className="flex items-center gap-4">
-                <a
-                  href={activeBaSet.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-mono text-emerald-400 hover:underline"
-                >
-                  Open This Live Demo ↗
-                </a>
-                <Link
-                  to="/portfolio/"
-                  className="px-4 py-2 rounded-full bg-white text-[#090B0E] hover:bg-emerald-400 transition-colors text-xs font-mono font-semibold"
-                >
-                  Explore 50+ Live Demos &rarr;
-                </Link>
               </div>
             </div>
           </Reveal>

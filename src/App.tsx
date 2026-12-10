@@ -262,21 +262,13 @@ export default function App() {
             {menuOpen ? 'Close' : 'Menu'}
           </button>
         </div>
-
-        {/* ── Top Announcement Banner — positioned explicitly below the navigation header ── */}
-        <div className="bg-ink text-paper text-[11px] sm:text-[12px] font-mono py-2 px-4 border-b border-white/10 text-center flex items-center justify-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-signal" aria-hidden="true" />
-          <span>Fixed scope · Fixed price · 7-working-day sprint · Clear terms</span>
-          <span className="text-white/40">·</span>
-          <span className="text-signal-bright font-medium">On time or your entire build is free</span>
-        </div>
       </header>
 
       {/* ── Mobile navigation ──────────────────────────────────── */}
       <div
         id="mobile-nav"
         aria-hidden={!menuOpen}
-        className={`mobile-nav ${menuOpen ? 'mobile-nav-open' : ''} fixed inset-0 z-[99] bg-paper md:hidden pt-[6.5rem] flex flex-col`}
+        className={`mobile-nav ${menuOpen ? 'mobile-nav-open' : ''} fixed inset-0 z-[99] bg-paper md:hidden pt-[5rem] flex flex-col`}
       >
         <nav aria-label="Mobile" className="flex-1 px-6 pt-6 flex flex-col overflow-y-auto">
           {NAV.map((item, i) => {
