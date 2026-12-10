@@ -3,7 +3,6 @@ import { Routes, Route, Link, NavLink, useNavigate, useLocation } from 'react-ro
 import { Logo } from './components/Logo';
 import SiteFooter from './components/SiteFooter';
 import { ScrollToTop } from './components/ui/ScrollToTop';
-import { hasBlogPosts } from './lib/blogNav';
 import Home from './pages/Home';
 
 const Services = lazy(() => import('./pages/Services'));
@@ -51,7 +50,6 @@ interface NavItem {
 
 const NAV: NavItem[] = [
   { label: 'Work', path: '/portfolio/' },
-  { label: 'Web Design', path: '/web-design/' },
   {
     label: 'Services',
     path: '/services/',
@@ -84,7 +82,6 @@ const NAV: NavItem[] = [
   },
   { label: 'Studio', path: '/about/' },
   { label: 'FAQ', path: '/faq/' },
-  ...(hasBlogPosts ? [{ label: 'Blogs', path: '/blog/' }] : []),
   { label: 'Contact', path: '/contact/' },
 ];
 

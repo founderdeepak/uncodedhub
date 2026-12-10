@@ -419,11 +419,11 @@ function SpecimenCard({
   return (
     <div
       id={`specimen-${project.id}`}
-      className="bg-paper-raised p-6 sm:p-8 border border-rule-strong hover:border-signal/50 card-lift flex flex-col justify-between rounded-[28px] group shadow-sm transition-all duration-300 relative"
+      className="bg-paper-raised p-6 sm:p-8 border border-rule-strong hover:border-signal/50 card-lift flex flex-col justify-between rounded-2xl group shadow-xs transition-all duration-300 relative"
     >
       <div>
         {/* Studio Window Chrome Header */}
-        <div className="relative mb-5 overflow-hidden border border-rule-strong rounded-[20px] bg-paper shadow-sm group-hover:border-signal/40 transition-colors">
+        <div className="relative mb-5 overflow-hidden border border-rule-strong rounded-xl bg-paper shadow-xs group-hover:border-signal/40 transition-colors">
           {/* Top Browser Bar */}
           <div className="flex items-center justify-between px-3.5 py-2.5 bg-ink text-paper text-[10px] font-mono border-b border-white/10 select-none">
             <div className="flex items-center gap-1.5">
@@ -446,7 +446,7 @@ function SpecimenCard({
             </div>
           </div>
 
-          {/* Signature Thumbnail */}
+          {/* Signature Thumbnail (Unobstructed) */}
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-ink">
             <img
               src={signatureTheme.image}
@@ -457,33 +457,6 @@ function SpecimenCard({
               decoding="async"
               className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
             />
-
-            {/* Bottom signature aesthetic identifier pill */}
-            <div className="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
-              <div className="bg-ink/90 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/15 text-[11px] text-paper flex items-center gap-2 shadow-md">
-                <span
-                  className="w-2 h-2 rounded-full shrink-0"
-                  style={{ backgroundColor: signatureTheme.accentHex }}
-                />
-                <span className="font-medium text-white truncate max-w-[120px] sm:max-w-none">
-                  {signatureTheme.name}
-                </span>
-                <span className="text-white/60 text-[10px] hidden sm:inline">
-                  ({signatureTheme.style})
-                </span>
-              </div>
-
-              <div className="bg-ink/90 backdrop-blur-sm px-2.5 py-1.5 rounded-full border border-white/15 flex items-center gap-1.5 shadow-md">
-                {signatureTheme.palette.map((color, cIdx) => (
-                  <span
-                    key={cIdx}
-                    className="w-2.5 h-2.5 rounded-full border border-white/30"
-                    style={{ backgroundColor: color }}
-                    title={color}
-                  />
-                ))}
-              </div>
-            </div>
 
             {/* Hover Action Overlay */}
             <div className="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity z-20 flex items-center justify-center gap-3">
@@ -510,7 +483,7 @@ function SpecimenCard({
         {/* Sector Tag & Client Title */}
         <div className="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
           <span className="card-tag font-mono text-[11px]">{project.sector}</span>
-          <span className="text-muted/60 font-mono text-xs">Specimen #{project.num}</span>
+          <span className="text-muted/70 font-mono text-[11px]">Live Concept · #{project.num}</span>
         </div>
 
         <h3 className="font-display text-2xl sm:text-3xl text-ink font-medium leading-snug">
