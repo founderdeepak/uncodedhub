@@ -830,6 +830,120 @@ body {
     transform 0.2s var(--ease-out-quint);
 }
 
+/* ═══════════════════════════════════════════════════════════════════
+   MELIUS-INSPIRED 3D PERSPECTIVE SHOWCASE TUNNEL
+   ═══════════════════════════════════════════════════════════════════ */
+.melius-tunnel-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 0.75rem 0;
+  perspective: 1100px;
+}
+
+.melius-tunnel-track {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out;
+}
+
+@media (min-width: 640px) {
+  .melius-tunnel-track {
+    gap: 0.65rem;
+  }
+}
+
+.melius-card {
+  position: relative;
+  flex-shrink: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #111318;
+  border: 1px solid rgba(17, 17, 16, 0.14);
+  box-shadow: 0 18px 40px -12px rgba(17, 17, 16, 0.28);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.35s var(--ease-out-quint),
+    box-shadow 0.35s var(--ease-out-quint),
+    filter 0.35s ease;
+  text-decoration: none;
+}
+
+.melius-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.melius-card-label {
+  position: absolute;
+  inset-x: 0;
+  bottom: 0;
+  padding: 0.45rem 0.55rem;
+  background: linear-gradient(to top, rgba(9, 11, 14, 0.92), rgba(9, 11, 14, 0));
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) {
+  .melius-card:hover {
+    z-index: 20 !important;
+    box-shadow: 0 26px 56px -12px rgba(17, 17, 16, 0.44);
+  }
+  .melius-card:hover .melius-card-label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stepped concave 3D tunnel geometry (outer tallest -> center focal strip) */
+.melius-pos-m4 { width: 74px;  height: 210px; transform: rotateY(54deg) scale(1.06); z-index: 9; }
+.melius-pos-m3 { width: 64px;  height: 168px; transform: rotateY(46deg); z-index: 8; }
+.melius-pos-m2 { width: 58px;  height: 132px; transform: rotateY(36deg); z-index: 7; }
+.melius-pos-m1 { width: 56px;  height: 104px; transform: rotateY(22deg); z-index: 6; }
+.melius-pos-0  { width: 158px; height: 92px;  transform: rotateY(0deg);  z-index: 10; border-radius: 8px; }
+.melius-pos-p1 { width: 56px;  height: 104px; transform: rotateY(-22deg); z-index: 6; }
+.melius-pos-p2 { width: 58px;  height: 132px; transform: rotateY(-36deg); z-index: 7; }
+.melius-pos-p3 { width: 64px;  height: 168px; transform: rotateY(-46deg); z-index: 8; }
+.melius-pos-p4 { width: 74px;  height: 210px; transform: rotateY(-54deg) scale(1.06); z-index: 9; }
+
+@media (min-width: 640px) {
+  .melius-pos-m4 { width: 145px; height: 310px; }
+  .melius-pos-m3 { width: 122px; height: 245px; }
+  .melius-pos-m2 { width: 106px; height: 190px; }
+  .melius-pos-m1 { width: 98px;  height: 148px; }
+  .melius-pos-0  { width: 270px; height: 128px; }
+  .melius-pos-p1 { width: 98px;  height: 148px; }
+  .melius-pos-p2 { width: 106px; height: 190px; }
+  .melius-pos-p3 { width: 122px; height: 245px; }
+  .melius-pos-p4 { width: 145px; height: 310px; }
+}
+
+@media (min-width: 1024px) {
+  .melius-pos-m4 { width: 175px; height: 290px; }
+  .melius-pos-m3 { width: 145px; height: 235px; }
+  .melius-pos-m2 { width: 125px; height: 185px; }
+  .melius-pos-m1 { width: 112px; height: 145px; }
+  .melius-pos-0  { width: 310px; height: 130px; }
+  .melius-pos-p1 { width: 112px; height: 145px; }
+  .melius-pos-p2 { width: 125px; height: 185px; }
+  .melius-pos-p3 { width: 145px; height: 235px; }
+  .melius-pos-p4 { width: 175px; height: 290px; }
+}
+
 /* Defer layout and paint of below-the-fold light sections until scrolled near */
 main > section:not(:first-child):not(.on-ink) {
   content-visibility: auto;

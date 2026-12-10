@@ -48,46 +48,61 @@ const FEATURED_DEMO_IDS = [
   'real-estate',
 ];
 
-const HERO_SHOWCASE_BUILDS = [
+const HERO_TUNNEL_CARDS = [
   {
-    id: 'flagship',
-    label: 'Flagship Studio',
-    title: 'Bespoke Web Architecture · Desktop + Mobile',
-    metric: '0.7s LCP · Sub-Second Responsive Craft',
-    img: '/showcase/hero-studio-display.webp',
-    url: '/portfolio/',
-  },
-  {
-    id: 'architects',
-    label: 'Architecture',
-    title: 'Atelier Vastu · Architectural Practice',
-    metric: '0.7s LCP · Live Scope & Budget Estimator',
-    img: '/showcase/architects-hero.png',
+    posClass: 'melius-pos-m4',
+    title: 'Atelier Vastu · Architecture',
+    img: '/demos/assets/demo-23-architects/01_Hero_Showcase.webp',
     url: '/demos/architects.html',
   },
   {
-    id: 'interior-design',
-    label: 'Interior Studio',
-    title: 'Kaveri Atelier · Luxury Interiors',
-    metric: '0.8s LCP · Before/After Room Slider',
-    img: '/showcase/interior-hero.png',
+    posClass: 'melius-pos-m3',
+    title: 'Kaveri Atelier · Interiors',
+    img: '/demos/assets/demo-01-interior/01_Hero_Showcase.webp',
     url: '/demos/interior-design.html',
   },
   {
-    id: 'dental-clinic',
-    label: 'Dental Clinic',
-    title: 'Aurelia Dental · Implant & Smile Studio',
-    metric: '0.7s LCP · 1-Click Chair Booking Flow',
-    img: '/showcase/dental-hero.png',
+    posClass: 'melius-pos-m2',
+    title: 'Aurelia Dental · Smile Studio',
+    img: '/demos/assets/demo-03-dental-clinic/01_Hero_Showcase.webp',
     url: '/demos/dental-clinic.html',
   },
   {
-    id: 'real-estate',
-    label: 'Luxury Estates',
-    title: 'Veritas Estates · High-Ticket Advisory',
-    metric: '0.8s LCP · Interactive Diligence Showcase',
-    img: '/showcase/realestate-hero.png',
+    posClass: 'melius-pos-m1',
+    title: 'Veritas Estates · Luxury Advisory',
+    img: '/demos/assets/demo-02-real-estate/01_Hero_Showcase.webp',
     url: '/demos/real-estate.html',
+  },
+  {
+    posClass: 'melius-pos-0',
+    title: 'Uncoded Hub · Flagship Studio',
+    img: '/showcase/hero-studio-display.webp',
+    url: '/portfolio/',
+    eager: true,
+  },
+  {
+    posClass: 'melius-pos-p1',
+    title: 'Apex Advisory · Executive Coaching',
+    img: '/demos/assets/demo-06-executive-coaching/01_Hero_Showcase.webp',
+    url: '/demos/executive-coaching.html',
+  },
+  {
+    posClass: 'melius-pos-p2',
+    title: 'Osteria · Fine Dining',
+    img: '/demos/assets/demo-18-restaurant/01_Hero_Showcase.webp',
+    url: '/demos/restaurant.html',
+  },
+  {
+    posClass: 'melius-pos-p3',
+    title: 'Nexus Growth · Performance Agency',
+    img: '/demos/assets/demo-25-marketing/01_Hero_Showcase.webp',
+    url: '/demos/marketing-agencies.html',
+  },
+  {
+    posClass: 'melius-pos-p4',
+    title: 'Zaveri & Co · Fine Jewellery',
+    img: '/demos/assets/demo-36-jewellery/01_Hero_Showcase.webp',
+    url: '/demos/jewellery-stores.html',
   },
 ];
 
@@ -140,21 +155,12 @@ const HOMEPAGE_FAQS = [
 
 export default function Home({ onBook }: HomeProps) {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
-  const [heroBuildIdx, setHeroBuildIdx] = useState(0);
-  const [heroAutoPaused, setHeroAutoPaused] = useState(false);
+  const [tunnelOffset, setTunnelOffset] = useState(0);
   const [baSetIdx, setBaSetIdx] = useState(0);
   const [baPos, setBaPos] = useState(50);
   const [baPaused, setBaPaused] = useState(false);
   const baBoxRef = useRef<HTMLDivElement | null>(null);
   const baDraggingRef = useRef(false);
-
-  useEffect(() => {
-    if (heroAutoPaused) return;
-    const t = setInterval(() => {
-      setHeroBuildIdx((prev) => (prev + 1) % HERO_SHOWCASE_BUILDS.length);
-    }, 4500);
-    return () => clearInterval(t);
-  }, [heroAutoPaused]);
 
   useEffect(() => {
     if (baPaused) return;
@@ -176,7 +182,6 @@ export default function Home({ onBook }: HomeProps) {
     setBaPos(Math.round(pct * 10) / 10);
   };
 
-  const activeHeroBuild = HERO_SHOWCASE_BUILDS[heroBuildIdx];
   const activeBaSet = HERO_BA_SETS[baSetIdx];
 
   const handleBooking = () => {
@@ -253,143 +258,121 @@ export default function Home({ onBook }: HomeProps) {
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </Helmet>
 
-      {/* ── 01. Hero Section ─────────────────────────────────────────── */}
-      <section id="hero" className="pt-12 sm:pt-18 pb-16 sm:pb-24 bg-paper relative overflow-hidden border-b border-rule">
+      {/* ── 01. Hero Section (Melius-Inspired 3D Perspective Showcase) ── */}
+      <section id="hero" className="pt-6 sm:pt-8 pb-14 sm:pb-20 bg-paper relative overflow-hidden border-b border-rule">
         <Shell>
           <Reveal>
-            <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
-              {/* Left Column: Heading, Subhead, Single Primary Booking CTA */}
-              <div className="lg:col-span-6 flex flex-col justify-center">
-                <div className="text-xs font-mono text-signal mb-4 flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-signal" aria-hidden="true" />
-                  <span>Direct founder sprint · 7 working days · Deepak &amp; Geetha</span>
-                </div>
-
-                {/* Rule 4: No italic serif word on the end. Rule 16: text-wrap balance */}
-                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-ink leading-[1.08] tracking-tight font-normal [text-wrap:balance]">
-                  Let your website sell before you do.
-                </h1>
-
-                {/* Rule 16: text-wrap pretty */}
-                <p className="text-lead text-muted max-w-lg mt-6 leading-relaxed [text-wrap:pretty]">
-                  You can&apos;t close clients who bounce before your page finishes loading. We build
-                  custom, high-conversion websites for ambitious businesses in seven working days.
-                  Work directly with founders Deepak and Geetha. On time, or your build is 100% free.
-                </p>
-
-                {/* Rule 6: Single decisive primary CTA button */}
-                <div className="mt-8 flex flex-col items-start gap-4">
-                  <button
-                    type="button"
-                    onClick={handleBooking}
-                    className="btn-hero-cta group cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <span className="w-2 h-2 rounded-full bg-paper/90" aria-hidden="true" />
-                      <span>Book Your Free 20-Min Call</span>
-                    </span>
-                    <span className="btn-hero-cta-badge" aria-hidden="true">
-                      →
-                    </span>
-                  </button>
-
-                  {/* Direct Founder Trust Indicators */}
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8125rem] text-muted">
-                    <span className="flex items-center gap-1.5">
-                      <svg className="w-3.5 h-3.5 text-signal shrink-0" viewBox="0 0 16 16" fill="currentColor">
-                        <path fillRule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clipRule="evenodd" />
-                      </svg>
-                      <span>Direct call with Deepak &amp; Geetha</span>
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <svg className="w-3.5 h-3.5 text-signal shrink-0" viewBox="0 0 16 16" fill="currentColor">
-                        <path fillRule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clipRule="evenodd" />
-                      </svg>
-                      <span>No sales pitch · Pure diagnosis</span>
-                    </span>
-                    <span className="flex items-center gap-1.5">
-                      <svg className="w-3.5 h-3.5 text-signal shrink-0" viewBox="0 0 16 16" fill="currentColor">
-                        <path fillRule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clipRule="evenodd" />
-                      </svg>
-                      <span>On time or 100% free</span>
-                    </span>
-                  </div>
-
-                  {/* Inspection Link */}
-                  <div className="pt-2">
-                    <a
-                      href="#demos"
-                      className="group inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-ink-soft hover:text-signal transition-colors py-1.5 px-3.5 rounded-full hover:bg-paper-raised border border-rule/60 hover:border-rule-strong"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-signal" aria-hidden="true" />
-                      <span>Prefer to inspect live builds first? Explore 50 live demos</span>
-                      <span className="group-hover:translate-y-0.5 transition-transform text-signal" aria-hidden="true">↓</span>
-                    </a>
-                  </div>
-                </div>
+            <div className="flex flex-col items-center text-center">
+              <div className="text-xs font-mono text-signal mb-2 flex items-center justify-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-signal" aria-hidden="true" />
+                <span>Direct founder sprint · 7 working days · Deepak &amp; Geetha</span>
               </div>
 
-              {/* Right Column: Clean Full-Resolution Website UI Showcase */}
-              <div className="lg:col-span-6">
-                <div
-                  className="relative bg-[#0E1116] border border-white/15 rounded-[22px] overflow-hidden shadow-2xl"
-                  onMouseEnter={() => setHeroAutoPaused(true)}
-                  onMouseLeave={() => setHeroAutoPaused(false)}
+              {/* Centered Editorial 2-Line Headline */}
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] text-ink leading-[1.06] tracking-tight font-normal max-w-3xl mx-auto [text-wrap:balance]">
+                Let your website
+                <br className="hidden sm:inline" /> sell before you do.
+              </h1>
+            </div>
+          </Reveal>
+        </Shell>
+
+        {/* Full-Bleed 3D Concave Perspective Gallery Tunnel */}
+        <div
+          className="melius-tunnel-wrap my-1 sm:my-2"
+          onMouseMove={(e) => {
+            const pct = (e.clientX / window.innerWidth - 0.5) * -28;
+            setTunnelOffset(Math.round(pct * 10) / 10);
+          }}
+          onMouseLeave={() => setTunnelOffset(0)}
+        >
+          <div
+            className="melius-tunnel-track"
+            style={{ transform: `translate3d(${tunnelOffset}px, 0, 0)` }}
+          >
+            {HERO_TUNNEL_CARDS.map((card) => {
+              const isExternalDemo = card.url.startsWith('/demos/');
+              return (
+                <a
+                  key={card.title}
+                  href={card.url}
+                  target={isExternalDemo ? '_blank' : undefined}
+                  rel={isExternalDemo ? 'noopener noreferrer' : undefined}
+                  className={`melius-card ${card.posClass}`}
+                  aria-label={`Open ${card.title}`}
                 >
-                  {/* Clean Browser Chrome Bar */}
-                  <div className="bg-[#090B0E] px-4 py-2.5 flex items-center justify-between gap-2 border-b border-white/10">
-                    <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                      <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                    </div>
-                    <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
-                      {HERO_SHOWCASE_BUILDS.map((b, idx) => (
-                        <button
-                          key={b.id}
-                          type="button"
-                          onClick={() => { setHeroBuildIdx(idx); setHeroAutoPaused(true); }}
-                          className={`px-2.5 py-1 rounded-md font-mono text-[11px] whitespace-nowrap transition-colors cursor-pointer ${
-                            idx === heroBuildIdx
-                              ? 'bg-emerald-500 text-[#090B0E] font-semibold'
-                              : 'text-white/70 hover:text-white hover:bg-white/10'
-                          }`}
-                        >
-                          {b.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
+                  <img
+                    src={card.img}
+                    alt={card.title}
+                    loading="eager"
+                    fetchPriority={card.eager ? 'high' : 'auto'}
+                    decoding="async"
+                  />
+                  <span className="melius-card-label">{card.title} ↗</span>
+                </a>
+              );
+            })}
+          </div>
+        </div>
 
-                  {/* Unobstructed 16:9 Full Website Screenshot (Zero Overlapping Badges) */}
-                  <div className="relative aspect-[16/9] overflow-hidden bg-[#141820]">
-                    <img
-                      src={activeHeroBuild.img}
-                      alt={activeHeroBuild.title}
-                      width={1280}
-                      height={720}
-                      loading="eager"
-                      fetchPriority="high"
-                      decoding="async"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
+        <Shell>
+          <Reveal>
+            <div className="flex flex-col items-center text-center">
+              {/* Rule 16: text-wrap pretty */}
+              <p className="text-lead text-muted max-w-xl mx-auto leading-relaxed [text-wrap:pretty]">
+                You can&apos;t close clients who bounce before your page finishes loading. We build
+                custom, high-conversion websites for ambitious businesses in seven working days.
+                Work directly with founders Deepak and Geetha. On time, or your build is 100% free.
+              </p>
 
-                  {/* Clean Info & Live Link Footer Bar */}
-                  <div className="px-4 py-3 bg-[#0E1116] border-t border-white/10 flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="text-xs sm:text-sm font-semibold text-white truncate">{activeHeroBuild.title}</p>
-                      <p className="text-[11px] font-mono text-emerald-400 truncate">{activeHeroBuild.metric}</p>
-                    </div>
-                    <a
-                      href={activeHeroBuild.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="shrink-0 bg-emerald-500 text-[#090B0E] hover:bg-white transition-colors px-3 py-1.5 rounded-lg text-xs font-semibold font-mono whitespace-nowrap"
-                    >
-                      Open Live Site ↗
-                    </a>
-                  </div>
+              {/* Rule 6: Single decisive primary CTA button */}
+              <div className="mt-5 flex flex-col items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={handleBooking}
+                  className="btn-hero-cta group cursor-pointer"
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span className="w-2 h-2 rounded-full bg-paper/90" aria-hidden="true" />
+                    <span>Book Your Free 20-Min Call</span>
+                  </span>
+                  <span className="btn-hero-cta-badge" aria-hidden="true">
+                    →
+                  </span>
+                </button>
+
+                {/* Direct Founder Trust Indicators */}
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[0.8125rem] text-muted">
+                  <span className="flex items-center gap-1.5">
+                    <svg className="w-3.5 h-3.5 text-signal shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                      <path fillRule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clipRule="evenodd" />
+                    </svg>
+                    <span>Direct call with Deepak &amp; Geetha</span>
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <svg className="w-3.5 h-3.5 text-signal shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                      <path fillRule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clipRule="evenodd" />
+                    </svg>
+                    <span>No sales pitch · Pure diagnosis</span>
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <svg className="w-3.5 h-3.5 text-signal shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                      <path fillRule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clipRule="evenodd" />
+                    </svg>
+                    <span>On time or 100% free</span>
+                  </span>
+                </div>
+
+                {/* Inspection Link */}
+                <div className="pt-1">
+                  <a
+                    href="#demos"
+                    className="group inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-ink-soft hover:text-signal transition-colors py-1.5 px-3.5 rounded-full hover:bg-paper-raised border border-rule/60 hover:border-rule-strong"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-signal" aria-hidden="true" />
+                    <span>Prefer to inspect live builds first? Explore 50 live demos</span>
+                    <span className="group-hover:translate-y-0.5 transition-transform text-signal" aria-hidden="true">↓</span>
+                  </a>
                 </div>
               </div>
             </div>
