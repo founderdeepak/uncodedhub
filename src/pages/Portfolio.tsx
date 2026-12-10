@@ -498,70 +498,32 @@ function SpecimenCard({
           </a>
         </h3>
 
-        <p className="text-muted leading-relaxed mt-3 text-xs sm:text-sm">
+        <p className="text-muted leading-relaxed mt-2 text-xs sm:text-sm line-clamp-2 [text-wrap:pretty]">
           {project.summary}
         </p>
-
-        {/* Value Proof & Conversion Architecture Box */}
-        <div className="mt-5 p-4 bg-paper rounded-[18px] border border-rule text-xs space-y-2.5">
-          <div className="flex items-center gap-2 text-ink font-mono font-medium">
-            <span>{project.result}</span>
-          </div>
-          <div className="text-muted text-[11px] leading-relaxed pt-2 border-t border-rule/60">
-            <strong className="text-ink-soft">Client Acquisition Engine:</strong>{' '}
-            {project.conversionEngine}
-          </div>
-        </div>
       </div>
 
-      {/* Action Footnotes */}
-      <div className="mt-7 pt-5 border-t border-rule flex items-center justify-between gap-3 flex-wrap">
-        <div className="flex items-center gap-2">
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="btn-primary !py-2.5 !px-5 text-xs inline-flex items-center gap-2 group cursor-pointer shadow-sm"
-          >
-            <span>Launch Live Specimen</span>
-            <span className="group-hover:translate-x-0.5 transition-transform">↗</span>
-          </a>
-          <button
-            type="button"
-            onClick={() => onOpenPreview(project)}
-            className="btn-secondary !py-2.5 !px-3.5 text-xs inline-flex items-center gap-1.5 cursor-pointer bg-paper border border-rule-strong hover:border-signal"
-            title="Interactive in-page viewport test"
-          >
-            <IconEye className="w-3.5 h-3.5" />
-            <span>Inspect</span>
-          </button>
-        </div>
+      {/* Focused Editorial Actions */}
+      <div className="mt-6 pt-4 border-t border-rule flex items-center justify-between gap-3 flex-wrap">
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-ink hover:text-signal transition-colors"
+        >
+          <span>View live demo</span>
+          <span aria-hidden="true">↗</span>
+        </a>
 
-        <div className="flex items-center gap-3 text-xs">
-          <Link
-            to={
-              project.nicheSlug.startsWith('/web-design/')
-                ? project.nicheSlug
-                : `/web-design/${project.nicheSlug.replace('/blog/industries/', '')}/`
-            }
-            className="text-signal hover:text-ink font-mono font-medium transition-colors inline-flex items-center gap-1"
-          >
-            <span>Bespoke 7-Day Sprint</span>
-            <span>→</span>
-          </Link>
-          <span className="text-muted/40">·</span>
-          <Link
-            to={
-              project.nicheSlug.startsWith('/blog/industries/')
-                ? project.nicheSlug
-                : `/blog/industries/${project.id}`
-            }
-            className="text-muted hover:text-signal transition-colors inline-flex items-center gap-1 link-underline"
-          >
-            <span>Research Silo</span>
-            <span>→</span>
-          </Link>
-        </div>
+        <button
+          type="button"
+          onClick={() => onOpenPreview(project)}
+          className="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-ink px-3 py-1.5 rounded-full border border-rule hover:border-ink/35 bg-paper transition-colors cursor-pointer"
+          title="Inspect Desktop & Mobile viewports"
+        >
+          <IconEye className="w-3.5 h-3.5" />
+          <span>Desktop / Mobile</span>
+        </button>
       </div>
     </div>
   );
@@ -702,87 +664,101 @@ export default function Work({ onBook }: { onBook: () => void }) {
         <meta name="twitter:image" content="https://uncodedhub.com/og/portfolio.jpg" />
       </Helmet>
 
-      {/* ── CHAPTER 0: CUSTOMER-FOCUSED HERO & VALUE PROPOSITION ── */}
-      <section className="pt-12 md:pt-20 pb-16 border-b border-rule/60 relative overflow-hidden bg-gradient-to-b from-paper to-paper-raised/40">
+      {/* ── CHAPTER 0: THE WORK EDIT — EDITORIAL PORTFOLIO HERO ── */}
+      <section className="pt-10 md:pt-16 pb-14 border-b border-rule/60 relative overflow-hidden bg-paper">
         <Shell>
           <Reveal>
-            <div className="flex items-center gap-2.5 mb-5 flex-wrap">
-              <span className="label text-signal font-semibold">
-                Custom Web Engineering · 7-Day Sprint Guarantee
-              </span>
-              <span className="text-muted text-xs">·</span>
-              <span className="text-xs font-mono text-muted bg-paper px-3 py-1 rounded-full border border-rule">
-                50 Production Demonstrations
-              </span>
-              <span className="text-muted text-xs">·</span>
-              <span className="text-xs font-mono text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                20 Flagship Deep-Engineered Niches
-              </span>
-            </div>
+            <span className="text-xs font-mono uppercase tracking-wider text-signal font-medium block mb-3">
+              Independent Digital Design Studio · Bengaluru
+            </span>
 
-            {/* Recommended Customer-Centric Headline */}
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-7xl text-ink max-w-[20ch] leading-[1.05] tracking-tight">
-              Your business deserves a website{' '}
-              <em className="italic hero-signal font-medium">that looks as good as the work you do.</em>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-[4rem] text-ink max-w-3xl leading-[1.06] tracking-tight font-normal [text-wrap:balance]">
+              50 businesses. 50 possibilities.
             </h1>
-          </Reveal>
 
-          <Reveal delay={100}>
-            <p className="text-lead text-muted mt-6 max-w-3xl leading-relaxed text-base sm:text-lg">
-              We build custom, sub-second web systems for ambitious businesses that want to stand out,
-              earn institutional trust, and turn more visitors into qualified enquiries. Explore fifty
-              live, fully functioning website demonstrations across fifty industries. See the design,
-              test the interactive features, and experience what is possible for your business before you
-              commit a single rupee.
+            <p className="text-lead text-muted mt-4 max-w-2xl leading-relaxed text-base sm:text-lg [text-wrap:pretty]">
+              Explore 50 live website concepts created to show how thoughtful design, clear
+              messaging, and purposeful functionality can transform a business online.
             </p>
           </Reveal>
 
           {/* Hero CTAs */}
-          <Reveal delay={150}>
-            <div className="flex items-center gap-4 mt-8 flex-wrap">
+          <Reveal delay={100}>
+            <div className="flex items-center gap-4 mt-7 flex-wrap">
               <button
                 type="button"
                 onClick={scrollToCollections}
-                className="btn-primary !py-3.5 !px-7 text-sm inline-flex items-center gap-2 cursor-pointer shadow-md"
+                className="btn-primary !py-3.5 !px-7 text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer rounded-full"
               >
-                <span>Explore Our Work (50 Live Demos)</span>
-                <span>↓</span>
+                <span>Explore the collection</span>
+                <span aria-hidden="true">↓</span>
               </button>
               <button
                 type="button"
                 onClick={onBook}
-                className="btn-secondary !py-3.5 !px-6 text-sm inline-flex items-center gap-2 cursor-pointer bg-paper border border-rule-strong hover:border-signal"
+                className="text-xs sm:text-sm font-mono text-ink hover:text-signal inline-flex items-center gap-1.5 cursor-pointer py-2 px-3 transition-colors"
               >
-                <span>Schedule a Free 20-Min Discovery</span>
-                <span>→</span>
+                <span>Have a project? Let&apos;s talk</span>
+                <span aria-hidden="true">→</span>
               </button>
             </div>
           </Reveal>
 
-          {/* Four Foundational Proof Badges */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 pt-8 border-t border-rule/80">
-            <div className="p-4 bg-paper rounded-[18px] border border-rule">
-              <span className="font-mono text-xs text-signal block mb-1">01 · Real Proof</span>
-              <strong className="text-ink font-display text-lg block">50 Live Demos</strong>
-              <span className="text-muted text-xs">Zero static Behance screenshots. Working code you can test.</span>
-            </div>
+          {/* Immediate Editorial Visual Proof (2 Side-by-Side Flagship Previews) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
+            <a
+              href="/demos/interior-design.html"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="group block"
+            >
+              <div className="aspect-[16/10] rounded-xl overflow-hidden border border-rule bg-paper-sunken group-hover:border-ink/35 transition-colors mb-2.5">
+                <img
+                  src="/demos/assets/demo-01-interior/01_Hero_Showcase.webp"
+                  alt="01 / Interior Architecture Live Concept"
+                  loading="eager"
+                  fetchPriority="high"
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                />
+              </div>
+              <span className="text-xs font-mono text-muted group-hover:text-signal transition-colors">
+                01 / Interior architecture · Live Concept ↗
+              </span>
+            </a>
 
-            <div className="p-4 bg-paper rounded-[18px] border border-rule">
-              <span className="font-mono text-xs text-signal block mb-1">02 · Deep Engineering</span>
-              <strong className="text-ink font-display text-lg block">20 Flagship Niches</strong>
-              <span className="text-muted text-xs">Bespoke acquisition tools &amp; authentic visual storytelling.</span>
-            </div>
+            <a
+              href="/demos/dental-clinic.html"
+              target="_blank"
+              rel="noreferrer noopener"
+              className="group block"
+            >
+              <div className="aspect-[16/10] rounded-xl overflow-hidden border border-rule bg-paper-sunken group-hover:border-ink/35 transition-colors mb-2.5">
+                <img
+                  src="/demos/assets/demo-03-dental-clinic/01_Hero_Showcase.webp"
+                  alt="02 / Healthcare & Dental Live Concept"
+                  loading="eager"
+                  className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                />
+              </div>
+              <span className="text-xs font-mono text-muted group-hover:text-signal transition-colors">
+                02 / Healthcare &amp; Dental · Live Concept ↗
+              </span>
+            </a>
+          </div>
 
-            <div className="p-4 bg-paper rounded-[18px] border border-rule">
-              <span className="font-mono text-xs text-signal block mb-1">03 · Verified Speed</span>
-              <strong className="text-ink font-display text-lg block">0.4s – 0.8s LCP</strong>
-              <span className="text-muted text-xs">100/100 Google Lighthouse Core Web Vitals on real 4G networks.</span>
+          {/* Clean 2-Item Collection Summary */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-10 pt-6 border-t border-rule/80">
+            <div className="flex items-baseline gap-3">
+              <strong className="font-display text-3xl text-ink font-normal">50</strong>
+              <span className="text-xs font-mono text-muted uppercase tracking-wider">
+                Live Concepts · Explore, interact, and experience
+              </span>
             </div>
-
-            <div className="p-4 bg-paper rounded-[18px] border border-rule">
-              <span className="font-mono text-xs text-signal block mb-1">04 · Full Ownership</span>
-              <strong className="text-ink font-display text-lg block">Zero Platform Tax</strong>
-              <span className="text-muted text-xs">100% clean source code ownership. Zero recurring plugin fees.</span>
+            <div className="flex items-baseline gap-3">
+              <strong className="font-display text-3xl text-ink font-normal">6</strong>
+              <span className="text-xs font-mono text-muted uppercase tracking-wider">
+                Industry Groups · Find your business category
+              </span>
             </div>
           </div>
         </Shell>
@@ -827,20 +803,20 @@ export default function Work({ onBook }: { onBook: () => void }) {
       </section>
 
       {/* ── MID-PAGE INTERSTITIAL TRUST CTA ─────────────────────── */}
-      <section className="py-12 bg-ink text-paper border-y border-white/10">
+      <section className="py-14 bg-ink text-paper border-y border-white/10">
         <Shell>
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
-                <span className="label text-signal-bright block mb-1">
-                  Ready to upgrade your business online?
+                <span className="text-xs font-mono uppercase tracking-wider text-signal-bright block mb-1.5">
+                  Your Business. Your Website.
                 </span>
                 <h3 className="font-display text-2xl sm:text-3xl text-paper font-normal">
-                  Love what you see? We can engineer a custom web system for your business in 7 days.
+                  Found a direction you love? Let&apos;s create something unmistakably yours.
                 </h3>
-                <p className="text-on-ink-muted text-xs sm:text-sm mt-1 max-w-2xl">
-                  Written scope on Day 1, full copy deck on Day 2, interactive design on Day 4, and live launch on Day 7.
-                  Backed by our published 100% money-back guarantee.
+                <p className="text-on-ink-muted text-xs sm:text-sm mt-1.5 max-w-2xl">
+                  20 minutes · Direct conversation with Geetha &amp; Deepak. Fixed scope, published terms,
+                  and a seven-working-day delivery commitment.
                 </p>
               </div>
 
@@ -848,10 +824,10 @@ export default function Work({ onBook }: { onBook: () => void }) {
                 <button
                   type="button"
                   onClick={onBook}
-                  className="btn-primary !bg-signal hover:!bg-signal-bright !py-3.5 !px-6 text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer shadow-lg"
+                  className="btn-primary !bg-signal hover:!bg-signal-bright !py-3.5 !px-6 text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer rounded-full shadow-lg"
                 >
-                  <span>Book Free 20-Min Discovery</span>
-                  <span>→</span>
+                  <span>Book your free discovery call</span>
+                  <span aria-hidden="true">→</span>
                 </button>
               </div>
             </div>
