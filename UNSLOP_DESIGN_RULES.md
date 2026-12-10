@@ -97,3 +97,13 @@ Every page on `uncodedhub.com`, every client deliverable, and all 50 live indust
   4. **Stacked Bottom-Right Floating Controls**: Never place floating action buttons on opposite bottom corners on mobile. Stack `ScrollToTop` directly above `FloatingWhatsApp` on the bottom right (`bottom-[4.75rem] sm:bottom-24 right-4 sm:right-6` and `bottom-4 sm:bottom-6 right-4 sm:right-6`). The entire left-to-right reading area of headings, paragraphs, and trust statements remains 100% unobstructed.
   5. **Card Padding Scaling & Radius Harmony**: Outer card containers must scale down padding on compact screens (`p-4 sm:p-8 lg:p-10`), with inner cards maintaining geometric radius harmony ($R_{\text{inner}} = R_{\text{outer}} - \text{Padding}$) so inner cards never stick out.
 
+---
+
+### 22. Editorial Raspberry Brand Book Lock (`BRAND_BOOK.md`)
+* **Rule**: Every page, blog, and studio component on `uncodedhub.com` must strictly follow the finalised **Editorial Raspberry** palette in [BRAND_BOOK.md](./BRAND_BOOK.md).
+* **Standards**:
+  1. **Palette**: Deep Raspberry `#8F1747`, Brand Raspberry `#A71950`, Rose `#D65B83`, Warm Ivory `#F9F6F3`, Blush `#F4DCE5`, White `#FFFFFF`, Charcoal `#242024`, Soft Grey `#E9E5DF`, Muted Text `#62565A`.
+  2. **60 / 20 / 15 / 5 Application**: 60% Warm Ivory & White dominant backgrounds, 20% Blush & Soft Grey, 15% Charcoal (primarily typography, **never** large dark section backgrounds), 5% Raspberry accents (buttons, links, highlights).
+  3. **Typography**: `Fraunces` for headlines & editorial numerals; `Inter` for body copy and UI. Keep the existing Uncoded Hub logo.
+
+
