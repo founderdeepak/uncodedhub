@@ -435,23 +435,15 @@ body {
 .scroll-progress {
   position: absolute;
   left: 0;
-  bottom: -1px;
-  height: 2px;
+  bottom: 0;
+  height: 2.5px;
   width: 100%;
   background: var(--color-signal);
   transform: scaleX(0);
   transform-origin: left;
+  transition: transform 60ms linear;
+  z-index: 20;
   pointer-events: none;
-}
-@supports (animation-timeline: scroll()) {
-  .scroll-progress {
-    animation: scroll-progress-fill linear both;
-    animation-timeline: scroll(root block);
-  }
-}
-@keyframes scroll-progress-fill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
 }
 
 /* ── Brand mark hover. The logo is a square with its lower-right

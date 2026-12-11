@@ -88,16 +88,22 @@ const NAV: NavItem[] = [
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const navigate = useNavigate();
   const location = useLocation();
 
-  /* The header acquires a hairline once the page has moved. */
+  /* The header acquires a hairline and updates the scroll progress bar. */
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  }, [location.pathname]);
 
   useEffect(() => setMenuOpen(false), [location.pathname]);
 
@@ -156,7 +162,11 @@ export default function App() {
             : 'bg-paper'
         }`}
       >
-        <div className="scroll-progress" aria-hidden="true" />
+        <div
+          className="scroll-progress"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+          aria-hidden="true"
+        />
         <div className="max-w-6xl mx-auto px-6 md:px-10 h-[4.25rem] flex items-center justify-between border-b border-rule/50">
           <Link to="/" aria-label="Uncoded Hub — home" className="shrink-0 brand-link inline-flex items-center">
             <Logo />
