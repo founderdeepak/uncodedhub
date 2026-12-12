@@ -446,6 +446,7 @@ export default function Home({ onBook }: HomeProps) {
       {/* ── 02. The Customer Problem (Grounded Solid Obsidian Surface) ── */}
       {/* Rule 9: No glow orbs. Rule 17: Pure solid ink surface. Rule 12: No glassmorphism. Rule 5: No headline badge. */}
       <section className="py-24 sm:py-32 bg-ink text-paper relative border-b border-white/10">
+        <div className="gold-hairline h-px w-full absolute top-0 inset-x-0" aria-hidden="true" />
         <Shell>
           <Reveal>
             <div className="max-w-3xl mb-14">
@@ -704,12 +705,15 @@ export default function Home({ onBook }: HomeProps) {
             </Reveal>
           </div>
 
-          {/* Contractual Guarantee Callout (Solid Obsidian Card, Rule 9 & 10 applied) */}
+          {/* Contractual Guarantee Callout (Solid Obsidian Card + Subtle Brushed Gold Framing) */}
           <Reveal>
-            <div className="relative p-8 sm:p-10 rounded-2xl bg-ink text-paper border border-white/15 shadow-sm overflow-hidden">
+            <div className="relative p-8 sm:p-10 rounded-2xl bg-ink text-paper border border-gold-bright/30 shadow-sm overflow-hidden">
+              <div className="gold-hairline h-px w-full absolute top-0 inset-x-0" aria-hidden="true" />
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
                 <div className="max-w-2xl">
-                  <div className="text-xs font-mono text-signal-bright mb-2">Contractual On-Time Guarantee</div>
+                  <div className="text-xs font-mono text-gold-bright mb-2 tracking-wide uppercase">
+                    Contractual On-Time Guarantee
+                  </div>
                   <h3 className="font-display text-2xl sm:text-3xl text-paper font-normal mb-3 [text-wrap:balance]">
                     On time, or your entire build is free.
                   </h3>
@@ -721,13 +725,13 @@ export default function Home({ onBook }: HomeProps) {
                   </p>
                 </div>
 
-                <div className="text-xs font-mono text-white/80 shrink-0 space-y-2.5 bg-[#14161c] p-5 rounded-xl border border-white/10">
+                <div className="text-xs font-mono text-white/80 shrink-0 space-y-2.5 bg-[#14161c] p-5 rounded-xl border gold-seal">
                   <div className="flex items-center gap-2">
-                    <span className="text-signal-bright font-bold">✓</span>
+                    <span className="text-gold-bright font-bold">✓</span>
                     <span>Written contractual guarantee</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-signal-bright font-bold">✓</span>
+                    <span className="text-gold-bright font-bold">✓</span>
                     <span>Fixed launch milestone</span>
                   </div>
                   <Link to="/terms/" className="text-signal-bright hover:underline block pt-2 font-medium border-t border-white/10">
@@ -905,6 +909,7 @@ export default function Home({ onBook }: HomeProps) {
       {/* ── 12. Final Closing Call-to-Action (Solid Obsidian Surface) ──── */}
       {/* Rule 9: No glow orbs. Rule 17: Pure solid ink surface. Rule 12: No glassmorphism. Rule 5: No badge. */}
       <section className="py-24 sm:py-32 bg-ink text-paper text-center relative border-t border-white/10">
+        <div className="gold-hairline h-px w-full absolute top-0 inset-x-0" aria-hidden="true" />
         <Shell width="narrow">
           <Reveal>
             <div className="max-w-2xl mx-auto relative z-10">

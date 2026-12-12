@@ -91,6 +91,11 @@
   --color-signal-bright: #ff5c96;
   --color-signal-wash: #fbe8ef;
 
+  /* ── Brushed Gold (3-5% prestige framing accent) ───────────────── */
+  --color-gold: #9a7220;
+  --color-gold-bright: #d4af37;
+  --color-gold-wash: rgba(212, 175, 55, 0.12);
+
   /* ── Fluid type scale ────────────────────────────────────────────
      One ladder, roughly 1.4–1.6× between steps, used everywhere. The
      previous scale topped out at 7.5rem, which read as dramatic in
@@ -972,34 +977,14 @@ main > section:not(:first-child):not(.on-ink) {
   animation: demoProgress6sAnim 6s linear forwards;
 }
 
-/* ═══════════════════════════════════════════════════════════════════
-   PLUM + RASPBERRY PREVIEW THEME (SCOPED ONLY TO /preview-plum)
-   Main site tokens in @theme remain untouched.
-   ═══════════════════════════════════════════════════════════════════ */
-.theme-plum-raspberry {
-  --color-paper: #f7f3f0;
-  --color-paper-raised: #ffffff;
-  --color-paper-sunk: #eadde1;
-  --color-ink: #30242d;
-  --color-ink-soft: #4a3b46;
-  --color-muted: #6f626a;
-  --color-rule: #ddd2d6;
-  --color-rule-strong: #c6b5bc;
-  --color-ink-raised: #3c2e39;
-  --color-on-ink: #f7f3f0;
-  --color-on-ink-muted: #c9bcc4;
-  --color-rule-on-ink: #4a3b46;
-  --color-signal: #a92f55;
-  --color-signal-bright: #d65b83;
-  --color-signal-wash: #eadde1;
+/* Subtle brushed-gold prestige framing (non-CTA accents) */
+.gold-hairline {
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.45) 50%, transparent 100%);
 }
 
-.theme-plum-raspberry .btn-primary:hover {
-  background-color: #922744;
-}
-
-.theme-plum-raspberry .bg-obsidian {
-  background-color: #30242d;
+.gold-seal {
+  border-color: rgba(212, 175, 55, 0.38);
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0.04) 100%);
 }
 
 
