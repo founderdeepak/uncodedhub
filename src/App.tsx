@@ -5,6 +5,7 @@ import SiteFooter from './components/SiteFooter';
 import { ScrollToTop } from './components/ui/ScrollToTop';
 import Home from './pages/Home';
 
+const HomePlum = lazy(() => import('./pages/HomePlum'));
 const Services = lazy(() => import('./pages/Services'));
 const Work = lazy(() => import('./pages/Portfolio'));
 const About = lazy(() => import('./pages/About'));
@@ -145,8 +146,10 @@ export default function App() {
     });
   }, [navigate]);
 
+  const isPlumPreview = location.pathname.startsWith('/preview-plum');
+
   return (
-    <div className="min-h-screen bg-paper text-ink flex flex-col">
+    <div className={`min-h-screen bg-paper text-ink flex flex-col ${isPlumPreview ? 'theme-plum-raspberry' : ''}`}>
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:bg-ink focus:text-paper focus:px-5 focus:py-3 focus:rounded-[3px]"
@@ -337,6 +340,22 @@ export default function App() {
       <main id="main" className="flex-1 pt-[6.5rem]">
         <Routes>
           <Route path="/" element={<Home onBook={goToBooking} />} />
+          <Route
+            path="/preview-plum"
+            element={
+              <Suspense fallback={null}>
+                <HomePlum onBook={goToBooking} />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/preview-plum/"
+            element={
+              <Suspense fallback={null}>
+                <HomePlum onBook={goToBooking} />
+              </Suspense>
+            }
+          />
           <Route
             path="/services"
             element={

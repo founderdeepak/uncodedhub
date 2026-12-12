@@ -38,9 +38,9 @@ export interface ServiceItem {
 }
 
 export const GRAND_SLAM_BONUS = {
-  title: "The Local Inbound Authority & 5-Star Review Machine",
-  commercialValue: "₹15,000 Value · Included 100% Free with Every Sprint",
-  tagline: "The complete post-launch growth operating system to dominate local Google search and multiply qualified inbound inquiries.",
+  title: "Included Launch & Local Search Setup",
+  commercialValue: "Included with Every Website Sprint",
+  tagline: "Practical post-launch setup so your website connects cleanly to Google Search, Google Maps, and WhatsApp inquiries.",
   components: [
     {
       num: "01",
@@ -79,8 +79,8 @@ export const CORE_FOUNDER_GUARANTEES = [
     desc: "Hand-coded modern React and semantic HTML with switchable aesthetic themes. 100% source code ownership with zero monthly theme lock-ins."
   },
   {
-    title: "Sub-0.8s Speed Guarantee",
-    desc: "95+ Google Lighthouse speed score. Sub-second mobile LCP ensures zero bounced visitors on 4G and 5G connections."
+    title: "Fast Mobile Performance",
+    desc: "Hand-coded static builds with optimized assets so your pages load quickly on 4G and 5G mobile connections."
   },
   {
     title: "Zero-Risk Pre-Payment Demo",
@@ -101,21 +101,21 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
     headline: 'One Focused Offer. One Clear Action. Sub-Second Conversion Speed.',
     tagline: 'Engineered for paid ad campaigns, fast product launches, and businesses that need an authoritative online presence without unnecessary multi-page complexity.',
     badge: '3-DAY FAST SPRINT',
-    priceRangeInr: 'Starts from ₹12,000',
+    priceRangeInr: 'Starts from ₹15,000',
     priceRangeUsd: 'Starts from $600',
     timeline: '3 Working Days',
     idealFor: 'Google Ads landing pages, single high-ticket service offers, startup MVPs, event registrations, and professionals needing a focused digital flagship.',
     metaTitle: 'Single Page Website Design Sprint (3 Days) | Uncoded Hub',
     metaDescription: 'High-converting single page websites and landing pages engineered for paid ads, Google campaigns, and focused service offers. Launch in 3 days with fixed pricing.',
-    summary: 'A single page website sprint strips away all digital clutter to focus your visitor on a single, compelling value proposition. We craft the copy, build custom responsive sections, integrate direct WhatsApp routing, and guarantee sub-0.8s mobile load speeds.',
+    summary: 'A single page website sprint strips away all digital clutter to focus your visitor on a single, compelling value proposition. We craft the copy, build custom responsive sections, integrate direct WhatsApp routing, and optimize for fast mobile load speeds.',
     coreDeliverables: [
       'Custom single-page responsive layout (mobile + tablet + desktop)',
-      'High-converting sales copywriting written from your discovery intake',
+      'Conversion-focused copywriting written from your discovery intake',
       'Direct click-to-WhatsApp routing & lead capture form',
-      'Sub-0.8s mobile LCP performance guarantee (95+ Lighthouse)',
+      'Clean, lightweight code built for fast mobile loading',
       'On-page technical SEO & Schema.org LocalBusiness markup',
       'Google Analytics 4 & Search Console configuration',
-      '₹15,000 Local Inbound Authority & Review Machine Bonus (FREE)',
+      'Included Launch & Local Search Setup guide',
       '100% source code ownership with zero monthly theme lock-in'
     ],
     deliverablesDetail: [
@@ -184,17 +184,17 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
     timeline: '7 Working Days (On Time or 100% Free)',
     idealFor: 'Medical clinics, architecture studios, interior designers, commercial law practices, engineering firms, and premium local service companies.',
     metaTitle: 'Custom Business Website Design (7-Day Sprint) | Uncoded Hub',
-    metaDescription: 'Our flagship 7-day custom business website sprint for clinics, practices, studios, and high-ticket service firms. Built by founders Deepak & Geetha with 100% speed guarantee.',
+    metaDescription: 'Our flagship 7-day custom business website sprint for clinics, practices, studios, and high-ticket service firms. Built by founders Deepak & Geetha with our On Time or 100% Free guarantee.',
     summary: 'A complete, high-authority digital presence engineered from scratch to build immediate credibility with high-ticket prospects. Up to 8 custom pages, tailored copywriting, interactive quote engines, 3 switchable visual themes, and local SEO schema groundwork.',
     coreDeliverables: [
       'Up to 5–8 custom responsive pages (Home, About, Services, Case Studies, Contact)',
       'Complete end-to-end copywriting crafted from customer psychology',
       'Interactive conversion engine (e.g. Project Cost Estimator or Treatment Selector)',
       '3 switchable visual aesthetic styles (e.g. Obsidian Luxe vs Warm Heritage)',
-      'Sub-0.8s mobile LCP performance guarantee (100% Lighthouse audit)',
+      'Fast, lightweight mobile-first engineering with clean semantics',
       'Complete Local SEO Schema.org architecture & Google Search Console setup',
       'Contractual 7-day delivery guarantee: On time or 100% free',
-      '₹15,000 Local Inbound Authority & Review Machine Bonus (FREE)',
+      'Included Launch & Local Search Setup guide',
       '30-day post-launch direct founder warranty & 100% code ownership'
     ],
     deliverablesDetail: [
@@ -277,8 +277,8 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
       'Automated order confirmations & shipping updates via WhatsApp and Email',
       'Abandoned-cart automated recovery sequence',
       'Clean inventory and order management dashboard with staff video training',
-      'Sub-1.0s mobile checkout speed guarantee',
-      '₹15,000 Local Inbound Authority & Review Machine Bonus (FREE)',
+      'Fast mobile checkout flow engineered without heavy plugin bloat',
+      'Included Launch & Local Search Setup guide',
       '30-day priority founder post-launch warranty'
     ],
     deliverablesDetail: [
@@ -339,38 +339,38 @@ export const SERVICES_DATA: Record<string, ServiceItem> = {
     slug: 'website-redesign',
     tierNum: '04 · Modernization',
     name: 'Website Redesign & Speed Sprint',
-    headline: 'Modernize Outdated WordPress or Wix Sites with Guaranteed 100% SEO Rank Preservation.',
-    tagline: 'Transform a slow, bloated, outdated website into a sub-second, high-converting digital platform in 5 working days without losing your existing Google rankings.',
+    headline: 'Modernize Outdated WordPress or Wix Sites with Careful 1:1 URL Redirects.',
+    tagline: 'Transform a slow, bloated, outdated website into a fast, high-converting digital platform in 5 working days while protecting your existing URL structure.',
     badge: '5-DAY MODERNIZATION SPRINT',
-    priceRangeInr: 'Starts from ₹10,000',
+    priceRangeInr: 'Starts from ₹15,000',
     priceRangeUsd: 'Starts from $500',
     timeline: '5 Working Days',
     idealFor: 'Established businesses with slow, broken WordPress, Wix, or Joomla sites whose traffic and inquiries have slumped due to slow load times and outdated design.',
     metaTitle: 'Website Redesign & WordPress to React Migration | Uncoded Hub',
-    metaDescription: 'Transform your slow, outdated WordPress or Wix site into a sub-second, modern React platform in 5 days. Guaranteed 100% SEO ranking and backlink preservation.',
-    summary: 'If your existing website takes 5+ seconds to load or looks stuck in 2018, prospects leave before reading your offer. We perform a full architectural rebuild into ultra-fast React, preserving 100% of your existing Google rankings with meticulous 1:1 redirect mapping.',
+    metaDescription: 'Transform your slow, outdated WordPress or Wix site into a fast, modern React platform in 5 days with careful 1:1 301 redirect mapping.',
+    summary: 'If your existing website takes 5+ seconds to load or looks stuck in 2018, prospects leave before reading your offer. We perform a full architectural rebuild into fast, clean React and map 1:1 301 redirects for your existing URLs.',
     coreDeliverables: [
       'Comprehensive pre-migration audit of existing rankings, URLs & backlink profile',
-      '100% SEO rank preservation with meticulous 1:1 301 redirect map',
-      'Complete visual overhaul adhering to modern editorial Unslop design standards',
+      'Search-ready URL preservation with meticulous 1:1 301 redirect mapping',
+      'Complete visual overhaul adhering to modern editorial design standards',
       'Migration away from slow plugins and vulnerable PHP to clean static React',
-      'Sub-0.8s mobile speed guarantee (eliminates Core Web Vitals penalties)',
+      'Fast, lightweight mobile performance built for Core Web Vitals',
       'Modernized WhatsApp & mobile enquiry booking flows',
-      '₹15,000 Local Inbound Authority & Review Machine Bonus (FREE)',
-      '30-day post-launch zero-traffic-drop monitoring warranty'
+      'Included Launch & Local Search Setup guide',
+      '30-day post-launch monitoring & founder support warranty'
     ],
     deliverablesDetail: [
       {
-        title: "Guaranteed 1:1 SEO Preservation",
-        description: "We crawl your entire website before touching any code. Every indexed page, keyword ranking, and external backlink is mapped with exact 301 redirects so your Google traffic never drops."
+        title: "Careful 1:1 URL & Redirect Mapping",
+        description: "We crawl your entire website before touching any code. Every indexed page, metadata field, and external link is mapped with exact 301 redirects to protect your search visibility."
       },
       {
         title: "Elimination of Plugin Security Debt",
         description: "Say goodbye to hacked WordPress plugins, weekly update crashes, and expensive hosting servers. We deploy on lightning-fast, ultra-secure static hosting."
       },
       {
-        title: "Core Web Vitals Perfection",
-        description: "Transform failing 25/100 mobile Google speed scores into 95+/100 green scores, improving your organic Google rankings and ad quality scores."
+        title: "Core Web Vitals Optimization",
+        description: "Replace heavy themes and render-blocking scripts with lean, optimized assets so your site loads quickly on mobile connections."
       },
       {
         title: "Editorial Aesthetic Upgrade",

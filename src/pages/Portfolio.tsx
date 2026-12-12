@@ -174,9 +174,9 @@ export const LUXURY_SECTORS: LuxurySector[] = [
 const SPECIMEN_STANDARDS = [
   {
     n: '01',
-    label: 'Sub-Second Speed',
-    badge: '0.4s – 0.8s LCP',
-    body: 'Run Google Lighthouse or WebPageTest on any of the 50 specimens. Zero bloat, zero heavy tracking scripts, and zero runtime dependencies beyond analytics. Every byte is dedicated to immediate prospect engagement.',
+    label: 'Fast Mobile Speed',
+    badge: 'Lean Static Builds',
+    body: 'Inspect any of our 50 live concept demonstrations in Chrome DevTools. Zero plugin bloat, zero heavy tracking scripts, and lean assets built to load quickly on mobile connections.',
   },
   {
     n: '02',
@@ -210,9 +210,9 @@ const SPRINT_SEQUENCE = [
     body: 'You review the full industry copy deck on day two and the complete responsive UI layout on day four. You test real specimen flows and messaging while strategic revisions can still be made seamlessly.',
   },
   {
-    step: 'Day 05–06 — Staging & Core Web Vitals Audit',
+    step: 'Day 05–06 — Staging & Cross-Device QA',
     badge: 'Private Staging',
-    body: 'A private staging link delivered directly to your device for team review, cross-browser verification across iOS, Android, and Desktop, complete with verified 100/100 Google Lighthouse performance audits.',
+    body: 'A private staging link delivered directly to your device for team review and cross-browser verification across iOS, Android, and Desktop, ensuring fast mobile loading and clean accessibility.',
   },
   {
     step: 'Day 07 — Production Deployment & Handover',
@@ -231,8 +231,8 @@ const PORTFOLIO_FAQS = [
     a: 'We eliminate the traditional agency bloat. You work directly with our founding engineering team (Deepak & Geetha) on a focused, capped sprint schedule. There are no junior account managers, no endless committee meetings, and zero bloated WordPress plugins to debug. We write clean, custom semantic code with a proven design system, delivering your copy on Day 2, full design on Day 4, and production launch on Day 7.',
   },
   {
-    q: 'What happens if I do not approve the design direction?',
-    a: 'We offer an ironclad 100% money-back guarantee. You see the full, interactive visual design and written copy on Day 4. If you feel the direction does not match your vision or standards, you receive an immediate, no-questions-asked refund of your deposit before paying the balance. You carry zero financial risk.',
+    q: 'What happens if I do not approve the design direction or delivery is late?',
+    a: 'You review the copy on Day 2 and the full interactive visual layout on Day 4 before final launch. And under our contractual On Time or 100% Free guarantee, if Uncoded Hub ever misses your agreed launch milestone due to our own delay, you receive an immediate 100% refund of your deposit and keep the complete codebase free.',
   },
   {
     q: 'Do I own the code, design, and domain after launch?',
@@ -638,16 +638,16 @@ export default function Work({ onBook }: { onBook: () => void }) {
   return (
     <>
       <Helmet>
-        <title>Website Portfolio &amp; 50 Live Production Demos — Uncoded Hub</title>
+        <title>Website Portfolio &amp; 50 Live Concept Demos — Uncoded Hub</title>
         <meta
           name="description"
-          content="Your business deserves a website that looks as good as the work you do. Explore 50 live website demonstrations across 50 industries handcrafted by Uncoded Hub."
+          content="Your business deserves a website that looks as good as the work you do. Explore 50 live website concept demonstrations across 50 industries handcrafted by Uncoded Hub."
         />
         <link rel="canonical" href="https://uncodedhub.com/portfolio/" />
-        <meta property="og:title" content="Portfolio &amp; 50 Live Production Demos — Uncoded Hub" />
+        <meta property="og:title" content="Portfolio &amp; 50 Live Concept Demos — Uncoded Hub" />
         <meta
           property="og:description"
-          content="Explore 50 live, fully functioning website demonstrations across 50 industries handcrafted with zero bloat and bespoke conversion architecture."
+          content="Explore 50 live, fully functioning website concept demonstrations across 50 industries handcrafted with zero bloat and bespoke conversion architecture."
         />
         <meta property="og:url" content="https://uncodedhub.com/portfolio/" />
         <meta property="og:type" content="website" />
@@ -656,7 +656,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="50 Live Interactive Specimen Websites — Uncoded Hub Portfolio" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Portfolio &amp; 50 Live Production Demos — Uncoded Hub" />
+        <meta name="twitter:title" content="Portfolio &amp; 50 Live Concept Demos — Uncoded Hub" />
         <meta
           name="twitter:description"
           content="Explore 50 live, fully functioning website demonstrations across 50 industries handcrafted with zero bloat and bespoke conversion architecture."
@@ -1008,7 +1008,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
               <p className="text-on-ink-muted text-sm md:text-base leading-relaxed mt-5">
                 Every website we deliver is held to measurable, uncompromising engineering standards.
                 You don't need to take our word for it — open Chrome DevTools (F12), inspect the network payloads,
-                and run a Google Lighthouse audit on any of our 50 live production builds.
+                and inspect our engineering across any of our 50 live concept builds.
               </p>
             </div>
           </Reveal>

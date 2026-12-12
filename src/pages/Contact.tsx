@@ -445,7 +445,7 @@ export default function Contact() {
                 {[
                   {
                     title: 'Deepak writes the architecture',
-                    desc: 'Full TypeScript, Vite, zero bloated plugins, instant sub-second page loads, and 100/100 Lighthouse performance.',
+                    desc: 'Full TypeScript, Vite, zero bloated plugins, and clean lightweight builds engineered to load quickly on mobile connections.',
                   },
                   {
                     title: 'Geetha designs the interface',
@@ -457,7 +457,7 @@ export default function Contact() {
                   },
                   {
                     title: '7-day contractual delivery',
-                    desc: 'If we commit to launching on day seven, it launches on day seven. If we miss it without agreed scope creep, we discount 50%.',
+                    desc: 'If we commit to launching on day seven, it launches on day seven. If we miss it due to our own delay, you get a 100% deposit refund and keep the codebase free.',
                   },
                 ].map((item) => (
                   <div

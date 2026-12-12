@@ -26,17 +26,17 @@ const SERVICE_PACKAGES = [
     tierNum: '01 · Fast Launch',
     name: 'Single Page Website Sprint',
     tagline: 'For one clear offer, paid ad campaigns, and fast market validation.',
-    priceInr: 'Starts from ₹12,000',
+    priceInr: 'Starts from ₹15,000',
     priceUsd: 'Starts from $600',
     timeline: '3 Working Days',
     idealFor: 'Landing pages, Google Ads campaigns, single service offers, and fast MVP launches.',
     deliverables: [
       'One custom-designed responsive page (mobile + tablet + desktop)',
-      'High-converting sales copywriting written from your discovery call',
+      'Conversion-focused copywriting written from your discovery call',
       'Enquiry form & direct click-to-WhatsApp routing',
       'Google Analytics 4 & on-page technical SEO groundwork',
-      'Sub-0.8s mobile LCP speed guarantee (95+ Lighthouse)',
-      '₹15,000 Local Inbound Authority & Review Machine Bonus (FREE)',
+      'Clean, lightweight code built for fast mobile loading',
+      'Included Launch & Local Search Setup guide',
       '100% source code ownership in clean Git repository',
     ],
     popular: false,
@@ -60,7 +60,7 @@ const SERVICE_PACKAGES = [
       '3 switchable visual aesthetic styles (e.g. Obsidian vs Warm Heritage)',
       'Complete Local SEO Schema.org architecture & Search Console setup',
       'Contractual 7-day guarantee: On time or 100% free',
-      '₹15,000 Local Inbound Authority & Review Machine Bonus (FREE)',
+      'Included Launch & Local Search Setup guide',
       '30-day post-launch direct founder support',
     ],
     popular: true,
@@ -84,7 +84,7 @@ const SERVICE_PACKAGES = [
       'Automated instant order notifications (email & WhatsApp)',
       'Automated abandoned-cart recovery funnels',
       'Clean inventory admin dashboard & staff video walkthrough',
-      '₹15,000 Local Inbound Authority & Review Machine Bonus (FREE)',
+      'Included Launch & Local Search Setup guide',
       '30-day priority post-launch founder warranty',
     ],
     popular: false,
@@ -96,19 +96,19 @@ const SERVICE_PACKAGES = [
     path: '/services/website-redesign/',
     tierNum: '04 · Modernization',
     name: 'Website Redesign & Speed Sprint',
-    tagline: 'Modernize outdated WordPress/Wix sites with 100% guaranteed SEO rank preservation.',
-    priceInr: 'Starts from ₹10,000',
+    tagline: 'Modernize outdated WordPress/Wix sites with careful 1:1 URL redirect mapping.',
+    priceInr: 'Starts from ₹15,000',
     priceUsd: 'Starts from $500',
     timeline: '5 Working Days',
     idealFor: 'Businesses losing leads to competitors due to slow, broken WordPress or Wix websites.',
     deliverables: [
       'Comprehensive pre-migration audit of URLs, rankings & backlinks',
-      '100% SEO rank preservation with meticulous 1:1 301 redirect map',
-      'Sub-0.8s mobile speed guarantee (eliminates Core Web Vitals penalties)',
+      'Careful 1:1 301 redirect mapping to protect existing URLs',
+      'Lightweight, fast-loading mobile build for Core Web Vitals',
       'Modernized WhatsApp & enquiry booking flows',
       'Elimination of vulnerable WordPress plugins & PHP maintenance',
-      '₹15,000 Local Inbound Authority & Review Machine Bonus (FREE)',
-      '30-day post-launch zero-traffic-drop monitoring warranty',
+      'Included Launch & Local Search Setup guide',
+      '30-day post-launch monitoring & founder support',
     ],
     popular: false,
     ctaText: 'Explore Redesign Spec',
@@ -141,8 +141,8 @@ const PROJECT_PATHWAYS = [
     situation: 'Need a fresh start or complete website redesign?',
     recommendation: 'Website Redesign (5 Days)',
     path: '/services/website-redesign/',
-    badge: '1:1 SEO Preservation',
-    summary: 'Audit your existing website, modernize into ultra-fast React, and preserve 100% of accumulated Google SEO rankings with exact 301 redirects.',
+    badge: '1:1 URL Redirect Map',
+    summary: 'Audit your existing website, modernize into fast React, and map exact 1:1 301 redirects to protect your existing search presence.',
   },
 ];
 
@@ -173,9 +173,9 @@ const PROCESS_STEPS = [
   },
   {
     num: '05',
-    title: 'Launch & Bonus Handover',
+    title: 'Launch & Search Setup',
     duration: 'Production Deployment',
-    desc: 'We launch to your domain, configure Google Search Console, and hand over the ₹15,000 Local Inbound Authority machine bonus.',
+    desc: 'We launch to your domain, configure Google Search Console, and hand over your Local Search & Review setup guide.',
   },
 ];
 
@@ -269,7 +269,7 @@ export default function Services({ onBook }: ServicesProps) {
           {
             '@type': 'Offer',
             name: 'Single Page Website Sprint',
-            price: '12000',
+            price: '15000',
             priceCurrency: 'INR',
             description: 'One custom-designed page, copywriting, WhatsApp routing, delivered in 3 working days.',
             url: 'https://uncodedhub.com/services/single-page-website/',
@@ -293,9 +293,9 @@ export default function Services({ onBook }: ServicesProps) {
           {
             '@type': 'Offer',
             name: 'Website Redesign & Speed Sprint',
-            price: '10000',
+            price: '15000',
             priceCurrency: 'INR',
-            description: 'Modernize WordPress/Wix to sub-second React with 100% SEO preservation in 5 working days.',
+            description: 'Modernize WordPress/Wix to fast React with careful 1:1 URL redirects in 5 working days.',
             url: 'https://uncodedhub.com/services/website-redesign/',
           },
         ],
@@ -446,7 +446,7 @@ export default function Services({ onBook }: ServicesProps) {
                   <span className="font-display text-base text-ink font-medium group-hover:text-signal transition-colors block">
                     5 Working Days
                   </span>
-                  <span className="text-xs text-muted block mt-1">100% SEO rank preservation.</span>
+                  <span className="text-xs text-muted block mt-1">1:1 URL redirect mapping.</span>
                 </a>
               </div>
 
@@ -543,7 +543,7 @@ export default function Services({ onBook }: ServicesProps) {
           <div className="mt-8 p-5 rounded-2xl bg-paper border border-rule text-xs font-mono text-muted max-w-4xl mx-auto flex items-start gap-3">
             <span className="text-signal text-base shrink-0">💡</span>
             <p className="mb-0 leading-relaxed">
-              <strong>Planning a website redesign?</strong> We audit your existing website’s performance, keyword rankings, and URL structure first to ensure guaranteed 1:1 SEO ranking preservation. We decline patching fragile legacy code, but we execute smooth, flawless modernizations into fast React.
+              <strong>Planning a website redesign?</strong> We audit your existing website’s performance, keyword rankings, and URL structure first and set up careful 1:1 301 redirects. We decline patching fragile legacy code, and instead execute clean modernizations into fast React.
             </p>
           </div>
         </Shell>
@@ -678,27 +678,27 @@ export default function Services({ onBook }: ServicesProps) {
             })}
           </div>
 
-          {/* Universal ₹15,000 Client Asset Bonus Showcase */}
+          {/* Universal Launch & Local Search Setup Showcase */}
           <Reveal>
             <div className="mb-14 p-8 sm:p-10 rounded-[28px] bg-paper-sunken border-2 border-signal/30 shadow-md">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 mb-8 border-b border-rule">
                 <div>
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-signal/10 text-signal font-mono text-xs font-bold uppercase tracking-wider mb-3">
-                    <span>🎁 Universal Client Bonus · Worth ₹15,000</span>
+                    <span>Included Studio Deliverables</span>
                   </div>
                   <h3 className="font-display text-2xl sm:text-4xl text-ink font-normal tracking-tight">
                     {GRAND_SLAM_BONUS.title}
                   </h3>
                   <p className="text-muted text-xs sm:text-sm mt-2 max-w-2xl leading-relaxed">
-                    {GRAND_SLAM_BONUS.tagline} Included <strong>100% free</strong> with every website sprint, regardless of package tier.
+                    {GRAND_SLAM_BONUS.tagline} Included with every website sprint, regardless of package tier.
                   </p>
                 </div>
                 <div className="shrink-0 p-4 rounded-2xl bg-paper border border-rule text-center">
                   <span className="font-display text-2xl sm:text-3xl font-bold text-signal block">
-                    ₹15,000 FREE
+                    INCLUDED
                   </span>
                   <span className="text-[10px] font-mono text-muted uppercase tracking-wider">
-                    Included With Every Sprint
+                    With Every Sprint
                   </span>
                 </div>
               </div>

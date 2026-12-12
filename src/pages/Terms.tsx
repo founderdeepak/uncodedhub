@@ -87,7 +87,7 @@ export default function Terms() {
         <title>Terms and Conditions — Uncoded Hub</title>
         <meta
           name="description"
-          content="Plain-English terms of service and sprint delivery commitments for Uncoded Hub. Clear scope, 50% late guarantee, and 100% code ownership."
+          content="Plain-English terms of service and sprint delivery commitments for Uncoded Hub. Clear scope, On Time or 100% Free guarantee, and 100% code ownership."
         />
         <link rel="canonical" href="https://uncodedhub.com/terms/" />
       </Helmet>
