@@ -213,8 +213,8 @@ export default function Home({ onBook }: HomeProps) {
         <Shell>
           <Reveal>
             <div className="flex flex-col items-center text-center">
-              <div className="text-xs font-mono text-signal mb-2 flex items-center justify-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-signal" aria-hidden="true" />
+              <div className="inline-flex items-center justify-center gap-2 px-3.5 py-1 rounded-full border border-[#c59b27]/40 bg-[#d4af37]/10 text-xs font-mono text-[#8a6510] mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#c59b27]" aria-hidden="true" />
                 <span>Direct founder sprint · 7 working days · Deepak &amp; Geetha</span>
               </div>
 
@@ -328,20 +328,23 @@ export default function Home({ onBook }: HomeProps) {
             </div>
 
             {/* Rule 14: Instead of floating vanity stat boxes, a grounded editorial commitments strip */}
-            <div className="mt-12 pt-8 border-t border-rule grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+            <div className="mt-12 pt-8 border-t border-[#c59b27]/35 grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
               <div className="flex flex-col gap-1.5">
+                <span className="w-8 h-[2px] bg-[#c59b27] mb-1" aria-hidden="true" />
                 <span className="font-display text-lg text-ink font-medium">7-Working-Day Delivery</span>
                 <p className="text-xs text-muted leading-relaxed font-sans [text-wrap:pretty]">
                   Defined sprint scope, locked Day 1 architecture, and contractual launch on Day 7. On time or completely free.
                 </p>
               </div>
               <div className="flex flex-col gap-1.5">
+                <span className="w-8 h-[2px] bg-[#c59b27] mb-1" aria-hidden="true" />
                 <span className="font-display text-lg text-ink font-medium">100% Client Ownership</span>
                 <p className="text-xs text-muted leading-relaxed font-sans [text-wrap:pretty]">
                   Full clean React repository, domain configuration, and assets transferred outright. Zero vendor lock-in.
                 </p>
               </div>
               <div className="flex flex-col gap-1.5">
+                <span className="w-8 h-[2px] bg-[#c59b27] mb-1" aria-hidden="true" />
                 <span className="font-display text-lg text-ink font-medium">Direct Founder Execution</span>
                 <p className="text-xs text-muted leading-relaxed font-sans [text-wrap:pretty]">
                   Deepak codes the system; Geetha directs design and messaging. Zero junior delegates or outsourced middlemen.
@@ -446,7 +449,7 @@ export default function Home({ onBook }: HomeProps) {
       {/* ── 02. The Customer Problem (Grounded Solid Obsidian Surface) ── */}
       {/* Rule 9: No glow orbs. Rule 17: Pure solid ink surface. Rule 12: No glassmorphism. Rule 5: No headline badge. */}
       <section className="py-24 sm:py-32 bg-ink text-paper relative border-b border-white/10">
-        <div className="gold-hairline h-px w-full absolute top-0 inset-x-0" aria-hidden="true" />
+        <div className="gold-hairline h-[2px] w-full absolute top-0 inset-x-0" aria-hidden="true" />
         <Shell>
           <Reveal>
             <div className="max-w-3xl mb-14">
@@ -707,12 +710,13 @@ export default function Home({ onBook }: HomeProps) {
 
           {/* Contractual Guarantee Callout (Solid Obsidian Card + Subtle Brushed Gold Framing) */}
           <Reveal>
-            <div className="relative p-8 sm:p-10 rounded-2xl bg-ink text-paper border border-gold-bright/30 shadow-sm overflow-hidden">
-              <div className="gold-hairline h-px w-full absolute top-0 inset-x-0" aria-hidden="true" />
+            <div className="relative p-8 sm:p-10 rounded-2xl bg-ink text-paper border border-[#d4af37]/45 shadow-sm overflow-hidden">
+              <div className="gold-hairline h-[2px] w-full absolute top-0 inset-x-0" aria-hidden="true" />
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
                 <div className="max-w-2xl">
-                  <div className="text-xs font-mono text-gold-bright mb-2 tracking-wide uppercase">
-                    Contractual On-Time Guarantee
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/15 text-[11px] font-mono text-[#e5c158] mb-3 tracking-wide uppercase">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#e5c158]" aria-hidden="true" />
+                    <span>Contractual On-Time Guarantee</span>
                   </div>
                   <h3 className="font-display text-2xl sm:text-3xl text-paper font-normal mb-3 [text-wrap:balance]">
                     On time, or your entire build is free.
@@ -725,13 +729,13 @@ export default function Home({ onBook }: HomeProps) {
                   </p>
                 </div>
 
-                <div className="text-xs font-mono text-white/80 shrink-0 space-y-2.5 bg-[#14161c] p-5 rounded-xl border gold-seal">
+                <div className="text-xs font-mono text-white/80 shrink-0 space-y-2.5 bg-[#14161c] p-5 rounded-xl border border-[#d4af37]/40">
                   <div className="flex items-center gap-2">
-                    <span className="text-gold-bright font-bold">✓</span>
+                    <span className="text-[#e5c158] font-bold">✓</span>
                     <span>Written contractual guarantee</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-gold-bright font-bold">✓</span>
+                    <span className="text-[#e5c158] font-bold">✓</span>
                     <span>Fixed launch milestone</span>
                   </div>
                   <Link to="/terms/" className="text-signal-bright hover:underline block pt-2 font-medium border-t border-white/10">
@@ -792,9 +796,9 @@ export default function Home({ onBook }: HomeProps) {
                 </div>
               </div>
 
-              {/* Founder Photos Side (Rule 7: matched radius) */}
+              {/* Founder Photos Side (Rule 7: matched radius + brushed gold framing) */}
               <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-                <div className="p-3.5 rounded-2xl bg-paper border border-rule shadow-xs text-center">
+                <div className="p-3.5 rounded-2xl bg-paper border border-rule border-t-2 border-t-[#c59b27] shadow-xs text-center">
                   <div className="aspect-[4/5] rounded-xl overflow-hidden mb-3 bg-ink/5">
                     <img
                       src="/deepak.webp"
@@ -804,10 +808,10 @@ export default function Home({ onBook }: HomeProps) {
                     />
                   </div>
                   <h3 className="font-display text-base text-ink font-medium">Deepak Ravi</h3>
-                  <span className="text-[11px] font-mono text-muted block">Engineering &amp; Code</span>
+                  <span className="text-[11px] font-mono text-[#8a6510] block">Engineering &amp; Code</span>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-paper border border-rule shadow-xs text-center">
+                <div className="p-3.5 rounded-2xl bg-paper border border-rule border-t-2 border-t-[#c59b27] shadow-xs text-center">
                   <div className="aspect-[4/5] rounded-xl overflow-hidden mb-3 bg-ink/5">
                     <img
                       src="/geetha.webp"
@@ -817,7 +821,7 @@ export default function Home({ onBook }: HomeProps) {
                     />
                   </div>
                   <h3 className="font-display text-base text-ink font-medium">Geetha</h3>
-                  <span className="text-[11px] font-mono text-muted block">Design &amp; Layout</span>
+                  <span className="text-[11px] font-mono text-[#8a6510] block">Design &amp; Layout</span>
                 </div>
               </div>
             </div>
@@ -909,7 +913,7 @@ export default function Home({ onBook }: HomeProps) {
       {/* ── 12. Final Closing Call-to-Action (Solid Obsidian Surface) ──── */}
       {/* Rule 9: No glow orbs. Rule 17: Pure solid ink surface. Rule 12: No glassmorphism. Rule 5: No badge. */}
       <section className="py-24 sm:py-32 bg-ink text-paper text-center relative border-t border-white/10">
-        <div className="gold-hairline h-px w-full absolute top-0 inset-x-0" aria-hidden="true" />
+        <div className="gold-hairline h-[2px] w-full absolute top-0 inset-x-0" aria-hidden="true" />
         <Shell width="narrow">
           <Reveal>
             <div className="max-w-2xl mx-auto relative z-10">
