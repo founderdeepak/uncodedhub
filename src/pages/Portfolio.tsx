@@ -262,11 +262,11 @@ function FlagshipCaseStudyCard({
   const signatureTheme = project.themes[0];
 
   return (
-    <div className="bg-paper-raised border border-rule-strong border-t-2 border-t-[#c59b27] rounded-[24px] overflow-hidden shadow-sm hover:border-signal/50 transition-all duration-300 flex flex-col h-full">
+    <div className="bg-paper-raised border border-rule-strong border-t-2 border-t-[#c59b27] rounded-xl sm:rounded-[24px] overflow-hidden shadow-sm hover:border-signal/50 transition-all duration-300 flex flex-col h-full">
       {/* Top Browser Frame Preview */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink border-b border-rule group shrink-0">
-        <div className="flex items-center justify-between px-3.5 py-2 bg-ink text-paper text-[10px] font-mono border-b border-white/10 select-none gap-2">
-          <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center justify-between px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-ink text-paper text-[9px] sm:text-[10px] font-mono border-b border-white/10 select-none gap-2">
+          <div className="hidden sm:flex items-center gap-1.5 shrink-0">
             <span className="w-2 h-2 rounded-full bg-white/25 inline-block" />
             <span className="w-2 h-2 rounded-full bg-white/25 inline-block" />
             <span className="w-2 h-2 rounded-full bg-white/25 inline-block" />
@@ -275,7 +275,7 @@ function FlagshipCaseStudyCard({
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
             <span className="truncate">{project.id}.uncodedhub.com</span>
           </div>
-          <span className="text-[10px] text-[#e5c158] font-mono shrink-0">#{project.num}</span>
+          <span className="text-[9px] sm:text-[10px] text-[#e5c158] font-mono shrink-0">#{project.num}</span>
         </div>
 
         <img
@@ -285,7 +285,7 @@ function FlagshipCaseStudyCard({
           height={720}
           loading="lazy"
           decoding="async"
-          className="w-full h-[calc(100%-2rem)] object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="w-full h-[calc(100%-1.75rem)] sm:h-[calc(100%-2rem)] object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
         />
 
         <div className="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity z-20 flex items-center justify-center">
@@ -302,27 +302,27 @@ function FlagshipCaseStudyCard({
       </div>
 
       {/* Card Body */}
-      <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
-        <div className="space-y-3">
-          <div className="flex items-center justify-between gap-2 flex-wrap">
-            <span className="inline-block text-[10px] font-sans font-semibold px-2.5 py-0.5 rounded-full bg-signal/12 text-signal border border-signal/25">
+      <div className="p-3 sm:p-5 lg:p-6 flex flex-col flex-1 justify-between gap-3 sm:gap-4">
+        <div className="space-y-2 sm:space-y-3">
+          <div className="flex items-center justify-between gap-1.5 flex-wrap">
+            <span className="inline-block text-[9px] sm:text-[10px] font-sans font-semibold px-2 py-0.5 rounded-full bg-signal/12 text-signal border border-signal/25 truncate max-w-full">
               {badgeText}
             </span>
-            <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+            <span className="hidden sm:inline-block text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
               Live Concept
             </span>
           </div>
 
           <div>
-            <h3 className="font-display text-xl sm:text-2xl text-ink font-normal leading-tight">
+            <h3 className="font-display text-sm sm:text-xl lg:text-2xl text-ink font-normal leading-tight">
               {project.client}
             </h3>
-            <p className="text-ink-soft font-medium text-xs sm:text-sm mt-1 leading-snug">
+            <p className="text-ink-soft font-medium text-[11px] sm:text-sm mt-1 leading-snug line-clamp-2 sm:line-clamp-none">
               {headline}
             </p>
           </div>
 
-          <div className="pt-2 border-t border-rule/80 space-y-2 text-xs text-muted leading-relaxed">
+          <div className="hidden sm:block pt-2 border-t border-rule/80 space-y-2 text-xs text-muted leading-relaxed">
             <p>
               <strong className="text-ink font-medium">Focus: </strong>
               {challenge}
@@ -334,8 +334,8 @@ function FlagshipCaseStudyCard({
           </div>
         </div>
 
-        <div className="pt-3 border-t border-rule/80 space-y-3">
-          <div className="flex items-center justify-between gap-2">
+        <div className="pt-2.5 sm:pt-3 border-t border-rule/80 space-y-2.5 sm:space-y-3">
+          <div className="hidden sm:flex items-center justify-between gap-2">
             <span className="text-[11px] font-mono text-muted truncate">
               {signatureTheme.name} · {signatureTheme.style}
             </span>
@@ -351,12 +351,12 @@ function FlagshipCaseStudyCard({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <a
               href={project.url}
               target="_blank"
               rel="noreferrer noopener"
-              className="btn-primary !py-2.5 !px-3 text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer w-full text-center"
+              className="btn-primary !py-2 sm:!py-2.5 !px-2.5 sm:!px-3 text-[11px] sm:text-xs inline-flex items-center justify-center gap-1 cursor-pointer w-full text-center"
             >
               <span>Explore Demo</span>
               <span>↗</span>
@@ -364,9 +364,9 @@ function FlagshipCaseStudyCard({
             <button
               type="button"
               onClick={() => onOpenPreview(project)}
-              className="btn-secondary !py-2.5 !px-3 text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer bg-paper border border-rule-strong hover:border-signal w-full text-center"
+              className="btn-secondary !py-2 sm:!py-2.5 !px-2.5 sm:!px-3 text-[11px] sm:text-xs inline-flex items-center justify-center gap-1 cursor-pointer bg-paper border border-rule-strong hover:border-signal w-full text-center"
             >
-              <IconEye className="w-3.5 h-3.5" />
+              <IconEye className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
               <span>Inspect</span>
             </button>
           </div>
@@ -391,27 +391,27 @@ function SpecimenCard({
   return (
     <div
       id={`specimen-${project.id}`}
-      className="bg-paper-raised p-6 sm:p-8 border border-rule-strong hover:border-signal/50 card-lift flex flex-col justify-between rounded-2xl group shadow-xs transition-all duration-300 relative"
+      className="bg-paper-raised p-3 sm:p-6 lg:p-7 border border-rule-strong hover:border-signal/50 card-lift flex flex-col justify-between rounded-xl sm:rounded-2xl group shadow-xs transition-all duration-300 relative"
     >
       <div>
         {/* Studio Window Chrome Header */}
-        <div className="relative mb-5 overflow-hidden border border-rule-strong rounded-xl bg-paper shadow-xs group-hover:border-signal/40 transition-colors">
+        <div className="relative mb-3 sm:mb-5 overflow-hidden border border-rule-strong rounded-lg sm:rounded-xl bg-paper shadow-xs group-hover:border-signal/40 transition-colors">
           {/* Top Browser Bar */}
-          <div className="flex items-center justify-between px-3.5 py-2.5 bg-ink text-paper text-[10px] font-mono border-b border-white/10 select-none">
-            <div className="flex items-center gap-1.5">
+          <div className="flex items-center justify-between px-2.5 sm:px-3.5 py-1.5 sm:py-2.5 bg-ink text-paper text-[9px] sm:text-[10px] font-mono border-b border-white/10 select-none gap-1.5">
+            <div className="hidden sm:flex items-center gap-1.5 shrink-0">
               <span className="w-2.5 h-2.5 rounded-full bg-rose-500/90 inline-block" />
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400/90 inline-block" />
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400/90 inline-block" />
             </div>
 
-            <div className="flex items-center gap-2 text-white/80">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400" />
-              <span className="truncate max-w-[150px] sm:max-w-[220px]">
+            <div className="flex items-center gap-1.5 text-white/80 min-w-0">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+              <span className="truncate">
                 {project.id}.uncodedhub.com
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="hidden sm:flex items-center gap-2 shrink-0">
               <span className="text-[10px] text-signal-bright font-semibold tracking-wider font-mono">
                 {signatureTheme.style}
               </span>
@@ -453,48 +453,49 @@ function SpecimenCard({
         </div>
 
         {/* Sector Tag & Client Title */}
-        <div className="flex items-center justify-between gap-2 mb-2.5 flex-wrap">
-          <span className="card-tag font-mono text-[11px]">{project.sector}</span>
-          <span className="text-muted/70 font-mono text-[11px]">Live Concept · #{project.num}</span>
+        <div className="flex items-center justify-between gap-1.5 mb-1.5 sm:mb-2.5 flex-wrap">
+          <span className="card-tag font-mono text-[9px] sm:text-[11px] truncate max-w-full">{project.sector}</span>
+          <span className="hidden sm:inline text-muted/70 font-mono text-[11px]">Live Concept · #{project.num}</span>
         </div>
 
-        <h3 className="font-display text-2xl sm:text-3xl text-ink font-medium leading-snug">
+        <h3 className="font-display text-sm sm:text-xl lg:text-2xl text-ink font-medium leading-snug">
           <a
             href={project.url}
             target="_blank"
             rel="noreferrer noopener"
-            className="hover:text-signal transition-colors inline-flex items-center gap-1.5"
+            className="hover:text-signal transition-colors inline-flex items-center gap-1"
           >
             <span>{project.client}</span>
-            <span className="text-xs text-muted">↗</span>
+            <span className="text-[10px] sm:text-xs text-muted">↗</span>
           </a>
         </h3>
 
-        <p className="text-muted leading-relaxed mt-2 text-xs sm:text-sm line-clamp-2 [text-wrap:pretty]">
+        <p className="text-muted leading-relaxed mt-1 sm:mt-2 text-[11px] sm:text-sm line-clamp-2 [text-wrap:pretty]">
           {project.summary}
         </p>
       </div>
 
       {/* Focused Editorial Actions */}
-      <div className="mt-6 pt-4 border-t border-rule flex items-center justify-between gap-3 flex-wrap">
+      <div className="mt-3 sm:mt-6 pt-2.5 sm:pt-4 border-t border-rule flex items-center justify-between gap-2 flex-wrap">
         <a
           href={project.url}
           target="_blank"
           rel="noreferrer noopener"
-          className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-ink hover:text-signal transition-colors"
+          className="inline-flex items-center gap-1 text-[11px] sm:text-xs font-mono font-semibold text-ink hover:text-signal transition-colors"
         >
-          <span>View live demo</span>
+          <span>View demo</span>
           <span aria-hidden="true">↗</span>
         </a>
 
         <button
           type="button"
           onClick={() => onOpenPreview(project)}
-          className="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-ink px-3 py-1.5 rounded-full border border-rule hover:border-ink/35 bg-paper transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-mono text-muted hover:text-ink px-2 sm:px-3 py-1 sm:py-1.5 rounded-full border border-rule hover:border-ink/35 bg-paper transition-colors cursor-pointer"
           title="Inspect Desktop & Mobile viewports"
         >
-          <IconEye className="w-3.5 h-3.5" />
-          <span>Desktop / Mobile</span>
+          <IconEye className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+          <span className="sm:hidden">Inspect</span>
+          <span className="hidden sm:inline">Desktop / Mobile</span>
         </button>
       </div>
     </div>
@@ -756,7 +757,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             {flagshipProjects.map((flagship, idx) => (
               <Reveal key={flagship.project.id} delay={idx * 80}>
                 <FlagshipCaseStudyCard
@@ -946,7 +947,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
               </div>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-6">
               {filteredProjects.map((p) => (
                 <Reveal key={p.id}>
                   <SpecimenCard
