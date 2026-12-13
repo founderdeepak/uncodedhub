@@ -1,7 +1,7 @@
 import { useState, useMemo, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
-import { Reveal, Shell, Section, SectionHead } from '../components/primitives';
+import { Reveal, Section, SectionHead } from '../components/primitives';
 import { LogoMark } from '../components/Logo';
 import {
   IconEye,
@@ -249,7 +249,6 @@ function FlagshipCaseStudyCard({
   badgeText,
   headline,
   challenge,
-  approach,
   whySpecial,
 }: {
   project: Project;
@@ -263,69 +262,88 @@ function FlagshipCaseStudyCard({
   const signatureTheme = project.themes[0];
 
   return (
-    <div className="bg-paper-raised border border-rule-strong rounded-[24px] sm:rounded-[32px] p-4 sm:p-8 lg:p-10 shadow-sm hover:border-signal/50 transition-all duration-300">
-      <div className="grid lg:grid-cols-12 gap-8 items-center">
-        {/* Left Column: Story & Architecture */}
-        <div className="lg:col-span-5 flex flex-col justify-between h-full space-y-6">
-          <div>
-            <div className="flex items-center gap-2 mb-3 flex-wrap">
-              <span className="inline-block text-[10px] sm:text-[11px] font-sans font-semibold px-2.5 py-1 rounded-lg sm:rounded-full bg-signal/15 text-signal border border-signal/25 max-w-full break-words leading-tight">
-                {badgeText}
-              </span>
-              <span className="text-[11px] sm:text-xs font-mono text-muted">Specimen #{project.num}</span>
-              <span className="text-[10px] sm:text-[11px] font-mono text-emerald-600 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                Live Concept Build
-              </span>
-            </div>
+    <div className="bg-paper-raised border border-rule-strong border-t-2 border-t-[#c59b27] rounded-[24px] overflow-hidden shadow-sm hover:border-signal/50 transition-all duration-300 flex flex-col h-full">
+      {/* Top Browser Frame Preview */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink border-b border-rule group shrink-0">
+        <div className="flex items-center justify-between px-3.5 py-2 bg-ink text-paper text-[10px] font-mono border-b border-white/10 select-none gap-2">
+          <div className="flex items-center gap-1.5 shrink-0">
+            <span className="w-2 h-2 rounded-full bg-white/25 inline-block" />
+            <span className="w-2 h-2 rounded-full bg-white/25 inline-block" />
+            <span className="w-2 h-2 rounded-full bg-white/25 inline-block" />
+          </div>
+          <div className="flex items-center gap-1.5 text-white/80 min-w-0 truncate">
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
+            <span className="truncate">{project.id}.uncodedhub.com</span>
+          </div>
+          <span className="text-[10px] text-[#e5c158] font-mono shrink-0">#{project.num}</span>
+        </div>
 
-            <h3 className="font-display text-2xl sm:text-3xl text-ink font-normal leading-tight">
+        <img
+          src={signatureTheme.image}
+          alt={`${project.client} — ${signatureTheme.name}`}
+          width={1280}
+          height={720}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-[calc(100%-2rem)] object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+
+        <div className="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity z-20 flex items-center justify-center">
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="bg-signal hover:bg-signal-bright text-paper text-xs font-semibold px-4 py-2.5 rounded-full shadow-md transition-transform transform hover:scale-105 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>Open Live Demo</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+
+      {/* Card Body */}
+      <div className="p-5 sm:p-6 flex flex-col flex-1 justify-between gap-4">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <span className="inline-block text-[10px] font-sans font-semibold px-2.5 py-0.5 rounded-full bg-signal/12 text-signal border border-signal/25">
+              {badgeText}
+            </span>
+            <span className="text-[10px] font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+              Live Concept
+            </span>
+          </div>
+
+          <div>
+            <h3 className="font-display text-xl sm:text-2xl text-ink font-normal leading-tight">
               {project.client}
             </h3>
-
-            <p className="text-ink font-medium text-sm sm:text-base mt-2 leading-snug">
+            <p className="text-ink-soft font-medium text-xs sm:text-sm mt-1 leading-snug">
               {headline}
             </p>
           </div>
 
-          {/* Storytelling Breakdown: The Challenge & Approach */}
-          <div className="space-y-4 text-xs sm:text-sm">
-            <div className="p-3.5 bg-paper rounded-[12px] sm:rounded-[16px] border border-rule overflow-hidden">
-              <strong className="text-signal block font-mono text-[11px] uppercase tracking-wider mb-1">
-                The Business Challenge:
-              </strong>
-              <p className="text-muted leading-relaxed">{challenge}</p>
-            </div>
-
-            <div className="p-3.5 bg-paper rounded-[12px] sm:rounded-[16px] border border-rule overflow-hidden">
-              <strong className="text-ink-soft block font-mono text-[11px] uppercase tracking-wider mb-1">
-                Our Strategic Approach:
-              </strong>
-              <p className="text-muted leading-relaxed">{approach}</p>
-            </div>
-
-            <div className="p-3.5 bg-paper rounded-[12px] sm:rounded-[16px] border border-rule overflow-hidden">
-              <strong className="text-emerald-700 block font-mono text-[11px] uppercase tracking-wider mb-1">
-                Why This Wins Clients:
-              </strong>
-              <p className="text-muted leading-relaxed">{whySpecial}</p>
-            </div>
+          <div className="pt-2 border-t border-rule/80 space-y-2 text-xs text-muted leading-relaxed">
+            <p>
+              <strong className="text-ink font-medium">Focus: </strong>
+              {challenge}
+            </p>
+            <p>
+              <strong className="text-[#8a6510] font-medium">Outcome: </strong>
+              {whySpecial}
+            </p>
           </div>
+        </div>
 
-          {/* Signature Aesthetic Architecture Badge */}
-          <div className="p-3.5 bg-paper rounded-[12px] sm:rounded-[16px] border border-rule flex items-center justify-between gap-3 overflow-hidden">
-            <div>
-              <span className="text-[10px] font-mono text-muted uppercase tracking-wider block">
-                Signature Aesthetic:
-              </span>
-              <span className="text-ink font-medium text-xs sm:text-sm">
-                {signatureTheme.name} <span className="text-muted font-normal text-xs">({signatureTheme.style})</span>
-              </span>
-            </div>
-            <div className="flex items-center gap-1.5 shrink-0">
+        <div className="pt-3 border-t border-rule/80 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-mono text-muted truncate">
+              {signatureTheme.name} · {signatureTheme.style}
+            </span>
+            <div className="flex items-center gap-1 shrink-0">
               {signatureTheme.palette.map((color, cIdx) => (
                 <span
                   key={cIdx}
-                  className="w-3 h-3 rounded-full border border-black/10"
+                  className="w-2.5 h-2.5 rounded-full border border-black/15"
                   style={{ backgroundColor: color }}
                   title={color}
                 />
@@ -333,70 +351,24 @@ function FlagshipCaseStudyCard({
             </div>
           </div>
 
-          {/* Action CTAs: stacked full-width on mobile, 2-col on sm+ */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 w-full">
+          <div className="grid grid-cols-2 gap-2.5">
             <a
               href={project.url}
               target="_blank"
               rel="noreferrer noopener"
-              className="btn-primary !py-3 !px-4 text-xs inline-flex items-center justify-center gap-2 cursor-pointer shadow-sm w-full text-center"
+              className="btn-primary !py-2.5 !px-3 text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer w-full text-center"
             >
-              <span>Explore Live Demonstration</span>
+              <span>Explore Demo</span>
               <span>↗</span>
             </a>
             <button
               type="button"
               onClick={() => onOpenPreview(project)}
-              className="btn-secondary !py-3 !px-4 text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer bg-paper border border-rule-strong hover:border-signal w-full text-center"
+              className="btn-secondary !py-2.5 !px-3 text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer bg-paper border border-rule-strong hover:border-signal w-full text-center"
             >
               <IconEye className="w-3.5 h-3.5" />
-              <span>Inspect Viewport</span>
+              <span>Inspect</span>
             </button>
-          </div>
-        </div>
-
-        {/* Right Column: Visual Frame */}
-        <div className="lg:col-span-7">
-          <div className="relative aspect-[16/10] w-full rounded-[16px] sm:rounded-[20px] overflow-hidden bg-ink border border-rule-strong shadow-md group">
-            {/* Top Browser Bar: clean responsive layout without text collision */}
-            <div className="flex items-center justify-between px-3 sm:px-4 py-2.5 bg-ink text-paper text-[11px] font-mono border-b border-white/10 select-none gap-2">
-              <div className="flex items-center gap-1.5 shrink-0">
-                <span className="w-2.5 h-2.5 rounded-full bg-white/20 inline-block" />
-                <span className="w-2.5 h-2.5 rounded-full bg-white/20 inline-block" />
-                <span className="w-2.5 h-2.5 rounded-full bg-white/20 inline-block" />
-              </div>
-              <div className="flex items-center gap-1.5 text-white/80 min-w-0 truncate text-[10px] sm:text-[11px]">
-                <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-                <span className="truncate">{project.id}.uncodedhub.com</span>
-              </div>
-              <span className="hidden sm:inline-block text-[10px] text-signal-bright font-mono shrink-0">
-                {signatureTheme.style}
-              </span>
-            </div>
-
-            {/* Signature Showcase Image */}
-            <img
-              src={signatureTheme.image}
-              alt={`${project.client} — ${signatureTheme.name}`}
-              width={1280}
-              height={720}
-              loading="lazy"
-              decoding="async"
-              className="absolute inset-0 top-8 w-full h-[calc(100%-2rem)] object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-            />
-
-            {/* Hover Floating Overlay */}
-            <div className="absolute inset-0 bg-ink/60 opacity-0 group-hover:opacity-100 transition-opacity z-20 flex items-center justify-center gap-3">
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="bg-signal hover:bg-signal-bright text-paper text-xs font-semibold px-5 py-3 rounded-full shadow-md transition-transform transform hover:scale-105 inline-flex items-center gap-2 cursor-pointer"
-              >
-                <span>Launch Live Demonstration</span>
-                <span>↗</span>
-              </a>
-            </div>
           </div>
         </div>
       </div>
@@ -666,7 +638,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
 
       {/* ── CHAPTER 0: THE WORK EDIT — EDITORIAL PORTFOLIO HERO ── */}
       <section className="pt-10 md:pt-16 pb-14 border-b border-rule/60 relative overflow-hidden bg-paper">
-        <Shell>
+        <div className="w-full max-w-[1640px] mx-auto px-4 sm:px-8 xl:px-12">
           <Reveal>
             <span className="text-xs font-mono uppercase tracking-wider text-signal font-medium block mb-3">
               Independent Digital Design Studio · Bengaluru
@@ -761,12 +733,12 @@ export default function Work({ onBook }: { onBook: () => void }) {
               </span>
             </div>
           </div>
-        </Shell>
+        </div>
       </section>
 
       {/* ── LEVEL 1: THE THREE FEATURED FLAGSHIP CASE STUDIES ───── */}
       <section className="py-16 md:py-24 border-b border-rule/60 bg-paper">
-        <Shell>
+        <div className="w-full max-w-[1640px] mx-auto px-4 sm:px-8 xl:px-12">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-16">
               <span className="label text-signal block mb-3">
@@ -784,7 +756,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
             </div>
           </Reveal>
 
-          <div className="space-y-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {flagshipProjects.map((flagship, idx) => (
               <Reveal key={flagship.project.id} delay={idx * 80}>
                 <FlagshipCaseStudyCard
@@ -799,12 +771,12 @@ export default function Work({ onBook }: { onBook: () => void }) {
               </Reveal>
             ))}
           </div>
-        </Shell>
+        </div>
       </section>
 
       {/* ── MID-PAGE INTERSTITIAL TRUST CTA ─────────────────────── */}
       <section className="py-14 bg-ink text-paper border-y border-white/10">
-        <Shell>
+        <div className="w-full max-w-[1640px] mx-auto px-4 sm:px-8 xl:px-12">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
@@ -832,12 +804,12 @@ export default function Work({ onBook }: { onBook: () => void }) {
               </div>
             </div>
           </Reveal>
-        </Shell>
+        </div>
       </section>
 
       {/* ── LEVEL 2: CURATED INDUSTRY BUYING SUITES ─────────────── */}
       <section ref={collectionsRef} className="py-16 border-b border-rule/60 bg-paper-raised/30">
-        <Shell>
+        <div className="w-full max-w-[1640px] mx-auto px-4 sm:px-8 xl:px-12">
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
               <div>
@@ -974,7 +946,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
               </div>
             </div>
           ) : (
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {filteredProjects.map((p) => (
                 <Reveal key={p.id}>
                   <SpecimenCard
@@ -985,7 +957,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
               ))}
             </div>
           )}
-        </Shell>
+        </div>
       </section>
 
       {/* ── CHAPTER 4: VERIFIABLE PERFORMANCE PROOF ─────────────── */}
@@ -995,7 +967,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
           className="absolute -top-24 left-1/4 w-96 h-96 bg-signal/15 rounded-full blur-[100px] pointer-events-none"
         />
 
-        <Shell>
+        <div className="w-full max-w-[1640px] mx-auto px-4 sm:px-8 xl:px-12">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-16">
               <span className="label text-signal-bright block mb-3">
@@ -1030,12 +1002,12 @@ export default function Work({ onBook }: { onBook: () => void }) {
               </Reveal>
             ))}
           </div>
-        </Shell>
+        </div>
       </section>
 
       {/* ── CHAPTER 5: THE 7-DAY SPRINT DELIVERY PROCESS ─────────── */}
       <Section size="loose">
-        <Shell>
+        <div className="w-full max-w-[1640px] mx-auto px-4 sm:px-8 xl:px-12">
           <Reveal>
             <SectionHead
               index="02"
@@ -1062,12 +1034,12 @@ export default function Work({ onBook }: { onBook: () => void }) {
               </Reveal>
             ))}
           </div>
-        </Shell>
+        </div>
       </Section>
 
       {/* ── CHAPTER 6: FREQUENTLY ASKED QUESTIONS ───────────────── */}
       <section className="py-16 md:py-24 border-t border-rule/60 bg-paper-raised/40">
-        <Shell>
+        <div className="w-full max-w-[1640px] mx-auto px-4 sm:px-8 xl:px-12">
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-16">
               <span className="label text-signal block mb-3">
@@ -1096,7 +1068,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
               </Reveal>
             ))}
           </div>
-        </Shell>
+        </div>
       </section>
 
       {/* ── IN-PAGE VIEWPORT MODAL SIMULATOR ─────────────────────── */}
@@ -1209,7 +1181,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
 
       {/* ── CHAPTER 7: DIRECT FOUNDER ACCOUNTABILITY CLOSING CTA ── */}
       <section className="bg-ink text-paper py-20 border-t border-white/10">
-        <Shell>
+        <div className="w-full max-w-[1640px] mx-auto px-4 sm:px-8 xl:px-12">
           <Reveal>
             <div className="grid md:grid-cols-12 gap-8 items-center bg-white/[0.03] border border-white/10 rounded-[32px] p-8 sm:p-12">
               <div className="md:col-span-6 flex flex-col justify-between h-full">
@@ -1268,7 +1240,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
               </div>
             </div>
           </Reveal>
-        </Shell>
+        </div>
       </section>
     </>
   );
