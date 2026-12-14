@@ -46,8 +46,6 @@ export default function ServiceDetailPage({ onBook, serviceKey }: ServiceDetailP
     },
     offers: {
       '@type': 'Offer',
-      price: service.priceRangeInr.split('–')[0].replace(/[^0-9]/g, ''),
-      priceCurrency: 'INR',
       availability: 'https://schema.org/InStock',
       validFrom: '2026-01-01'
     }
@@ -66,7 +64,7 @@ export default function ServiceDetailPage({ onBook, serviceKey }: ServiceDetailP
     }))
   };
 
-  const priceDisplay = isInternational ? service.priceRangeUsd : service.priceRangeInr;
+  const priceDisplay = isInternational ? 'Custom Fixed Quote' : 'Custom Fixed Quote';
 
   return (
     <>

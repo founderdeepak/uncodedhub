@@ -563,7 +563,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                     India Projects (INR ₹)
                   </h3>
                   <p className="text-xs font-mono text-signal mb-4">
-                    Transparent milestone packages starting from ₹15,000
+                    Fixed milestone packages tailored to your project scope
                   </p>
 
                   <p className="text-muted text-xs sm:text-sm leading-relaxed mb-6">
@@ -971,13 +971,13 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
 
                   <div className="mb-6 pb-6 border-b border-rule">
                     <div className="flex items-baseline gap-2">
-                      <span className="font-display text-4xl sm:text-5xl font-bold text-ink">
-                        {region.pricing.starter}
+                      <span className="font-display text-3xl sm:text-4xl font-bold text-ink">
+                        Custom Fixed Quote
                       </span>
-                      <span className="text-xs font-mono text-muted">/ one-time</span>
+                      <span className="text-xs font-mono text-muted">/ scoped upfront</span>
                     </div>
                     <div className="flex items-center justify-between text-xs font-mono text-signal mt-1">
-                      <span>{isInternational ? `${region.currencyCode} · Remote Delivery` : 'Starts from ₹15,000 INR (GST Eligible)'}</span>
+                      <span>{isInternational ? `${region.currencyCode} · Remote Delivery` : 'INR · GST Eligible'}</span>
                       <span className="text-muted">⏱ 3–5 Working Days</span>
                     </div>
                   </div>
@@ -1040,13 +1040,13 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
 
                   <div className="mb-6 pb-6 border-b border-rule">
                     <div className="flex items-baseline gap-2">
-                      <span className="font-display text-4xl sm:text-5xl font-bold text-ink">
-                        {region.pricing.growth}
+                      <span className="font-display text-3xl sm:text-4xl font-bold text-ink">
+                        Custom Fixed Quote
                       </span>
-                      <span className="text-xs font-mono text-muted">/ one-time</span>
+                      <span className="text-xs font-mono text-muted">/ scoped upfront</span>
                     </div>
                     <div className="flex items-center justify-between text-xs font-mono text-signal mt-1">
-                      <span>{isInternational ? `${region.currencyCode} · Direct Founder Sprint` : 'Starts from ₹20,000 INR (GST Eligible)'}</span>
+                      <span>{isInternational ? `${region.currencyCode} · Direct Founder Sprint` : 'INR · Direct Founder Sprint (GST Eligible)'}</span>
                       <span className="text-muted">⏱ 7 Days (On Time or Free)</span>
                     </div>
                   </div>
@@ -1109,13 +1109,13 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
 
                   <div className="mb-6 pb-6 border-b border-rule">
                     <div className="flex items-baseline gap-2">
-                      <span className="font-display text-4xl sm:text-5xl font-bold text-ink">
-                        {region.pricing.bespoke}
+                      <span className="font-display text-3xl sm:text-4xl font-bold text-ink">
+                        Custom Fixed Quote
                       </span>
-                      <span className="text-xs font-mono text-muted">/ one-time</span>
+                      <span className="text-xs font-mono text-muted">/ scoped upfront</span>
                     </div>
                     <div className="flex items-center justify-between text-xs font-mono text-signal mt-1">
-                      <span>{isInternational ? `${region.currencyCode} · Custom Architecture` : 'Starts from ₹50,000 INR (GST Eligible)'}</span>
+                      <span>{isInternational ? `${region.currencyCode} · Custom Architecture` : 'INR · Custom Architecture (GST Eligible)'}</span>
                       <span className="text-muted">⏱ 10–14 Working Days</span>
                     </div>
                   </div>
