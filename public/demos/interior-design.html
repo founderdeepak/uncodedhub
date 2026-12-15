@@ -1997,17 +1997,10 @@
     <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
       <span style="background: var(--accent); color: var(--accent-contrast); font-weight: 700; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase;">LIVE PROTOTYPE</span>
       <span style="color:#aaa;">Sector: Luxury Residential Interior Architecture</span>
-      <button onclick="openPitchModal()" style="background: transparent; border: 1px solid var(--accent); color: var(--accent); padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.76rem; font-weight: 600; display: inline-flex; align-items: center; gap: 0.35rem;">
-        <span>Why We Built This First</span> →
-      </button>
+      
     </div>
 
-    <div style="display: flex; align-items: center; gap: 0.4rem;">
-      <span style="color: #999; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 0.25rem;">Theme:</span>
-      <button class="tc-btn active" data-theme="warm-heritage" onclick="switchTheme('warm-heritage', this)">Warm Heritage</button>
-      <button class="tc-btn" data-theme="obsidian-luxe" onclick="switchTheme('obsidian-luxe', this)">Obsidian Luxe</button>
-      <button class="tc-btn" data-theme="avant-garde" onclick="switchTheme('avant-garde', this)">Avant-Garde</button>
-    </div>
+    
   </div>
 
 
@@ -2022,11 +2015,11 @@
       </div>
 
       <nav class="nav-links">
-        <a href="#portfolio">Completed Residences</a>
-        <a href="#standards">The Meridian Difference</a>
-        <a href="#process">3-Step Process</a>
-        <a href="#guarantees">Fixed Guarantees</a>
-        <a href="#faq">Client FAQ</a>
+        <a href="#portfolio">Projects</a>
+        <a href="#standards">Why Us</a>
+        <a href="#process">Our Process</a>
+        <a href="#guarantees">Guarantees</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
       <div class="nav-cta">
@@ -2787,116 +2780,10 @@
   </script>
 
   <!-- Uncoded Hub Studio Pitch & Cover Letter Modal -->
-  <div class="pitch-modal-backdrop" id="uncodedPitchModal" onclick="handleBackdropClick(event)">
-    <div class="pitch-modal-card">
-      <button class="pitch-close-btn" onclick="closePitchModal()" title="Close dialog">✕</button>
-      
-      <!-- Header matching Uncoded Hub site -->
-      <div class="uh-popup-header">
-        <div class="uh-brand-group">
-          <img src="/logo-medium.webp" alt="Uncoded Hub" class="uh-brand-logo-img">
-          <div>
-            <div class="uh-brand-name">Uncoded Hub</div>
-            <div class="uh-brand-sub">Two-Person Studio · Bengaluru</div>
-          </div>
-        </div>
-        <span class="uh-badge-studio">7-Day Sprint Prototype</span>
-      </div>
-
-      <!-- Founders Introduction Row with Real Photos -->
-      <div class="founders-row">
-        <div class="founders-photos">
-          <div class="founder-pic-box">
-            <img src="/deepak.webp" alt="Deepak, co-founder" class="founder-pic">
-            <span class="founder-name">Deepak</span>
-            <span class="founder-role">Engineering</span>
-          </div>
-          <div class="founder-pic-box">
-            <img src="/geetha.webp" alt="Geetha, co-founder" class="founder-pic">
-            <span class="founder-name">Geetha</span>
-            <span class="founder-role">Design &amp; Strategy</span>
-          </div>
-        </div>
-        <div class="founders-intro">
-          <h2>Why We Hand-Built This Live Prototype For Your Business Before Asking For A Rupee.</h2>
-          <p>A personal note from Deepak &amp; Geetha to the founder or practice director reviewing this website.</p>
-        </div>
-      </div>
-
-      <div class="pitch-body">
-        <p>Dear Founder / Business Owner,</p>
-        <p>Most digital agencies pitch generic 40-page PDF decks, throw around corporate jargon, and demand lakhs before proving they understand a single thing about your real clients. <strong>We do the opposite: we do the work first.</strong></p>
-
-        <!-- Customer Empathy & 50ms Trust Insight -->
-        <div class="insight-card">
-          <h4>The 50-Millisecond Silent Decision</h4>
-          <p>When a prospective client or patient searches for your service in your city, they don't judge your years of dedication or credentials on paper. <strong>They judge you in the first 50 milliseconds based on visual certainty.</strong> In high-ticket services, clients do not buy a service—they buy <em>relief from the fear of making an expensive mistake</em>. If your site takes 4+ seconds to load, breaks on mobile, or looks like a template from 2018, over 70% bounce silently and hire the competitor who looks established.</p>
-        </div>
-
-        <!-- What this prototype delivers -->
-        <div class="insight-card">
-          <h4>What This Live Prototype Solves For Your Business</h4>
-          <p>We didn't build an aesthetic brochure. We built a high-conversion client acquisition engine: sub-1.5s load time on Indian mobile 4G networks, upfront service clarity, interactive self-qualification tools, and direct 1-tap WhatsApp consultation. It answers your prospect's unvoiced fears before they ever hesitate.</p>
-        </div>
-
-        <!-- Our Belief from About page -->
-        <div class="belief-card">
-          <div class="belief-quote">
-            "Uncoded Hub is a brother and sister who got tired of watching competent, high-quality businesses lose work to worse competitors simply because the competitor had a faster, clearer website."
-          </div>
-          <div class="commitments-grid">
-            <div class="comm-item">
-              <strong>1. Senior Delivery Only</strong>
-              No hidden junior team, no account managers. Deepak and Geetha engineer and design every single line.
-            </div>
-            <div class="comm-item">
-              <strong>2. 7-Day Turnaround</strong>
-              Live and launched in 7 working days flat—not 3 months of agency delays.
-            </div>
-            <div class="comm-item">
-              <strong>3. 100% Asset Ownership</strong>
-              Domain, hosting, code, and content in your name from day one with zero monthly platform lock-ins.
-            </div>
-          </div>
-        </div>
-
-        <!-- Free 3-Page PDF Lead Magnet -->
-        <div class="lead-magnet-box">
-          <div>
-            <span class="lm-badge">FREE 3-PAGE STRATEGIC BRIEFING</span>
-            <div class="lm-title">The High-Trust Advantage: Why Top Local Businesses Dominate</div>
-            <p class="lm-desc">An executive 3-page publication on why delaying a website costs you clients, the 4 flagship privileges, our 7-day sprint blueprint, and the Uncoded Hub studio philosophy.</p>
-          </div>
-          <a href="/downloads/the-high-trust-advantage.pdf" download="The_High_Trust_Advantage_Uncoded_Hub.pdf" target="_blank" rel="noopener noreferrer" class="lm-download-btn">
-            <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download 3-Page PDF
-          </a>
-        </div>
-      </div>
-
-      <div class="pitch-actions">
-        <button class="pitch-cta-dismiss" onclick="closePitchModal()">Explore Live Demo Specimen ↓</button>
-        <a href="https://wa.me/918660819023?text=Hi%20Deepak%20%26%20Geetha,%20I%20am%20viewing%20the%20live%20demo%20and%20want%20to%20discuss%20claiming%20it%20for%20my%20business." class="pitch-cta-wa" target="_blank" rel="noopener noreferrer">
-          Claim This Website on WhatsApp (+91 8660819023) →
-        </a>
-      </div>
-    </div>
-  </div>
+  
 
   <!-- Floating Right-Corner Lead Magnet Button & Pop-out Speech Bubble -->
-  <div class="lead-magnet-floating-widget" id="leadMagnetWidget">
-    <div class="lm-speech-bubble" id="lmSpeechBubble" onclick="openPitchModal()">
-      <button class="lm-bubble-close" onclick="closeLeadMagnetBubble(event)" title="Dismiss bubble">✕</button>
-      <span class="lm-bubble-badge">FREE 3-PAGE STRATEGY BRIEFING</span>
-      <div class="lm-bubble-title">Why Top Businesses Win Local Clients</div>
-      <div class="lm-bubble-sub">The 50ms trust decision, our 7-day sprint blueprint &amp; the studio philosophy.</div>
-      <div class="lm-bubble-cta">Read Pitch &amp; Download 3-Page PDF →</div>
-    </div>
-    <button class="lm-floating-btn" onclick="openPitchModal()" title="Free 3-Page Executive Guide">
-      <span class="lm-btn-icon-wrap"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
-      <span>Free 3-Page Guide</span>
-      <span class="lm-pulse-ping"></span>
-    </button>
-  </div>
+  
 
 
   <script>
@@ -2945,14 +2832,7 @@
       }
     });
 
-    // Gentle auto-open for first-time visitors after 15 seconds
-    window.addEventListener('DOMContentLoaded', function() {
-      setTimeout(function() {
-        if (!localStorage.getItem('uncoded_pitch_viewed')) {
-          openPitchModal();
-        }
-      }, 15000);
-    });
+    
 
     /* ==========================================================================
        1. THEME SWITCHER

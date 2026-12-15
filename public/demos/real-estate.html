@@ -1814,12 +1814,7 @@
         Demo 02 &bull; Prime Real Estate &amp; Private Advisory Specimen
       </span>
 
-      <div style="display: flex; align-items: center; gap: 0.4rem;">
-        <span style="color: #A3B8AD; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 0.25rem;">Theme:</span>
-        <button class="tc-btn active" onclick="switchTheme('british-racing', this)">British Racing</button>
-        <button class="tc-btn" onclick="switchTheme('obsidian-penthouse', this)">Obsidian Penthouse</button>
-        <button class="tc-btn" onclick="switchTheme('monaco-ivory', this)">Monaco Ivory</button>
-      </div>
+      
     </div>
     <div style="display: flex; align-items: center; gap: 16px;">
       <span style="background: rgba(197,160,89,0.2); color: #E5C378; border: 1px solid rgba(197,160,89,0.45); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 3px;">
@@ -1840,12 +1835,12 @@
       </div>
 
       <nav class="nav-links">
-        <a href="#inventory">Verified Estates</a>
-        <a href="#diligence-slider">14-Point Title Forensic</a>
-        <a href="#investment-estimator">Acquisition Calculator</a>
-        <a href="#partner-profile">Principal Advisory</a>
-        <a href="#process">Acquisition Protocol</a>
-        <a href="#fiduciary">Buyer-Side Fiduciary</a>
+        <a href="#inventory">Properties</a>
+        <a href="#diligence-slider">Title Check</a>
+        <a href="#investment-estimator">Calculator</a>
+        <a href="#partner-profile">About Us</a>
+        <a href="#process">Our Process</a>
+        <a href="#fiduciary">Why Us</a>
       </nav>
 
       <div class="nav-cta">
@@ -2508,86 +2503,10 @@
   </footer>
 
   <!-- Uncoded Hub Studio Popup Modal -->
-  <div class="pitch-modal-backdrop" id="uncodedPitchModal" onclick="handleBackdropClick(event)">
-    <div class="pitch-modal-card">
-      <button class="pitch-close-btn" onclick="closePitchModal()" title="Close dialog">&times;</button>
-      
-      <div class="uh-popup-header">
-        <div class="uh-brand-group">
-          <img src="../logo-medium.webp" alt="Uncoded Hub Logo" class="uh-brand-logo-img" onerror="this.style.display='none'">
-          <div>
-            <div class="uh-brand-name">Uncoded Hub</div>
-            <div class="uh-brand-tag">Boutique Web Engineering Studio</div>
-          </div>
-        </div>
-        <div style="font-family: var(--font-mono); font-size: 11px; background: rgba(197,160,89,0.15); color: #8F702A; padding: 4px 10px; border-radius: 20px; font-weight: 700;">
-          DEMO SPECIMEN 02 OF 50
-        </div>
-      </div>
-
-      <div class="pitch-headline">
-        You Are Viewing a Live Real Estate Specimen.
-      </div>
-      <div class="pitch-subhead">
-        Notice how fast this page rendered, the interactive 14-point title comparison slider, and the high-trust fiduciary copywriting? This is the bespoke standard we build for your business in a 7-day sprint.
-      </div>
-
-      <div class="pitch-body-section">
-        <!-- Direct Founders from About page -->
-        <div class="founders-row">
-          <div class="founders-photos">
-            <img src="../deepak.webp" alt="Deepak, Co-Founder & Technical Architect" class="founder-photo-ring">
-            <img src="../geetha.webp" alt="Geetha, Co-Founder & Design Director" class="founder-photo-ring">
-          </div>
-          <div class="founders-text">
-            <h4>Built Directly by Deepak &amp; Geetha</h4>
-            <div class="founders-role">Technical Architect &amp; Head of Design &bull; Uncoded Hub</div>
-            <p class="founders-bio">We don't use junior subcontractors or generic theme templates. Deepak hand-codes every component for sub-second speed, while Geetha crafts bespoke typography and conversion psychology.</p>
-          </div>
-        </div>
-
-        <!-- Strategy Insight -->
-        <div class="insight-card">
-          <h4>What This Live Prototype Solves For Your Business</h4>
-          <p>We didn't build a pretty brochure. We built a high-intent client acquisition engine: sub-1.2s mobile load time, zero portal lead-leakage, interactive title diligence proof, and frictionless WhatsApp briefing.</p>
-        </div>
-
-        <!-- Free 3-Page Strategic PDF Lead Magnet -->
-        <div class="lead-magnet-box">
-          <div>
-            <span class="lm-badge">FREE 3-PAGE STRATEGIC BRIEFING</span>
-            <div class="lm-title">The High-Trust Advantage: Why Top Local Businesses Dominate</div>
-            <p class="lm-desc">An executive 3-page publication on why delaying a website costs you clients, the 4 flagship privileges, our 7-day sprint blueprint, and the Uncoded Hub studio philosophy.</p>
-          </div>
-          <a href="/downloads/the-high-trust-advantage.pdf" download="The_High_Trust_Advantage_Uncoded_Hub.pdf" target="_blank" rel="noopener noreferrer" class="lm-download-btn">
-            Download 3-Page PDF &rarr;
-          </a>
-        </div>
-      </div>
-
-      <div class="pitch-actions">
-        <button class="pitch-cta-dismiss" onclick="closePitchModal()">Explore Live Specimen &darr;</button>
-        <a href="https://wa.me/918660819023?text=Hi%20Deepak%20%26%20Geetha,%20I%20am%20viewing%20the%20real%20estate%20demo%20and%20want%20to%20discuss%20claiming%20it%20for%20my%20business." class="pitch-cta-wa" target="_blank" rel="noopener noreferrer">
-          Claim This Website on WhatsApp (+91 86608 19023) &rarr;
-        </a>
-      </div>
-    </div>
-  </div>
+  
 
   <!-- Floating Right-Corner Lead Magnet Button & Pop-out Speech Bubble -->
-  <div class="lead-magnet-floating-widget" id="leadMagnetWidget">
-    <div class="lm-speech-bubble" id="lmSpeechBubble" onclick="openPitchModal()">
-      <button class="lm-bubble-close" onclick="closeLeadMagnetBubble(event)" title="Dismiss bubble">&times;</button>
-      <span class="lm-bubble-badge">FREE 3-PAGE STRATEGY BRIEFING</span>
-      <div class="lm-bubble-title">Why Top Businesses Win Local Clients</div>
-      <div class="lm-bubble-sub">The 50ms trust decision, our 7-day sprint blueprint &amp; the studio philosophy.</div>
-      <div class="lm-bubble-cta">Read Pitch &amp; Download 3-Page PDF &rarr;</div>
-    </div>
-    <button class="lm-floating-btn" onclick="openPitchModal()" title="Free 3-Page Executive Guide">
-      <span class="lm-btn-icon-wrap">&darr;</span>
-      <span>Free 3-Page Guide</span>
-    </button>
-  </div>
+  
 
   <script>
 

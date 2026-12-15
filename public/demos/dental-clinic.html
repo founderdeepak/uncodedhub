@@ -1753,12 +1753,7 @@
     </div>
     <div style="display: flex; align-items: center; gap: 16px;">
       
-      <div style="display: flex; align-items: center; gap: 0.4rem; margin-right: 12px;">
-        <span style="color: #A3B8AD; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;">Theme:</span>
-        <button class="tc-btn active" onclick="switchTheme('nordic-clinical', this)">Nordic Clinical</button>
-        <button class="tc-btn" onclick="switchTheme('obsidian-aesthetic', this)">Obsidian Spa</button>
-        <button class="tc-btn" onclick="switchTheme('ivory-sanctuary', this)">Ivory Sanctuary</button>
-      </div>
+      
       <span style="background: rgba(37,211,102,0.15); color: #25D366; border: 1px solid rgba(37,211,102,0.35); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 9px; border-radius: 3px;">
         Demo 03 &bull; Dental Clinics &amp; Aesthetics
       </span>
@@ -1777,12 +1772,12 @@
       </div>
 
       <nav class="nav-links">
-        <a href="#specialties">Clinical Specialties</a>
-        <a href="#transformation">Smile Transformation</a>
-        <a href="#doctor">Lead Clinician</a>
-        <a href="#comfort">Painless Protocol</a>
-        <a href="#aligner-estimator">Smile Estimator</a>
-        <a href="#pricing">Transparent Pricing</a>
+        <a href="#specialties">Treatments</a>
+        <a href="#transformation">Before &amp; After</a>
+        <a href="#doctor">About Us</a>
+        <a href="#comfort">Our Process</a>
+        <a href="#aligner-estimator">Cost Guide</a>
+        <a href="#pricing">Pricing</a>
       </nav>
 
       <div class="nav-cta">
@@ -2484,118 +2479,10 @@
   </footer>
 
   <!-- Uncoded Hub Studio Pitch & Cover Letter Modal -->
-  <div class="pitch-modal-backdrop" id="uncodedPitchModal" onclick="handleBackdropClick(event)">
-    <div class="pitch-modal-card">
-      <button class="pitch-close-btn" onclick="closePitchModal()" title="Close dialog">✕</button>
-      
-      <!-- Header matching Uncoded Hub site -->
-      <div class="uh-popup-header">
-        <div class="uh-brand-group">
-          <img src="../logo-medium.webp" alt="Uncoded Hub" class="uh-brand-logo-img">
-          <div>
-            <div class="uh-brand-name">Uncoded Hub</div>
-            <div class="uh-brand-sub">Two-Person Studio · Bengaluru</div>
-          </div>
-        </div>
-        <span class="uh-badge-studio">7-Day Sprint Prototype</span>
-      </div>
-
-      <!-- Founders Introduction Row with Real Photos -->
-      <div class="founders-row">
-        <div class="founders-photos">
-          <div class="founder-pic-box">
-            <img src="../deepak.webp" alt="Deepak, co-founder" class="founder-pic">
-            <span class="founder-name">Deepak</span>
-            <span class="founder-role">Engineering</span>
-          </div>
-          <div class="founder-pic-box">
-            <img src="../geetha.webp" alt="Geetha, co-founder" class="founder-pic">
-            <span class="founder-name">Geetha</span>
-            <span class="founder-role">Design &amp; Strategy</span>
-          </div>
-        </div>
-        <div class="founders-intro">
-          <h2>Why We Hand-Built This Live Prototype For Your Practice Before Asking For A Rupee.</h2>
-          <p>A personal note from Deepak &amp; Geetha to the practice director or clinician reviewing this specimen.</p>
-        </div>
-      </div>
-
-      <div class="pitch-body">
-        <p>Dear Practice Director / Clinician,</p>
-        <p>Most digital agencies pitch generic 40-page PDF decks, throw around corporate jargon, and demand upfront retainers before proving they understand a single thing about your real patients. <strong>We do the opposite: we do the work first.</strong></p>
-
-        <!-- Patient Empathy & 50ms Trust Insight -->
-        <div class="insight-card">
-          <h4>The 50-Millisecond Silent Decision</h4>
-          <p>When a prospective patient in your city searches for smile design or implantology, they don't judge your years of post-graduate surgical training on paper. <strong>They judge your clinical standard in the first 50 milliseconds based on visual certainty.</strong> In high-value healthcare, patients do not buy a commodity—they buy <em>relief from the fear of pain, botched aesthetics, and surprise bills</em>. If your clinic site takes 4+ seconds to load, breaks on mobile, or looks like a template from 2018, over 70% bounce silently to the competitor who projects medical authority.</p>
-        </div>
-
-        <!-- What this prototype delivers -->
-        <div class="insight-card">
-          <h4>What This Live Prototype Solves For Your Practice</h4>
-          <p>We didn't build an aesthetic brochure. We built a high-conversion patient trust engine: sub-1.2s load time on Indian mobile 4G networks, complete fee transparency, interactive smile transformation comparison, handheld anxiety stop-signal protocols, and direct 1-tap WhatsApp consultation. It answers patient fears before they ever hesitate.</p>
-        </div>
-
-        <!-- Our Belief from About page -->
-        <div class="belief-card">
-          <div class="belief-quote">
-            &ldquo;Uncoded Hub is a brother and sister who got tired of watching competent, high-quality businesses lose work to worse competitors simply because the competitor had a faster, clearer website.&rdquo;
-          </div>
-          <div class="commitments-grid">
-            <div class="comm-item">
-              <strong>1. Senior Delivery Only</strong>
-              No hidden junior team, no account managers. Deepak and Geetha engineer and design every single line.
-            </div>
-            <div class="comm-item">
-              <strong>2. 7-Day Turnaround</strong>
-              Live and launched in 7 working days flat—not 3 months of agency delays.
-            </div>
-            <div class="comm-item">
-              <strong>3. 100% Asset Ownership</strong>
-              Domain, hosting, code, and content in your name from day one with zero monthly platform lock-ins.
-            </div>
-          </div>
-        </div>
-
-        <!-- Free 3-Page PDF Lead Magnet -->
-        <div class="lead-magnet-box">
-          <div>
-            <span class="lm-badge">FREE 3-PAGE STRATEGIC BRIEFING</span>
-            <div class="lm-title">The High-Trust Advantage: Why Top Local Practices Dominate</div>
-            <p class="lm-desc">An executive 3-page publication on why delaying a website costs you patients, the 4 flagship privileges, our 7-day sprint blueprint, and the Uncoded Hub studio philosophy.</p>
-          </div>
-          <a href="/downloads/the-high-trust-advantage.pdf" download="The_High_Trust_Advantage_Uncoded_Hub.pdf" target="_blank" rel="noopener noreferrer" class="lm-download-btn">
-            Download 3-Page PDF &rarr;
-          </a>
-        </div>
-      </div>
-
-      <div class="pitch-actions">
-        <button class="pitch-cta-dismiss" onclick="closePitchModal()">Explore Live Specimen &darr;</button>
-        <a href="https://wa.me/918660819023?text=Hi%20Deepak%20%26%20Geetha,%20I%20am%20viewing%20the%20Willowmere%20Dental%20demo%20and%20want%20to%20discuss%20claiming%20it%20for%20my%20practice." class="pitch-cta-wa" target="_blank" rel="noopener noreferrer">
-          Claim This Prototype on WhatsApp (+91 8660819023) &rarr;
-        </a>
-      </div>
-    </div>
-  </div>
+  
 
   <!-- Floating Right-Corner Lead Magnet Button & Pop-out Speech Bubble -->
-  <div class="lead-magnet-floating-widget" id="leadMagnetWidget">
-    <div class="lm-speech-bubble" id="lmSpeechBubble" onclick="openPitchModal()">
-      <button class="lm-bubble-close" onclick="closeLeadMagnetBubble(event)" title="Dismiss bubble">✕</button>
-      <span class="lm-bubble-badge">FREE 3-PAGE STRATEGY BRIEFING</span>
-      <div class="lm-bubble-title">Why Top Practices Win Private Patients</div>
-      <div class="lm-bubble-sub">The 50ms trust decision, our 7-day sprint blueprint &amp; the studio philosophy.</div>
-      <div class="lm-bubble-cta">Read Pitch &amp; Download 3-Page PDF &rarr;</div>
-    </div>
-    <button class="lm-floating-btn" onclick="openPitchModal()" title="Free 3-Page Executive Guide">
-      <span class="lm-btn-icon-wrap">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      </span>
-      <span>Free 3-Page Guide</span>
-      <span class="lm-pulse-ping"></span>
-    </button>
-  </div>
+  
 
   <!-- Interactive Scripts -->
   <script>

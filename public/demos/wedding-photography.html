@@ -2242,12 +2242,7 @@
       </div>
       <div class="specimen-actions">
 
-        <div style="display: flex; align-items: center; gap: 0.4rem; margin-right: 12px;">
-          <span style="color: #999; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em;">Theme:</span>
-          <button class="tc-btn active" onclick="switchTheme('editorial-chiaroscuro', this)">Editorial</button>
-          <button class="tc-btn" onclick="switchTheme('noir-monochrome', this)">Noir Dark</button>
-          <button class="tc-btn" onclick="switchTheme('french-provence', this)">Provence</button>
-        </div>
+        
         <a href="/portfolio/" class="specimen-btn specimen-btn-back">&larr; Return to Portfolio</a>
         <a href="https://wa.me/918660819023?text=Hi%20Deepak%20%26%20Geetha,%20I%20am%20exploring%20the%20Wedding%20Photography%20demo%20and%20want%20to%20discuss%20a%20bespoke%20website%20for%20my%20studio." class="specimen-btn specimen-btn-wa" target="_blank" rel="noopener noreferrer">WhatsApp Studio</a>
         <a href="https://uncodedhub.com/#book" class="specimen-btn specimen-btn-agency">Book Custom Sprint</a>
@@ -2266,11 +2261,11 @@
       </div>
 
       <nav class="nav-links">
-        <a href="#films">Recent Love Stories</a>
-        <a href="#slider">Color Science</a>
-        <a href="#directors">The Founders</a>
-        <a href="#keepsakes">Archival Keepsakes</a>
-        <a href="#investment">Investment</a>
+        <a href="#films">Stories</a>
+        <a href="#slider">Our Style</a>
+        <a href="#directors">About Us</a>
+        <a href="#keepsakes">Albums</a>
+        <a href="#investment">Packages</a>
       </nav>
 
       <div class="nav-cta">
@@ -2921,82 +2916,10 @@
   <!-- ==========================================================================
        FOUNDERS PITCH MODAL
        ========================================================================== -->
-  <div class="pitch-modal-backdrop" id="uncodedPitchModal" onclick="handleBackdropClick(event)">
-    <div class="pitch-modal-card">
-      <button class="pitch-close-btn" onclick="closePitchModal()" title="Close dialog">&#10005;</button>
-      
-      <div class="uh-popup-header">
-        <div class="uh-brand-group">
-          <img src="../logo-medium.webp" alt="Uncoded Hub" class="uh-brand-logo-img">
-          <div>
-            <div class="uh-brand-name">Uncoded Hub</div>
-            <div class="uh-brand-sub">Two-Person Web Design Studio &bull; Bengaluru</div>
-          </div>
-        </div>
-        <span class="uh-badge-studio">7-Day Sprint Prototype</span>
-      </div>
-
-      <div class="founders-row">
-        <div class="founders-photos">
-          <div class="founder-pic-box">
-            <img src="../deepak.webp" alt="Deepak, co-founder" class="founder-pic">
-            <span class="founder-name">Deepak</span>
-            <span class="founder-role">Engineering</span>
-          </div>
-          <div class="founder-pic-box">
-            <img src="../geetha.webp" alt="Geetha, co-founder" class="founder-pic">
-            <span class="founder-name">Geetha</span>
-            <span class="founder-role">Design &amp; Strategy</span>
-          </div>
-        </div>
-        <div class="founders-intro">
-          <h2>Why We Hand-Built This Live Prototype For Your Studio Before Asking For A Rupee.</h2>
-          <p>A personal note from Deepak &amp; Geetha to the founder or director reviewing this website.</p>
-        </div>
-      </div>
-
-      <div class="pitch-body">
-        <p>Dear Studio Founder,</p>
-        <p>Most digital agencies pitch generic 40-page PDF decks, throw around corporate jargon, and demand lakhs before proving they understand a single thing about your real clients. <strong>We do the opposite: we do the work first.</strong></p>
-
-        <div class="insight-card">
-          <h4>The 50-Millisecond Silent Decision</h4>
-          <p>When an engaged couple searches for a luxury wedding photographer, they don't read resumes. <strong>They judge your caliber in the first 50 milliseconds based on visual certainty.</strong> In high-ticket destination weddings, couples aren't just buying photographs—they are buying relief from the anxiety of trusting the most sacred weekend of their life to a stranger. If your site takes 4+ seconds to load, breaks on mobile, or looks like a template from 2018, over 70% bounce silently and hire the competitor who looks established.</p>
-        </div>
-
-        <div class="insight-card">
-          <h4>What This Live Prototype Solves For Your Business</h4>
-          <p>We didn't build an aesthetic brochure. We built a high-conversion client acquisition engine: sub-1.0s load time on mobile 4G networks, upfront service clarity, interactive weekend exclusivity checkers, and direct 1-tap WhatsApp consultation routing.</p>
-        </div>
-
-        <div class="lead-magnet-box">
-          <div>
-            <span class="lm-badge">FREE 3-PAGE STRATEGIC BRIEFING</span>
-            <div class="lm-title">The High-Trust Advantage: Why Top Local Businesses Dominate</div>
-            <p class="lm-desc">An executive 3-page publication on why delaying a website costs you clients, the 4 flagship privileges, our 7-day sprint blueprint, and the Uncoded Hub studio philosophy.</p>
-          </div>
-          <a href="/downloads/the-high-trust-advantage.pdf" download="The_High_Trust_Advantage_Uncoded_Hub.pdf" target="_blank" rel="noopener noreferrer" class="lm-download-btn">
-            Download 3-Page PDF &rarr;
-          </a>
-        </div>
-      </div>
-
-      <div class="pitch-actions">
-        <button class="pitch-cta-dismiss" onclick="closePitchModal()">Explore Live Demo Specimen &darr;</button>
-        <a href="https://wa.me/918660819023?text=Hi%20Deepak%20%26%20Geetha,%20I%20am%20viewing%20the%20Wedding%20Photography%20live%20demo%20and%20want%20to%20discuss%20claiming%20it%20for%20my%20studio." class="pitch-cta-wa" target="_blank" rel="noopener noreferrer">
-          Claim This Website on WhatsApp (+91 86608 19023) &rarr;
-        </a>
-      </div>
-    </div>
-  </div>
+  
 
   <!-- Floating Right-Corner Lead Magnet Button -->
-  <div class="lead-magnet-floating-widget" id="leadMagnetWidget">
-    <button class="lm-floating-btn" onclick="openPitchModal()" title="Free 3-Page Executive Guide">
-      <span>Free 3-Page Studio Guide</span>
-      <span class="lm-pulse-ping"></span>
-    </button>
-  </div>
+  
 
   <!-- ==========================================================================
        SCRIPTS: SLIDER, DATE CHECKER, CURRENCY, MODAL
