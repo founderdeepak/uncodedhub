@@ -12,6 +12,7 @@ Disallow: /client/
 Disallow: /client-bonus/
 Disallow: /linkedin-dispatch/
 Disallow: /team-outreach/
+Disallow: /mindset
 Disallow: /mindset.html
 
 # Dedicated AI Answer Engines & Grounding Bots (Explicitly Allowed)
