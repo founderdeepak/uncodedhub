@@ -739,13 +739,13 @@ export default function Work({ onBook }: { onBook: () => void }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-10 pt-6 border-t border-rule/80">
             <div className="flex items-baseline gap-3">
               <strong className="font-display text-3xl text-ink font-normal">50</strong>
-              <span className="text-xs font-mono text-muted uppercase tracking-wider">
+              <span className="text-xs font-mono text-muted">
                 Live Concepts · Explore, interact, and experience
               </span>
             </div>
             <div className="flex items-baseline gap-3">
               <strong className="font-display text-3xl text-ink font-normal">6</strong>
-              <span className="text-xs font-mono text-muted uppercase tracking-wider">
+              <span className="text-xs font-mono text-muted">
                 Industry Groups · Find your business category
               </span>
             </div>
@@ -797,7 +797,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div>
-                <span className="text-xs font-mono uppercase tracking-wider text-signal-bright block mb-1.5">
+                <span className="text-xs font-mono text-signal-bright block mb-1.5">
                   Your Business. Your Website.
                 </span>
                 <h3 className="font-display text-2xl sm:text-3xl text-paper font-normal">
@@ -876,7 +876,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
                   <button
                     key={s.id}
                     onClick={() => setSelectedSector(s.id)}
-                    className={`text-xs font-sans px-4 py-2.5 rounded-full transition-all duration-200 cursor-pointer flex items-center gap-2 ${
+                    className={`text-xs font-sans px-4 py-2.5 rounded-full transition-colors duration-200 cursor-pointer flex items-center gap-2 ${
                       isActive
                         ? 'bg-signal text-paper font-semibold shadow-md'
                         : 'bg-paper border border-rule-strong text-ink hover:text-signal hover:border-signal/50 shadow-xs'
@@ -912,7 +912,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
             <div className="p-6 bg-paper rounded-[24px] border border-rule shadow-xs mb-12">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                 <div>
-                  <span className="text-[11px] font-mono text-signal uppercase tracking-wider block mb-1">
+                  <span className="text-[11px] font-mono text-signal block mb-1">
                     Sector Suite · {activeSectorData.count} Working Demonstrations
                   </span>
                   <h3 className="font-display text-xl sm:text-2xl text-ink font-medium">
@@ -1117,7 +1117,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
                 <button
                   type="button"
                   onClick={() => setPreviewDevice('desktop')}
-                  className={`px-3 py-1.5 text-xs rounded-full transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 text-xs rounded-full transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                     previewDevice === 'desktop'
                       ? 'bg-signal text-paper font-semibold'
                       : 'text-white/70 hover:text-white'
@@ -1129,7 +1129,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
                 <button
                   type="button"
                   onClick={() => setPreviewDevice('tablet')}
-                  className={`px-3 py-1.5 text-xs rounded-full transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 text-xs rounded-full transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                     previewDevice === 'tablet'
                       ? 'bg-signal text-paper font-semibold'
                       : 'text-white/70 hover:text-white'
@@ -1141,7 +1141,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
                 <button
                   type="button"
                   onClick={() => setPreviewDevice('mobile')}
-                  className={`px-3 py-1.5 text-xs rounded-full transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 text-xs rounded-full transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                     previewDevice === 'mobile'
                       ? 'bg-signal text-paper font-semibold'
                       : 'text-white/70 hover:text-white'
@@ -1177,7 +1177,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
             {/* Iframe Viewport Frame */}
             <div className="flex-1 bg-paper-sunk flex items-center justify-center p-2 sm:p-4 overflow-hidden relative">
               <div
-                className={`h-full bg-paper rounded-[14px] overflow-hidden shadow-lg border border-rule transition-all duration-300 relative ${
+                className={`h-full bg-paper rounded-[14px] overflow-hidden shadow-lg border border-rule transition-colors duration-300 relative ${
                   previewDevice === 'desktop'
                     ? 'w-full'
                     : previewDevice === 'tablet'

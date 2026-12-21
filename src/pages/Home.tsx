@@ -418,7 +418,7 @@ export default function Home({ onBook }: HomeProps) {
           <Reveal>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
               <div className="max-w-2xl">
-                <div className="text-xs font-mono text-signal uppercase tracking-wider mb-2">
+                <div className="text-xs font-mono text-signal mb-2">
                   Selected Work · Live Concepts
                 </div>
                 <h2 className="font-display text-3xl sm:text-5xl text-ink font-normal tracking-tight [text-wrap:balance]">
@@ -1034,7 +1034,7 @@ export default function Home({ onBook }: HomeProps) {
                   href="https://wa.me/918660819023?text=Hi%20Deepak%20and%20Geetha,%20I'd%20like%20to%20discuss%20a%20website%20for%20my%20business."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-8 py-4 rounded-full border border-white/20 hover:border-white/40 text-paper font-mono text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-2 bg-[#181c24]"
+                  className="px-8 py-4 rounded-full border border-white/20 hover:border-white/40 text-paper font-mono text-xs transition-colors inline-flex items-center gap-2 bg-[#181c24]"
                 >
                   <span>WhatsApp Co-Founders Directly</span>
                   <span>↗</span>

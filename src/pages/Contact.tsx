@@ -140,7 +140,7 @@ export default function Contact() {
                       key={h.name}
                       onClick={() => setHost(h)}
                       aria-pressed={active}
-                      className={`px-5 py-2 rounded-full text-xs font-mono transition-all flex items-center gap-2 cursor-pointer ${
+                      className={`px-5 py-2 rounded-full text-xs font-mono transition-colors flex items-center gap-2 cursor-pointer ${
                         active
                           ? 'bg-ink text-paper font-medium shadow-xs'
                           : 'text-muted hover:text-ink'
@@ -385,7 +385,6 @@ export default function Contact() {
 
       {/* ── Cinematic Dark Chapter: Handover Protocol ───────────── */}
       <section className="bg-ink text-paper py-24 sm:py-32 relative overflow-hidden border-y border-white/10">
-        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-signal/10 rounded-full blur-[140px] pointer-events-none -z-10" />
 
         <Shell>
           <Reveal>
@@ -601,7 +600,7 @@ function BriefForm() {
   if (status === 'sent') {
     return (
       <div className="pop-in bg-paper-sunken border border-rule-strong rounded-[24px] p-8 md:p-12 text-center">
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-signal/10 text-signal font-mono text-xs uppercase tracking-wider mb-4">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-signal/10 text-signal font-mono text-xs mb-4">
           ✓ BRIEF RECEIVED
         </span>
         <h3 className="font-display text-3xl text-ink font-medium">Thanks, {form.name.split(' ')[0]}.</h3>

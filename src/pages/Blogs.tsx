@@ -147,7 +147,7 @@ export default function Blogs() {
                   className="w-full bg-paper-raised border border-rule-strong px-5 py-3.5 pl-11 text-sm text-ink placeholder:text-muted rounded-full focus:outline-none focus:border-ink transition-colors shadow-xs"
                 />
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-muted text-sm select-none">
-                  ⚲
+                  Search
                 </span>
                 {searchQuery && (
                   <button
@@ -175,7 +175,7 @@ export default function Blogs() {
               <div className="flex flex-wrap gap-2.5 mt-8 pt-6 border-t border-rule">
                 <button
                   onClick={() => navigate('/blog/')}
-                  className={`px-5 py-2.5 rounded-full text-xs font-mono transition-all cursor-pointer ${
+                  className={`px-5 py-2.5 rounded-full text-xs font-mono transition-colors cursor-pointer ${
                     activeNiche === 'all'
                       ? 'bg-ink text-paper font-medium shadow-xs'
                       : 'bg-paper-raised border border-rule-strong text-muted hover:text-ink hover:border-ink'
@@ -189,7 +189,7 @@ export default function Blogs() {
                     <button
                       key={niche}
                       onClick={() => navigate(`/blog/industries/${niche}/`)}
-                      className={`px-5 py-2.5 rounded-full text-xs font-mono transition-all cursor-pointer ${
+                      className={`px-5 py-2.5 rounded-full text-xs font-mono transition-colors cursor-pointer ${
                         active
                           ? 'bg-ink text-paper font-medium shadow-xs'
                           : 'bg-paper-raised border border-rule-strong text-muted hover:text-ink hover:border-ink'
@@ -211,7 +211,7 @@ export default function Blogs() {
           {/* Empty Search Results State */}
           {filtered.length === 0 && (
             <div className="py-20 text-center border border-rule-strong bg-paper-raised rounded-[28px] p-8 sm:p-12 my-8 shadow-xs">
-              <span className="text-xs font-mono text-signal uppercase tracking-wider block mb-3">
+              <span className="text-xs font-mono text-signal block mb-3">
                 ZERO RESULTS FOUND
               </span>
               <h3 className="font-display text-3xl text-ink">No articles match your search</h3>
@@ -232,7 +232,6 @@ export default function Blogs() {
           {isNicheView && pillarPost && !searchQuery && (
             <Reveal className="mb-20">
               <div className="p-8 sm:p-14 border border-signal/40 bg-paper-raised rounded-[32px] relative overflow-hidden shadow-xs">
-                <div className="absolute top-0 right-0 w-80 h-80 bg-signal/10 rounded-full blur-[100px] pointer-events-none -z-10" />
 
                 <div className="mb-6">
                   <span className="card-tag">

@@ -353,7 +353,7 @@ export default function Services({ onBook }: ServicesProps) {
                 <span>Written Scope · 50/50 Milestone Terms</span>
               </div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper border border-rule text-ink font-mono text-xs">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 <span>On Time or 100% Free Guarantee</span>
               </div>
             </div>
@@ -401,7 +401,7 @@ export default function Services({ onBook }: ServicesProps) {
                   href="#business-website"
                   className="p-4 rounded-2xl bg-paper-sunken border-2 border-signal/40 hover:border-signal transition-colors flex flex-col justify-between group relative"
                 >
-                  <span className="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-signal text-paper font-mono text-[9px] uppercase tracking-wider font-bold">
+                  <span className="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full bg-signal text-paper font-mono text-[9px] font-bold">
                     Recommended
                   </span>
                   <span className="text-[11px] font-mono uppercase text-signal tracking-wider block mb-1">
@@ -452,7 +452,7 @@ export default function Services({ onBook }: ServicesProps) {
 
                 <a
                   href="#packages-comparison"
-                  className="px-6 py-4 rounded-full border border-rule-strong hover:border-signal text-ink font-mono text-xs uppercase tracking-wider transition-colors bg-paper-raised inline-flex items-center gap-2"
+                  className="px-6 py-4 rounded-full border border-rule-strong hover:border-signal text-ink font-mono text-xs transition-colors bg-paper-raised inline-flex items-center gap-2"
                 >
                   <span>Compare Packages &amp; Pricing</span>
                   <span>↓</span>
@@ -464,7 +464,7 @@ export default function Services({ onBook }: ServicesProps) {
                   rel="noopener noreferrer"
                   className="text-xs font-mono text-muted hover:text-signal transition-colors inline-flex items-center gap-1.5 px-3 py-2"
                 >
-                  <span>💬 WhatsApp: +91 86608 19023</span>
+                  <span>WhatsApp: +91 86608 19023</span>
                   <span>↗</span>
                 </a>
               </div>
@@ -531,7 +531,7 @@ export default function Services({ onBook }: ServicesProps) {
           </div>
 
           <div className="mt-8 p-5 rounded-2xl bg-paper border border-rule text-xs font-mono text-muted max-w-4xl mx-auto flex items-start gap-3">
-            <span className="text-signal text-base shrink-0">💡</span>
+            <span className="text-signal text-base shrink-0">�</span>
             <p className="mb-0 leading-relaxed">
               <strong>Planning a website redesign?</strong> We audit your existing website’s performance, keyword rankings, and URL structure first and set up careful 1:1 301 redirects. We decline patching fragile legacy code, and instead execute clean modernizations into fast React.
             </p>
@@ -586,20 +586,20 @@ export default function Services({ onBook }: ServicesProps) {
                 <Reveal key={pkg.id} delay={idx * 50}>
                   <div
                     id={pkg.id}
-                    className={`p-6 sm:p-7 rounded-[26px] h-full flex flex-col justify-between transition-all scroll-mt-28 ${
+                    className={`p-6 sm:p-7 rounded-[26px] h-full flex flex-col justify-between transition-colors scroll-mt-28 ${
                       pkg.popular
                         ? 'bg-paper-raised border-2 border-signal relative shadow-xl ring-4 ring-signal/5'
                         : 'bg-paper border border-rule hover:border-signal/50 shadow-xs'
                     }`}
                   >
                     {pkg.popular && (
-                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-signal text-paper font-mono text-[10px] font-bold uppercase tracking-wider shadow-sm whitespace-nowrap">
+                      <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-signal text-paper font-mono text-[10px] font-bold shadow-sm whitespace-nowrap">
                         ★ Most Popular · Highest ROI
                       </div>
                     )}
 
                     <div>
-                      <span className="font-mono text-[11px] uppercase tracking-wider text-muted font-semibold block mb-1">
+                      <span className="font-mono text-[11px] text-muted font-semibold block mb-1">
                         {pkg.tierNum}
                       </span>
                       <h3 className="font-display text-xl sm:text-2xl text-ink font-medium mb-1">
@@ -639,7 +639,7 @@ export default function Services({ onBook }: ServicesProps) {
                       <button
                         type="button"
                         onClick={handleBooking}
-                        className={`w-full py-3 rounded-full font-mono text-xs tracking-wider uppercase font-semibold transition-all cursor-pointer text-center ${
+                        className={`w-full py-3 rounded-full font-mono text-xs font-semibold transition-colors cursor-pointer text-center ${
                           pkg.popular
                             ? 'bg-signal text-paper hover:bg-ink shadow-md'
                             : 'bg-paper-raised border border-rule-strong hover:border-ink text-ink'
@@ -666,7 +666,7 @@ export default function Services({ onBook }: ServicesProps) {
             <div className="mb-14 p-8 sm:p-10 rounded-[28px] bg-paper-sunken border-2 border-signal/30 shadow-md">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 mb-8 border-b border-rule">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-signal/10 text-signal font-mono text-xs font-bold uppercase tracking-wider mb-3">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-signal/10 text-signal font-mono text-xs font-bold mb-3">
                     <span>Included Studio Deliverables</span>
                   </div>
                   <h3 className="font-display text-2xl sm:text-4xl text-ink font-normal tracking-tight">
@@ -680,7 +680,7 @@ export default function Services({ onBook }: ServicesProps) {
                   <span className="font-display text-2xl sm:text-3xl font-bold text-signal block">
                     INCLUDED
                   </span>
-                  <span className="text-[10px] font-mono text-muted uppercase tracking-wider">
+                  <span className="text-[10px] font-mono text-muted">
                     With Every Sprint
                   </span>
                 </div>
@@ -714,8 +714,8 @@ export default function Services({ onBook }: ServicesProps) {
             <div className="p-8 sm:p-10 rounded-[28px] bg-gradient-to-br from-paper to-paper-sunken border-2 border-signal/40 max-w-5xl mx-auto shadow-lg mb-12">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 font-mono text-xs font-bold uppercase tracking-wider mb-2">
-                    <span>🛡️ Zero-Risk Pre-Payment Guarantee</span>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 font-mono text-xs font-bold mb-2">
+                    <span>Zero-Risk Pre-Payment Guarantee</span>
                   </div>
                   <h3 className="font-display text-2xl sm:text-3xl text-ink font-normal">
                     Inspect Your Live Demo Before Paying a Single Rupee.
@@ -750,7 +750,7 @@ export default function Services({ onBook }: ServicesProps) {
           <Reveal>
             <div className="p-6 sm:p-8 rounded-2xl bg-paper-sunken border border-rule max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono">
               <div className="text-muted leading-relaxed">
-                🛡️ <strong>Get a fixed price for your project:</strong> Your exact price depends on the agreed pages, features, and integrations. We will provide an exact, itemized written quote during your free 20-minute discovery call before you commit to anything.
+                <strong>Get a fixed price for your project:</strong> Your exact price depends on the agreed pages, features, and integrations. We will provide an exact, itemized written quote during your free 20-minute discovery call before you commit to anything.
               </div>
               <button
                 type="button"
@@ -766,12 +766,11 @@ export default function Services({ onBook }: ServicesProps) {
 
       {/* ── 04. Our 5-Step Process (From Discovery to Launch) ─────────── */}
       <section className="py-20 sm:py-28 bg-ink text-paper relative overflow-hidden border-t border-white/10" id="our-process">
-        <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 bg-signal/10 rounded-full blur-[140px] pointer-events-none -z-10" />
 
         <Shell>
           <Reveal>
             <div className="max-w-3xl mb-16">
-              <span className="text-signal font-mono text-xs font-semibold uppercase tracking-wider block mb-3">
+              <span className="text-signal font-mono text-xs font-semibold block mb-3">
                 EXECUTION RIGOR · ZERO BUREAUCRACY
               </span>
               <h2 className="font-display text-3xl sm:text-5xl text-paper font-normal tracking-tight mb-4">
@@ -900,7 +899,7 @@ export default function Services({ onBook }: ServicesProps) {
             <div className="p-8 sm:p-12 rounded-[28px] bg-paper border-2 border-signal/60 max-w-4xl mx-auto shadow-md">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
-                  <span className="px-3 py-1 rounded-full bg-signal text-paper font-mono text-[11px] font-bold uppercase tracking-wider inline-block mb-3">
+                  <span className="px-3 py-1 rounded-full bg-signal text-paper font-mono text-[11px] font-bold inline-block mb-3">
                     Contractual Commitment
                   </span>
                   <h3 className="font-display text-2xl sm:text-3xl text-ink font-normal">
@@ -962,7 +961,7 @@ export default function Services({ onBook }: ServicesProps) {
             <div className="p-6 rounded-[22px] bg-signal/5 border border-signal/20 h-full flex flex-col justify-between">
               <div>
                 <span className="text-signal font-mono text-xs uppercase font-bold tracking-wider block mb-2">
-                  ⚡ What We Excel At
+                  What We Excel At
                 </span>
                 <h3 className="font-display text-lg text-ink font-medium mb-2">
                   High-Performance Custom Websites
@@ -993,7 +992,7 @@ export default function Services({ onBook }: ServicesProps) {
 
           <div className="grid md:grid-cols-3 gap-6">
             <div className="p-8 rounded-[24px] bg-paper border border-rule shadow-xs">
-              <span className="text-signal font-mono text-xs font-semibold uppercase tracking-wider block mb-3">
+              <span className="text-signal font-mono text-xs font-semibold block mb-3">
                 01 · Total Ownership
               </span>
               <h3 className="font-display text-xl text-ink font-medium mb-3">
@@ -1005,7 +1004,7 @@ export default function Services({ onBook }: ServicesProps) {
             </div>
 
             <div className="p-8 rounded-[24px] bg-paper border border-rule shadow-xs">
-              <span className="text-signal font-mono text-xs font-semibold uppercase tracking-wider block mb-3">
+              <span className="text-signal font-mono text-xs font-semibold block mb-3">
                 02 · Included Warranty
               </span>
               <h3 className="font-display text-xl text-ink font-medium mb-3">
@@ -1017,7 +1016,7 @@ export default function Services({ onBook }: ServicesProps) {
             </div>
 
             <div className="p-8 rounded-[24px] bg-paper border border-rule shadow-xs">
-              <span className="text-signal font-mono text-xs font-semibold uppercase tracking-wider block mb-3">
+              <span className="text-signal font-mono text-xs font-semibold block mb-3">
                 03 · Room to Grow
               </span>
               <h3 className="font-display text-xl text-ink font-medium mb-3">
@@ -1057,7 +1056,7 @@ export default function Services({ onBook }: ServicesProps) {
               />
               <div>
                 <h3 className="font-display text-xl text-ink font-medium">Deepak</h3>
-                <span className="text-xs font-mono text-signal uppercase tracking-wider block mb-2 font-semibold">
+                <span className="text-xs font-mono text-signal block mb-2 font-semibold">
                   Co-Founder &amp; Technical Architect
                 </span>
                 <p className="text-muted text-xs sm:text-sm leading-relaxed">
@@ -1076,7 +1075,7 @@ export default function Services({ onBook }: ServicesProps) {
               />
               <div>
                 <h3 className="font-display text-xl text-ink font-medium">Geetha</h3>
-                <span className="text-xs font-mono text-signal uppercase tracking-wider block mb-2 font-semibold">
+                <span className="text-xs font-mono text-signal block mb-2 font-semibold">
                   Co-Founder &amp; Head of Design
                 </span>
                 <p className="text-muted text-xs sm:text-sm leading-relaxed">
@@ -1087,7 +1086,7 @@ export default function Services({ onBook }: ServicesProps) {
           </div>
 
           <div className="p-6 rounded-2xl bg-paper border border-rule text-xs font-mono text-muted text-center max-w-2xl mx-auto">
-            ⚡ <strong>Single-Threaded Production:</strong> We accept a maximum of 2 active sprints at any time to guarantee undivided attention and flawless on-time delivery.
+            <strong>Single-Threaded Production:</strong> We accept a maximum of 2 active sprints at any time to guarantee undivided attention and flawless on-time delivery.
           </div>
         </Shell>
       </section>
@@ -1244,7 +1243,7 @@ export default function Services({ onBook }: ServicesProps) {
                   href="https://wa.me/918660819023?text=Hi%20Deepak%20and%20Geetha,%20I'd%20like%20to%20discuss%20a%20website%20project%20for%20my%20business."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-8 py-4 rounded-full border border-rule-strong hover:border-ink text-ink font-mono text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-2 bg-paper-raised"
+                  className="px-8 py-4 rounded-full border border-rule-strong hover:border-ink text-ink font-mono text-xs transition-colors inline-flex items-center gap-2 bg-paper-raised"
                 >
                   <span>WhatsApp Co-Founders Directly</span>
                   <span>↗</span>

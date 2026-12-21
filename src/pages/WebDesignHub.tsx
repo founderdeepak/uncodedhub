@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { Reveal, Shell } from '../components/primitives';
-import { NICHES, NICHE_PILLAR_SLUGS } from '../lib/blog';
+import { NICHES } from '../lib/blog';
 import { NICHE_LANDING_DATA } from '../data/nicheLandingData';
 import { BANGALORE_LOCALITIES } from '../data/bangaloreLocalities';
 import { GLOBAL_MARKETS_DATA } from '../data/globalMarketsData';
@@ -349,7 +349,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
 
       {/* ── Breadcrumb & Global Location Ribbon ────────────────────────── */}
       <div className="bg-paper border-b border-rule py-3">
-        <Shell>
+        <div className="w-full max-w-[1600px] mx-auto px-5 sm:px-8 xl:px-12">
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-muted">
               <Link to="/" className="hover:text-ink transition-colors">
@@ -362,81 +362,80 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <Link
                 to="/web-design/bangalore/"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-signal/10 hover:bg-signal/20 text-signal font-mono text-[11px] transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-signal/10 hover:bg-signal/20 text-signal font-mono text-xs transition-colors"
               >
-                <span>📍 Bangalore Studio &amp; 100 Localities →</span>
+                <span>Bangalore Studio · 100 Localities →</span>
               </Link>
               <Link
                 to="/markets/"
-                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper border border-rule hover:border-signal/50 text-muted hover:text-ink font-mono text-[11px] transition-colors"
+                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper border border-rule hover:border-signal/50 text-muted hover:text-ink font-mono text-xs transition-colors"
               >
-                <span>🌐 Global Delivery in 20+ Countries →</span>
+                <span>Global Delivery · 20+ Countries →</span>
               </Link>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper border border-rule text-ink font-mono text-[11px]">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                <span>7-Day Guarantee: On Time or Free</span>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper border border-rule text-ink font-mono text-xs">
+                <span className="w-1.5 h-1.5 rounded-full bg-signal" aria-hidden="true" />
+                <span>On Time or 100% Free</span>
               </div>
             </div>
           </div>
-        </Shell>
+        </div>
       </div>
 
-      {/* ── 01. Central Customer-Centric Hero Section ─────────────────── */}
-      <section className="pt-12 sm:pt-20 pb-16 sm:pb-24 bg-paper relative overflow-hidden border-b border-rule">
-        <Shell>
+      {/* ── 01. Central Customer-Centric Hero Section (Full-Width) ──── */}
+      <section className="pt-8 sm:pt-12 pb-12 sm:pb-16 bg-paper relative overflow-hidden border-b border-rule">
+        <div className="w-full max-w-[1600px] mx-auto px-5 sm:px-8 xl:px-12">
           <Reveal>
-            <div className="grid lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-7">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper-sunken border border-rule text-signal font-mono text-xs mb-6">
-                  <span>Custom Websites · Built for Businesses That Think Bigger</span>
-                </div>
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-6">
+                <p className="text-xs font-mono text-signal font-medium mb-3">
+                  Custom Websites · Built for Businesses That Think Bigger
+                </p>
 
-                <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-ink font-normal tracking-tight leading-[1.05] mb-6">
+                <h1 className="font-display text-4xl sm:text-5xl xl:text-[3.75rem] text-ink font-normal tracking-tight leading-[1.04] mb-5 [text-wrap:balance]">
                   Your business deserves a website that looks as good as the work you do.
                 </h1>
 
-                <p className="text-muted text-base sm:text-lg leading-relaxed max-w-2xl mb-6">
-                  We build custom, high-performance websites for ambitious businesses that want to stand out, earn trust, and turn more visitors into enquiries.
+                <p className="text-muted text-base sm:text-lg leading-relaxed max-w-2xl mb-6 [text-wrap:pretty]">
+                  We combine thoughtful design, hand-coded engineering, and conversion-focused architecture so businesses in Bengaluru, London, New York, Dubai, and beyond earn trust in the first 50 milliseconds.
                 </p>
 
-                <div className="p-5 rounded-2xl bg-paper-sunken border border-rule mb-8 max-w-2xl">
-                  <p className="text-xs sm:text-sm text-ink-soft leading-relaxed mb-0 font-sans">
-                    <strong>We combine thoughtful design, custom development, and conversion-focused experiences</strong> to help businesses build credibility and win customers — from Bengaluru clinics and London architecture studios to New York law firms and Dubai hospitality resorts.
-                  </p>
-                </div>
-
                 {/* Primary Call-to-Actions */}
-                <div className="flex flex-wrap items-center gap-4">
+                <div className="flex flex-wrap items-center gap-3.5">
                   <button
                     type="button"
                     onClick={handleBooking}
-                    className="btn-primary !px-8 !py-4 text-sm rounded-full shadow-md cursor-pointer inline-flex items-center gap-2 whitespace-nowrap"
+                    className="btn-hero-cta group cursor-pointer whitespace-nowrap"
                   >
-                    <span>Book a Free Discovery Call</span>
-                    <span>→</span>
+                    <span className="flex items-center gap-2.5">
+                      <span className="w-2 h-2 rounded-full bg-butter" aria-hidden="true" />
+                      <span>Book a Free Discovery Call</span>
+                    </span>
+                    <span className="btn-hero-cta-badge" aria-hidden="true">
+                      →
+                    </span>
                   </button>
 
                   <a
                     href="#fifty-industries"
-                    className="px-6 py-4 rounded-full border border-rule-strong hover:border-signal text-ink font-mono text-xs transition-colors bg-paper-raised inline-flex items-center gap-2 whitespace-nowrap"
+                    className="px-6 py-3.5 rounded-full border border-rule-strong hover:border-signal text-ink font-mono text-xs transition-colors bg-paper-raised inline-flex items-center gap-2 whitespace-nowrap"
                   >
                     <span>Explore 50 Live Demos</span>
-                    <span>↓</span>
+                    <span aria-hidden="true">↓</span>
                   </a>
 
                   <a
                     href="https://wa.me/918660819023?text=Hi%20Deepak%20and%20Geetha,%20I'd%20like%20to%20discuss%20a%20website%20project%20for%20my%20business."
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-mono text-muted hover:text-signal transition-colors inline-flex items-center gap-1.5 px-3 py-2"
+                    className="text-xs font-mono text-muted hover:text-signal transition-colors inline-flex items-center gap-1.5 px-3 py-2 whitespace-nowrap"
                   >
                     <span>WhatsApp: +91 86608 19023</span>
-                    <span>↗</span>
+                    <span aria-hidden="true">↗</span>
                   </a>
                 </div>
               </div>
 
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-6">
                 <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-rule-strong shadow-[var(--shadow-lift)] bg-paper-sunken">
                   <img
                     src="/images/pages/webdesign-sprint.webp"
@@ -467,7 +466,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
               </div>
             </div>
           </Reveal>
-        </Shell>
+        </div>
       </section>
 
       {/* ── 02. Two Clear Buying Paths (One Studio, Two Markets) ──────── */}
@@ -629,23 +628,68 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
         </Shell>
       </section>
 
-      {/* ── 03. 50 Industries: Built Around How Your Business Works ──── */}
-      <section className="py-20 sm:py-28 bg-paper" id="fifty-industries">
-        <Shell>
+      {/* ── 03. 50 Industries: Auto-Sliding Categories + 4-Col Grid ───── */}
+      <section className="py-16 sm:py-24 bg-paper" id="fifty-industries">
+        <div className="w-full max-w-[1600px] mx-auto px-5 sm:px-8 xl:px-12">
           <Reveal>
             <div className="max-w-3xl mb-12">
-              <span className="card-tag mb-3">CUSTOM DIGITAL ARCHITECTURE</span>
+              <span className="card-tag mb-3">50 Industry Specimens</span>
               <h2 className="font-display text-3xl sm:text-5xl text-ink font-normal tracking-tight">
                 A website built around the way your business works.
               </h2>
               <p className="text-muted text-sm sm:text-base mt-4 leading-relaxed">
-                Every business has different customers, different challenges, and different ways of making money. A dental clinic needs a simple 2-tap appointment journey. An architect needs a breathtaking way to showcase projects. A manufacturer needs a clear way to present technical products and generate enquiries.
-              </p>
-              <p className="text-ink-soft text-sm sm:text-base mt-2 font-medium">
-                We don’t believe in forcing every business into the same generic website template. We design around what your customers need to see, understand, and do.
+                Browse by category in the live showcases below, or jump into any of the 50 industry grids to inspect the live interactive demo.
               </p>
             </div>
           </Reveal>
+
+          {/* Auto-Sliding Category Showcases (4–5 slides across, image-only slides) */}
+          <div className="space-y-10 mb-16">
+            {CATEGORIES.filter((c) => c.id !== 'all').map((cat, cIdx) => {
+              const catKeys = (Object.keys(NICHE_CATEGORY_MAP) as (keyof typeof NICHES)[]).filter(
+                (k) => NICHE_CATEGORY_MAP[k] === cat.id
+              );
+              const doubled = [...catKeys, ...catKeys];
+              return (
+                <div key={cat.id} className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <h3 className="font-display text-xl sm:text-2xl text-ink font-medium">
+                      {cat.label}
+                    </h3>
+                    <span className="text-xs font-mono text-muted">
+                      {catKeys.length} industries
+                    </span>
+                  </div>
+                  <div className="industry-marquee-wrap">
+                    <div
+                      className="industry-marquee-track"
+                      style={{
+                        animationDuration: `${30 + cIdx * 5}s`,
+                      }}
+                    >
+                      {doubled.map((key, idx) => (
+                        <Link
+                          key={`${cat.id}-${key}-${idx}`}
+                          to={`/web-design/${key}/`}
+                          aria-label={NICHES[key]}
+                          className="group w-[230px] sm:w-[270px] lg:w-[300px] shrink-0 block"
+                        >
+                          <div className="aspect-[16/10] rounded-xl overflow-hidden border border-rule group-hover:border-signal/60 shadow-[var(--shadow-tinted)] bg-paper-sunken transition-colors">
+                            <img
+                              src={`/images/industries/${key}.webp`}
+                              alt={NICHES[key]}
+                              loading="lazy"
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
 
           {/* Filter & Search Bar */}
           <div className="p-4 rounded-2xl bg-paper-sunken border border-rule mb-10 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
@@ -655,7 +699,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`px-3.5 py-1.5 rounded-full font-mono text-xs transition-all cursor-pointer ${
+                  className={`px-3.5 py-1.5 rounded-full font-mono text-xs transition-colors cursor-pointer ${
                     selectedCategory === cat.id
                       ? 'bg-ink text-paper font-semibold shadow-xs'
                       : 'bg-paper border border-rule text-muted hover:text-ink hover:border-rule-strong'
@@ -682,119 +726,62 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
             </div>
           </div>
 
-          {/* 50 Niches Grid */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+          {/* 50 Niches Grid — Clean 4 Columns (Image + Title + Action) */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {filteredNiches.map((key, idx) => {
-              const config = NICHE_LANDING_DATA[key];
-              const pillarSlug = NICHE_PILLAR_SLUGS[key];
-              const numBadge = String(idx + 1).padStart(2, '0');
-
               return (
-                <Reveal key={key} delay={Math.min(idx * 20, 200)}>
-                  <div className="p-7 rounded-[24px] bg-paper-raised border border-rule hover:border-signal/50 shadow-[var(--shadow-tinted)] transition-colors flex flex-col justify-between h-full group">
+                <Reveal key={key} delay={Math.min(idx * 15, 160)}>
+                  <div className="p-4 rounded-2xl bg-paper-raised border border-rule hover:border-signal/50 shadow-[var(--shadow-tinted)] transition-colors flex flex-col justify-between h-full group card-lift">
                     <div>
-                      {/* Meta header */}
-                      <div className="flex items-center justify-between mb-4">
-                        <span className="w-10 h-10 rounded-xl bg-paper-sunken border border-rule flex items-center justify-center font-mono text-xs font-semibold text-eggplant">
-                          {numBadge}
-                        </span>
-                        <div className="flex items-center gap-1.5">
-                          <span className="px-2.5 py-0.5 rounded-full bg-paper border border-rule text-muted font-mono text-xs">
-                            Live demo
-                          </span>
-                          <span className="px-2.5 py-0.5 rounded-full bg-signal/10 text-signal font-mono text-xs font-semibold">
-                            7-day sprint
-                          </span>
-                        </div>
-                      </div>
-
-                      {/* Optional Industry Visual (renders automatically when public/images/industries/<key>.webp exists) */}
-                      <div className="aspect-[16/10] rounded-xl overflow-hidden border border-rule bg-paper-sunken mb-5">
+                      <Link
+                        to={`/web-design/${key}/`}
+                        className="block aspect-[16/10] rounded-xl overflow-hidden border border-rule bg-paper-sunken mb-4"
+                      >
                         <img
                           src={`/images/industries/${key}.webp`}
                           alt={`${NICHES[key]} custom web design`}
                           loading="lazy"
                           className="w-full h-full object-cover"
-                          onError={(e) => {
-                            const wrapper = e.currentTarget.parentElement;
-                            if (wrapper) wrapper.style.display = 'none';
-                          }}
                         />
-                      </div>
-
-                      {/* Title */}
-                      <h3 className="font-display text-xl sm:text-2xl text-ink font-medium mb-2.5 group-hover:text-signal transition-colors">
-                        <Link to={`/web-design/${key}/`}>{NICHES[key]}</Link>
-                      </h3>
-
-                      {/* Subheadline / Commercial Pitch */}
-                      <p className="text-muted text-xs leading-relaxed mb-5 line-clamp-3">
-                        {config.subheadline}
-                      </p>
-
-                      {/* Key Industry Metric / Capability */}
-                      <div className="p-3 rounded-xl bg-paper-sunken border border-rule mb-5">
-                        <span className="text-[10px] font-mono uppercase text-muted tracking-wider block mb-0.5">
-                          Core Capability
-                        </span>
-                        <span className="text-xs font-mono text-ink font-medium block">
-                          {config.stats[0]?.label || 'Sub-second mobile speed'} ({config.stats[0]?.value})
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Bottom Action Links */}
-                    <div className="pt-4 border-t border-rule flex flex-col gap-2 font-mono text-xs">
-                      <Link
-                        to={`/web-design/${key}/`}
-                        className="btn-primary !py-2.5 !px-4 text-center justify-center w-full !text-xs rounded-xl shadow-xs"
-                      >
-                        Explore 7-Day Sprint →
                       </Link>
 
+                      <h3 className="font-display text-lg text-ink font-medium mb-3 group-hover:text-signal transition-colors">
+                        <Link to={`/web-design/${key}/`}>{NICHES[key]}</Link>
+                      </h3>
+                    </div>
+
+                    <div className="pt-3 border-t border-rule flex items-center justify-between gap-2 font-mono text-xs">
+                      <Link
+                        to={`/web-design/${key}/`}
+                        className="text-ink hover:text-signal transition-colors font-medium"
+                      >
+                        Explore sprint →
+                      </Link>
                       <a
                         href={`/demos/${key}/`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-4 py-2 rounded-xl bg-paper border border-rule hover:border-signal/50 text-ink hover:text-signal text-center text-xs font-mono transition-colors flex items-center justify-center gap-1.5 group/demo"
+                        className="text-signal hover:underline"
                       >
-                        <span>🎮 Test Live Demo (3 Themes)</span>
-                        <span className="text-signal group-hover/demo:translate-x-0.5 transition-transform">↗</span>
+                        Live demo ↗
                       </a>
-
-                      <div className="flex items-center justify-between pt-1 text-[11px] text-muted">
-                        {pillarSlug && (
-                          <Link
-                            to={`/blog/${pillarSlug}/`}
-                            className="hover:text-signal transition-colors"
-                          >
-                            Read Guide ↗
-                          </Link>
-                        )}
-                        <Link
-                          to={`/blog/industries/${key}/`}
-                          className="hover:text-ink transition-colors"
-                        >
-                          Silo Details →
-                        </Link>
-                      </div>
                     </div>
                   </div>
                 </Reveal>
               );
             })}
           </div>
-        </Shell>
+        </div>
       </section>
 
       {/* ── 04. Signature Seven-Day Sprint Breakdown ───────────────────── */}
-      <section className="py-20 sm:py-28 bg-[#0E0C0A] text-paper relative overflow-hidden border-t border-white/10" id="sprint-process">
-        <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 bg-signal/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <section className="py-20 sm:py-28 bg-ink text-paper relative overflow-hidden border-t border-white/10" id="sprint-process">
+        <div className="gold-hairline h-[2px] w-full absolute top-0 inset-x-0" aria-hidden="true" />
 
         <Shell>
           <Reveal>
             <div className="max-w-3xl mb-16">
-              <span className="text-signal font-mono text-xs font-semibold uppercase tracking-wider block mb-3">
+              <span className="text-signal font-mono text-xs font-semibold block mb-3">
                 OUR SIGNATURE OFFER · SINGLE-THREADED EXECUTION
               </span>
               <h2 className="font-display text-3xl sm:text-5xl text-paper font-normal tracking-tight mb-4">
@@ -813,7 +800,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                 <div className="p-7 rounded-[22px] bg-white/[0.04] border border-white/10 h-full flex flex-col justify-between hover:border-signal/40 transition-colors">
                   <div>
                     <div className="flex items-center justify-between mb-4">
-                      <span className="text-signal font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-signal/10 border border-signal/20">
+                      <span className="text-signal font-mono text-xs font-bold px-2.5 py-1 rounded-full bg-signal/10 border border-signal/20">
                         {step.day}
                       </span>
                       <span className="text-paper/40 font-mono text-xs">Phase 0{idx + 1}</span>
@@ -840,7 +827,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
           <Reveal>
             <div className="p-8 sm:p-10 rounded-[28px] bg-white/[0.06] border-2 border-signal/60 max-w-4xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-2xl">
               <div>
-                <span className="px-3 py-1 rounded-full bg-signal text-paper font-mono text-[11px] font-bold uppercase tracking-wider inline-block mb-3">
+                <span className="px-3 py-1 rounded-full bg-signal text-paper font-mono text-[11px] font-bold inline-block mb-3">
                   Contractual Guarantee
                 </span>
                 <h3 className="font-display text-2xl sm:text-3xl text-paper font-normal">
@@ -932,7 +919,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                 <button
                   type="button"
                   onClick={handleBooking}
-                  className="w-full py-3.5 rounded-full font-mono text-xs tracking-wider uppercase font-semibold transition-all cursor-pointer text-center bg-paper border border-rule-strong hover:border-ink text-ink"
+                  className="w-full py-3.5 rounded-full font-mono text-xs font-semibold transition-colors cursor-pointer text-center bg-paper border border-rule-strong hover:border-ink text-ink"
                 >
                   Book Essential Sprint →
                 </button>
@@ -999,7 +986,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                 <button
                   type="button"
                   onClick={handleBooking}
-                  className="w-full py-3.5 rounded-full font-mono text-xs tracking-wider uppercase font-semibold transition-all cursor-pointer text-center bg-signal text-paper hover:bg-ink shadow-md"
+                  className="w-full py-3.5 rounded-full font-mono text-xs font-semibold transition-colors cursor-pointer text-center bg-signal text-paper hover:bg-ink shadow-md"
                 >
                   Claim 7-Day Sprint Slot →
                 </button>
@@ -1058,7 +1045,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                 <button
                   type="button"
                   onClick={handleBooking}
-                  className="w-full py-3.5 rounded-full font-mono text-xs tracking-wider uppercase font-semibold transition-all cursor-pointer text-center bg-paper border border-rule-strong hover:border-ink text-ink"
+                  className="w-full py-3.5 rounded-full font-mono text-xs font-semibold transition-colors cursor-pointer text-center bg-paper border border-rule-strong hover:border-ink text-ink"
                 >
                   Discuss Bespoke Scope →
                 </button>
@@ -1086,15 +1073,18 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             {/* Deepak */}
             <Reveal delay={50}>
-              <div className="p-8 sm:p-10 rounded-[28px] bg-paper border border-rule hover:border-signal/50 transition-all shadow-xs flex flex-col justify-between h-full">
+              <div className="p-8 sm:p-10 rounded-[28px] bg-paper border border-rule hover:border-signal/50 transition-colors shadow-xs flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-16 h-16 rounded-2xl bg-signal/10 border border-signal/20 flex items-center justify-center font-display text-2xl font-bold text-signal">
-                      D
-                    </div>
+                    <img
+                      src="/deepak.webp"
+                      alt="Deepak Ravi — Co-Founder & Technical Architect"
+                      className="w-20 h-24 rounded-2xl object-cover border-2 border-signal shadow-[var(--shadow-tinted)] shrink-0"
+                      loading="lazy"
+                    />
                     <div>
                       <h3 className="font-display text-2xl text-ink font-medium">Deepak</h3>
-                      <p className="text-xs font-mono text-signal uppercase tracking-wider">
+                      <p className="text-xs font-mono text-signal">
                         Co-Founder &amp; Technical Architect
                       </p>
                     </div>
@@ -1114,15 +1104,18 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
 
             {/* Geetha */}
             <Reveal delay={100}>
-              <div className="p-8 sm:p-10 rounded-[28px] bg-paper border border-rule hover:border-signal/50 transition-all shadow-xs flex flex-col justify-between h-full">
+              <div className="p-8 sm:p-10 rounded-[28px] bg-paper border border-rule hover:border-signal/50 transition-colors shadow-xs flex flex-col justify-between h-full">
                 <div>
                   <div className="flex items-center gap-4 mb-6">
-                    <div className="w-16 h-16 rounded-2xl bg-signal/10 border border-signal/20 flex items-center justify-center font-display text-2xl font-bold text-signal">
-                      G
-                    </div>
+                    <img
+                      src="/geetha.webp"
+                      alt="Geetha — Co-Founder & Head of Design"
+                      className="w-20 h-24 rounded-2xl object-cover border-2 border-signal shadow-[var(--shadow-tinted)] shrink-0"
+                      loading="lazy"
+                    />
                     <div>
                       <h3 className="font-display text-2xl text-ink font-medium">Geetha</h3>
-                      <p className="text-xs font-mono text-signal uppercase tracking-wider">
+                      <p className="text-xs font-mono text-signal">
                         Co-Founder &amp; Head of Design
                       </p>
                     </div>
@@ -1144,7 +1137,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
           {/* Direct Studio Commitments */}
           <div className="p-6 sm:p-8 rounded-2xl bg-paper border border-rule max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono">
             <div className="text-muted">
-              ⚡ <strong>Radical Accountability:</strong> We run single-threaded. Maximum 2 active client sprints simultaneously. Direct WhatsApp &amp; phone line to both founders: <strong className="text-ink">+91 86608 19023</strong>.
+              <strong>Radical Accountability:</strong> We run single-threaded. Maximum 2 active client sprints simultaneously. Direct WhatsApp &amp; phone line to both founders: <strong className="text-ink">+91 86608 19023</strong>.
             </div>
             <button
               type="button"
@@ -1266,7 +1259,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
               return (
                 <div
                   key={idx}
-                  className="p-6 rounded-[20px] bg-paper border border-rule transition-all shadow-xs"
+                  className="p-6 rounded-[20px] bg-paper border border-rule transition-colors shadow-xs"
                 >
                   <button
                     type="button"
@@ -1298,8 +1291,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
           <Reveal>
             <div className="max-w-3xl mx-auto">
               <div className="w-14 h-14 rounded-2xl bg-signal/10 text-signal inline-flex items-center justify-center font-mono text-2xl mb-6 border border-signal/20">
-                ⚡
-              </div>
+                </div>
 
               <h2 className="font-display text-4xl sm:text-6xl text-ink font-normal tracking-tight mb-6 leading-tight">
                 Ready to build a website that looks as good as the work you do?
@@ -1323,7 +1315,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                   href="https://wa.me/918660819023?text=Hi%20Deepak%20and%20Geetha,%20I%20would%20like%20to%20discuss%20a%207-day%20website%20sprint."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-8 py-4 rounded-full border border-rule-strong hover:border-ink text-ink font-mono text-xs uppercase tracking-wider transition-colors inline-flex items-center gap-2 bg-paper-raised"
+                  className="px-8 py-4 rounded-full border border-rule-strong hover:border-ink text-ink font-mono text-xs transition-colors inline-flex items-center gap-2 bg-paper-raised"
                 >
                   <span>WhatsApp Co-Founders Directly</span>
                   <span>↗</span>

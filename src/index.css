@@ -1065,4 +1065,39 @@ main > section:not(:first-child):not(.on-ink) {
   background: linear-gradient(135deg, var(--color-gold-tint-hi) 0%, var(--color-gold-tint-lo) 100%);
 }
 
+/* Auto-sliding category showcase marquee (GPU translate3d only) */
+@keyframes industryMarquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+.industry-marquee-wrap {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent 0%, black 2.5%, black 97.5%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 2.5%, black 97.5%, transparent 100%);
+}
+
+.industry-marquee-track {
+  display: flex;
+  gap: 1.25rem;
+  width: max-content;
+  animation: industryMarquee 38s linear infinite;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .industry-marquee-wrap:hover .industry-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .industry-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+}
+
 

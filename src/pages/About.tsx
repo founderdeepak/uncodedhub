@@ -151,7 +151,7 @@ export default function About({ onBook }: AboutProps) {
                 <span>Deepak &amp; Geetha · Brother &amp; Sister Studio</span>
               </div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper border border-rule text-ink font-mono text-[11px]">
-                <span>📍 Bengaluru, India · Serving Worldwide</span>
+                <span>Bengaluru, India · Serving Worldwide</span>
               </div>
             </div>
           </div>
@@ -243,7 +243,7 @@ export default function About({ onBook }: AboutProps) {
                   </picture>
                   <div className="p-3 text-center border-t border-rule bg-paper">
                     <strong className="text-xs text-ink block font-sans">Deepak</strong>
-                    <span className="text-[10px] text-muted font-mono uppercase tracking-wider">Engineering</span>
+                    <span className="text-[10px] text-muted font-mono">Engineering</span>
                   </div>
                 </div>
 
@@ -262,7 +262,7 @@ export default function About({ onBook }: AboutProps) {
                   </picture>
                   <div className="p-3 text-center border-t border-rule bg-paper">
                     <strong className="text-xs text-ink block font-sans">Geetha</strong>
-                    <span className="text-[10px] text-muted font-mono uppercase tracking-wider">Design &amp; Strategy</span>
+                    <span className="text-[10px] text-muted font-mono">Design &amp; Strategy</span>
                   </div>
                 </div>
               </div>
@@ -316,7 +316,7 @@ export default function About({ onBook }: AboutProps) {
         <Shell>
           <Reveal>
             <div className="max-w-3xl mb-16">
-              <span className="text-signal-bright font-mono text-xs font-semibold uppercase tracking-wider block mb-3">
+              <span className="text-signal-bright font-mono text-xs font-semibold block mb-3">
                 TWO COMPLEMENTARY STRENGTHS · ONE SHARED STANDARD
               </span>
               <h2 className="font-display text-3xl sm:text-5xl text-paper font-normal leading-tight mb-4">
@@ -334,7 +334,7 @@ export default function About({ onBook }: AboutProps) {
               <div className="p-8 sm:p-10 rounded-[28px] bg-white/[0.04] backdrop-blur-md border border-white/10 h-full flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-[6px] bg-signal/20 text-signal-bright font-mono uppercase tracking-wider">
+                    <span className="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-[6px] bg-signal/20 text-signal-bright font-mono">
                       Design &amp; Visual Strategy
                     </span>
                     <span className="text-xs font-mono text-white/40">Co-Founder</span>
@@ -394,7 +394,7 @@ export default function About({ onBook }: AboutProps) {
               <div className="p-8 sm:p-10 rounded-[28px] bg-white/[0.04] backdrop-blur-md border border-white/10 h-full flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-[6px] bg-signal/20 text-signal-bright font-mono uppercase tracking-wider">
+                    <span className="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-[6px] bg-signal/20 text-signal-bright font-mono">
                       Engineering &amp; Architecture
                     </span>
                     <span className="text-xs font-mono text-white/40">Co-Founder</span>
@@ -491,7 +491,7 @@ export default function About({ onBook }: AboutProps) {
           </div>
 
           <div className="p-6 rounded-2xl bg-paper-sunken border border-rule text-xs font-mono text-muted text-center max-w-3xl mx-auto">
-            ⚡ <strong>The 7-Day Sprint Guarantee:</strong> If we ever miss your agreed launch date due to our own delay, you get a 100% full refund and keep the complete codebase for free.
+            <strong>The 7-Day Sprint Guarantee:</strong> If we ever miss your agreed launch date due to our own delay, you get a 100% full refund and keep the complete codebase for free.
           </div>
         </Shell>
       </section>
@@ -658,7 +658,7 @@ export default function About({ onBook }: AboutProps) {
                     </div>
                     <div>
                       <span className="font-display text-xl text-paper font-medium block">Uncoded Hub</span>
-                      <span className="font-mono text-[10px] text-signal uppercase tracking-wider block">Direct Founders</span>
+                      <span className="font-mono text-[10px] text-signal block">Direct Founders</span>
                     </div>
                   </div>
                   <h3 className="font-display text-3xl sm:text-4xl text-paper font-normal leading-tight">

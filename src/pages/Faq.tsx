@@ -423,10 +423,10 @@ export default function Faq({ onBook }: { onBook?: () => void }) {
 
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-signal/10 text-signal font-mono text-[11px]">
-                <span>⚡ Plain English Answers · Zero Developer Jargon</span>
+                <span>Plain English Answers · Zero Developer Jargon</span>
               </div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper border border-rule text-ink font-mono text-[11px]">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                 <span>On Time or 100% Free Guarantee</span>
               </div>
             </div>
@@ -563,7 +563,7 @@ export default function Faq({ onBook }: { onBook?: () => void }) {
                 return (
                   <Reveal key={item.id} delay={Math.min(idx * 20, 200)}>
                     <div
-                      className={`bg-paper border transition-all duration-200 rounded-[20px] overflow-hidden ${
+                      className={`bg-paper border transition-colors duration-200 rounded-[20px] overflow-hidden ${
                         isOpen
                           ? 'border-signal/50 shadow-sm ring-1 ring-signal/10'
                           : 'border-rule hover:border-rule-strong'
@@ -586,7 +586,7 @@ export default function Faq({ onBook }: { onBook?: () => void }) {
 
                         {/* Chevron Indicator */}
                         <div
-                          className={`mt-1 w-8 h-8 rounded-full flex items-center justify-center border transition-all shrink-0 ${
+                          className={`mt-1 w-8 h-8 rounded-full flex items-center justify-center border transition-colors shrink-0 ${
                             isOpen
                               ? 'bg-signal text-paper border-signal rotate-180'
                               : 'bg-paper-sunken text-ink border-rule group-hover:border-ink'
