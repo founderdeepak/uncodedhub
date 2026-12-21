@@ -200,12 +200,51 @@ export default function Home({ onBook }: HomeProps) {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      gsap.from('.gsap-sprint-card', {
-        y: 22,
+      gsap.from('.gsap-hero-stagger', {
+        y: 16,
         opacity: 0,
         duration: 0.65,
         ease: 'power3.out',
         stagger: 0.08,
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.from('.melius-card', {
+        y: 18,
+        opacity: 0,
+        scale: 0.95,
+        duration: 0.7,
+        ease: 'power3.out',
+        stagger: { amount: 0.28, from: 'center' },
+        clearProps: 'transform,opacity',
+      });
+
+      gsap.utils.toArray<HTMLElement>('.gsap-card-grid').forEach((grid) => {
+        const cards = grid.querySelectorAll('.gsap-card-item');
+        if (!cards.length) return;
+        gsap.from(cards, {
+          y: 26,
+          opacity: 0,
+          scale: 0.97,
+          duration: 0.7,
+          ease: 'power3.out',
+          stagger: 0.09,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: grid,
+            start: 'top 84%',
+            once: true,
+          },
+        });
+      });
+
+      gsap.from('.gsap-sprint-card', {
+        y: 26,
+        opacity: 0,
+        scale: 0.97,
+        duration: 0.7,
+        ease: 'power3.out',
+        stagger: 0.09,
         clearProps: 'transform,opacity',
         scrollTrigger: {
           trigger: '.gsap-sprint-grid',
@@ -238,18 +277,13 @@ export default function Home({ onBook }: HomeProps) {
       </Helmet>
 
       {/* ── 01. Hero Section (Melius-Inspired 3D Perspective Showcase) ── */}
-      <section id="hero" className="pt-6 sm:pt-8 pb-14 sm:pb-20 bg-paper relative overflow-hidden border-b border-rule">
+      <section id="hero" className="min-h-[calc(100svh-4.25rem)] flex flex-col justify-center pt-4 sm:pt-5 pb-8 sm:pb-10 bg-paper relative overflow-hidden border-b border-rule">
         <AmbientShader className="opacity-90" />
         <Shell className="relative z-10">
           <Reveal>
             <div className="flex flex-col items-center text-center">
-              <div className="inline-flex items-center justify-center gap-2 px-3.5 py-1 rounded-full border border-butter/65 bg-butter/25 text-xs font-mono text-eggplant mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-signal" aria-hidden="true" />
-                <span>Direct founder sprint · 7 working days · Deepak &amp; Geetha</span>
-              </div>
-
               {/* Centered Editorial 2-Line Headline */}
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.75rem] text-ink leading-[1.06] tracking-tight font-normal max-w-3xl mx-auto [text-wrap:balance]">
+              <h1 className="gsap-hero-stagger font-display text-3xl sm:text-5xl lg:text-[3.35rem] text-ink leading-[1.04] tracking-tight font-normal max-w-3xl mx-auto [text-wrap:balance]">
                 Let your website
                 <br className="hidden sm:inline" /> sell before you do.
               </h1>
@@ -259,7 +293,7 @@ export default function Home({ onBook }: HomeProps) {
 
         {/* Full-Bleed 3D Concave Perspective Gallery Tunnel */}
         <div
-          className="melius-tunnel-wrap my-1 sm:my-2"
+          className="melius-tunnel-wrap my-0.5 sm:my-1"
           onMouseMove={(e) => {
             const pct = (e.clientX / window.innerWidth - 0.5) * -28;
             setTunnelOffset(Math.round(pct * 10) / 10);
@@ -295,18 +329,16 @@ export default function Home({ onBook }: HomeProps) {
           </div>
         </div>
 
-        <Shell>
+        <Shell className="relative z-10">
           <Reveal>
             <div className="flex flex-col items-center text-center">
-              {/* Rule 16: text-wrap pretty */}
-              <p className="text-lead text-muted max-w-xl mx-auto leading-relaxed [text-wrap:pretty]">
-                You can&apos;t close clients who bounce before your page finishes loading. We build
-                custom, high-conversion websites for ambitious businesses in seven working days.
-                Work directly with founders Deepak and Geetha. On time, or your build is 100% free.
+              <p className="gsap-hero-stagger text-base sm:text-[1.0625rem] text-muted max-w-2xl mx-auto leading-relaxed [text-wrap:pretty]">
+                Custom, sub-second websites for ambitious businesses in seven working days. Work
+                directly with founders Deepak &amp; Geetha — on time, or your build is 100% free.
               </p>
 
               {/* Rule 6: Single decisive primary CTA button */}
-              <div className="mt-5 flex flex-col items-center gap-3.5">
+              <div className="gsap-hero-stagger mt-4 flex flex-col items-center gap-2.5">
                 <button
                   type="button"
                   onClick={handleBooking}
@@ -414,13 +446,13 @@ export default function Home({ onBook }: HomeProps) {
           </Reveal>
 
           {/* 2x2 Swiss Editorial Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 mb-12">
+          <div className="gsap-card-grid grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12 mb-12">
             {featuredDemos.map((demo) => {
               const thumbnail =
                 demo.themes?.[0]?.image || '/demos/thumbnails/interior-design-theme1.webp';
               return (
-                <Reveal key={demo.id}>
-                  <article className="group flex flex-col">
+                <div key={demo.id} className="gsap-card-item">
+                  <article className="group flex flex-col card-lift rounded-2xl p-2 -m-2">
                     <a
                       href={demo.url}
                       target="_blank"
@@ -469,7 +501,7 @@ export default function Home({ onBook }: HomeProps) {
                       <span aria-hidden="true">→</span>
                     </a>
                   </article>
-                </Reveal>
+                </div>
               );
             })}
           </div>

@@ -285,8 +285,14 @@ export default function App() {
                 </NavLink>
               );
             })}
-            <button onClick={goToBooking} className="btn-primary !px-6 !py-2.5 text-sm">
-              Book a call
+            <button
+              type="button"
+              onClick={goToBooking}
+              className="btn-header-cta cursor-pointer"
+            >
+              <span className="w-1.5 h-1.5 rounded-full bg-butter shrink-0" aria-hidden="true" />
+              <span>Book a free call</span>
+              <span aria-hidden="true">→</span>
             </button>
           </nav>
 

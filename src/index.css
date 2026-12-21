@@ -800,8 +800,41 @@ blockquote {
 }
 
 /* ═══════════════════════════════════════════════════════════════════
-   HERO PRIMARY CTA — Bespoke Editorial Signal + Ink Lockup
+   HEADER & HERO PRIMARY CTAs — Eggplant -> Raspberry High-Contrast Lockup
    ═══════════════════════════════════════════════════════════════════ */
+.btn-header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1;
+  white-space: nowrap;
+  padding: 0.65rem 1.25rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #3D1C4F 0%, #8A2657 55%, #CF386D 100%);
+  color: var(--color-on-ink);
+  border: 1px solid rgba(247, 211, 123, 0.35);
+  box-shadow: var(--shadow-tinted);
+  transition:
+    box-shadow 0.22s var(--ease-out-quint),
+    transform 0.18s var(--ease-out-quint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-header-cta:hover {
+    box-shadow:
+      0 0 0 3px var(--color-ring-hover),
+      var(--shadow-lift);
+    transform: translateY(-1px);
+  }
+}
+
+.btn-header-cta:active {
+  transform: scale(0.97);
+}
+
 .btn-hero-cta {
   display: inline-flex;
   align-items: center;
@@ -809,14 +842,14 @@ blockquote {
   gap: 1rem;
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.2;
   white-space: nowrap;
-  padding: 0.625rem 0.625rem 0.625rem 1.75rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.5rem;
   border-radius: 9999px;
-  background: var(--grad-brand);
+  background: linear-gradient(135deg, #3D1C4F 0%, #8A2657 52%, #CF386D 100%);
   color: var(--color-on-ink);
-  border: none;
+  border: 1px solid rgba(247, 211, 123, 0.3);
   box-shadow: var(--shadow-lift);
   cursor: pointer;
   backface-visibility: hidden;
@@ -866,7 +899,7 @@ blockquote {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding: 0.75rem 0;
+  padding: 0.4rem 0;
   perspective: 1100px;
 }
 
@@ -940,38 +973,47 @@ blockquote {
 }
 
 /* Stepped concave 3D tunnel geometry (outer tallest -> center focal strip) */
-.melius-pos-m4 { width: 74px;  height: 210px; transform: rotateY(54deg) scale(1.06); z-index: 9; }
-.melius-pos-m3 { width: 64px;  height: 168px; transform: rotateY(46deg); z-index: 8; }
-.melius-pos-m2 { width: 58px;  height: 132px; transform: rotateY(36deg); z-index: 7; }
-.melius-pos-m1 { width: 56px;  height: 104px; transform: rotateY(22deg); z-index: 6; }
-.melius-pos-0  { width: 158px; height: 92px;  transform: rotateY(0deg);  z-index: 10; border-radius: 8px; }
-.melius-pos-p1 { width: 56px;  height: 104px; transform: rotateY(-22deg); z-index: 6; }
-.melius-pos-p2 { width: 58px;  height: 132px; transform: rotateY(-36deg); z-index: 7; }
-.melius-pos-p3 { width: 64px;  height: 168px; transform: rotateY(-46deg); z-index: 8; }
-.melius-pos-p4 { width: 74px;  height: 210px; transform: rotateY(-54deg) scale(1.06); z-index: 9; }
+/* Mobile (< 640px): display clean 5-card arc (~350px total) so nothing clips sideways */
+.melius-pos-m4,
+.melius-pos-m3,
+.melius-pos-p3,
+.melius-pos-p4 {
+  display: none;
+}
+.melius-pos-m2 { width: 46px;  height: 126px; transform: rotateY(34deg); z-index: 7; }
+.melius-pos-m1 { width: 52px;  height: 102px; transform: rotateY(20deg); z-index: 6; }
+.melius-pos-0  { width: 136px; height: 86px;  transform: rotateY(0deg);  z-index: 10; border-radius: 8px; }
+.melius-pos-p1 { width: 52px;  height: 102px; transform: rotateY(-20deg); z-index: 6; }
+.melius-pos-p2 { width: 46px;  height: 126px; transform: rotateY(-34deg); z-index: 7; }
 
 @media (min-width: 640px) {
-  .melius-pos-m4 { width: 145px; height: 310px; }
-  .melius-pos-m3 { width: 122px; height: 245px; }
-  .melius-pos-m2 { width: 106px; height: 190px; }
-  .melius-pos-m1 { width: 98px;  height: 148px; }
-  .melius-pos-0  { width: 270px; height: 128px; }
-  .melius-pos-p1 { width: 98px;  height: 148px; }
-  .melius-pos-p2 { width: 106px; height: 190px; }
-  .melius-pos-p3 { width: 122px; height: 245px; }
-  .melius-pos-p4 { width: 145px; height: 310px; }
+  .melius-pos-m4,
+  .melius-pos-m3,
+  .melius-pos-p3,
+  .melius-pos-p4 {
+    display: block;
+  }
+  .melius-pos-m4 { width: 125px; height: 220px; transform: rotateY(52deg) scale(1.04); z-index: 9; }
+  .melius-pos-m3 { width: 108px; height: 180px; transform: rotateY(44deg); z-index: 8; }
+  .melius-pos-m2 { width: 96px;  height: 146px; transform: rotateY(34deg); z-index: 7; }
+  .melius-pos-m1 { width: 88px;  height: 118px; transform: rotateY(22deg); z-index: 6; }
+  .melius-pos-0  { width: 240px; height: 106px; transform: rotateY(0deg);  z-index: 10; }
+  .melius-pos-p1 { width: 88px;  height: 118px; transform: rotateY(-22deg); z-index: 6; }
+  .melius-pos-p2 { width: 96px;  height: 146px; transform: rotateY(-34deg); z-index: 7; }
+  .melius-pos-p3 { width: 108px; height: 180px; transform: rotateY(-44deg); z-index: 8; }
+  .melius-pos-p4 { width: 125px; height: 220px; transform: rotateY(-52deg) scale(1.04); z-index: 9; }
 }
 
 @media (min-width: 1024px) {
-  .melius-pos-m4 { width: 175px; height: 290px; }
-  .melius-pos-m3 { width: 145px; height: 235px; }
-  .melius-pos-m2 { width: 125px; height: 185px; }
-  .melius-pos-m1 { width: 112px; height: 145px; }
-  .melius-pos-0  { width: 310px; height: 130px; }
-  .melius-pos-p1 { width: 112px; height: 145px; }
-  .melius-pos-p2 { width: 125px; height: 185px; }
-  .melius-pos-p3 { width: 145px; height: 235px; }
-  .melius-pos-p4 { width: 175px; height: 290px; }
+  .melius-pos-m4 { width: 165px; height: 220px; }
+  .melius-pos-m3 { width: 138px; height: 182px; }
+  .melius-pos-m2 { width: 120px; height: 148px; }
+  .melius-pos-m1 { width: 108px; height: 118px; }
+  .melius-pos-0  { width: 290px; height: 108px; }
+  .melius-pos-p1 { width: 108px; height: 118px; }
+  .melius-pos-p2 { width: 120px; height: 148px; }
+  .melius-pos-p3 { width: 138px; height: 182px; }
+  .melius-pos-p4 { width: 165px; height: 220px; }
 }
 
 /* Defer layout and paint of below-the-fold light sections until scrolled near */
