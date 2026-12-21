@@ -643,17 +643,17 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
             </div>
           </Reveal>
 
-          {/* Auto-Sliding Category Showcases (4–5 slides across, image-only slides) */}
-          <div className="space-y-10 mb-16">
+          {/* Compressed Auto-Sliding Category Showcases (5–6 slides across, continuous opposite-direction motion) */}
+          <div className="space-y-5 mb-14">
             {CATEGORIES.filter((c) => c.id !== 'all').map((cat, cIdx) => {
               const catKeys = (Object.keys(NICHE_CATEGORY_MAP) as (keyof typeof NICHES)[]).filter(
                 (k) => NICHE_CATEGORY_MAP[k] === cat.id
               );
-              const doubled = [...catKeys, ...catKeys];
+              const doubled = [...catKeys, ...catKeys, ...catKeys];
               return (
-                <div key={cat.id} className="space-y-3">
+                <div key={cat.id} className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-display text-xl sm:text-2xl text-ink font-medium">
+                    <h3 className="font-display text-lg sm:text-xl text-ink font-medium">
                       {cat.label}
                     </h3>
                     <span className="text-xs font-mono text-muted">
@@ -662,9 +662,9 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                   </div>
                   <div className="industry-marquee-wrap">
                     <div
-                      className="industry-marquee-track"
+                      className={`industry-marquee-track ${cIdx % 2 === 1 ? 'industry-marquee-reverse' : ''}`}
                       style={{
-                        animationDuration: `${30 + cIdx * 5}s`,
+                        animationDuration: `${28 + cIdx * 4}s`,
                       }}
                     >
                       {doubled.map((key, idx) => (
@@ -672,15 +672,20 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                           key={`${cat.id}-${key}-${idx}`}
                           to={`/web-design/${key}/`}
                           aria-label={NICHES[key]}
-                          className="group w-[230px] sm:w-[270px] lg:w-[300px] shrink-0 block"
+                          className="group relative w-[200px] sm:w-[235px] lg:w-[255px] shrink-0 block"
                         >
-                          <div className="aspect-[16/10] rounded-xl overflow-hidden border border-rule group-hover:border-signal/60 shadow-[var(--shadow-tinted)] bg-paper-sunken transition-colors">
+                          <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-rule group-hover:border-signal/60 shadow-[var(--shadow-tinted)] bg-paper-sunken transition-colors">
                             <img
                               src={`/images/industries/${key}.webp`}
                               alt={NICHES[key]}
                               loading="lazy"
                               className="w-full h-full object-cover"
                             />
+                            <div className="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-ink/90 via-ink/45 to-transparent">
+                              <span className="text-xs font-sans font-medium text-paper block truncate">
+                                {NICHES[key]}
+                              </span>
+                            </div>
                           </div>
                         </Link>
                       ))}
