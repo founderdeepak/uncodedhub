@@ -84,7 +84,7 @@ const NAV: NavItem[] = [
     ],
   },
   { label: 'Studio', path: '/about/' },
-  { label: 'FAQ', path: '/faq/' },
+  { label: 'Web Design', path: '/web-design/' },
   { label: 'Contact', path: '/contact/' },
 ];
 
