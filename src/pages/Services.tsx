@@ -337,7 +337,7 @@ export default function Services({ onBook }: ServicesProps) {
       </Helmet>
 
       {/* ── Breadcrumb & Ribbon ────────────────────────────────────────── */}
-      <div className="bg-paper border-b border-rule pt-20 sm:pt-24 pb-3">
+      <div className="bg-paper border-b border-rule py-3">
         <Shell>
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-muted">
@@ -345,14 +345,14 @@ export default function Services({ onBook }: ServicesProps) {
                 Home
               </Link>
               <span>/</span>
-              <span className="text-ink font-medium">Services &amp; Pricing</span>
+              <span className="text-ink font-medium">Services &amp; Scopes</span>
             </nav>
 
             <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-signal/10 text-signal font-mono text-[11px]">
-                <span>⚡ Fixed Project Price · 50/50 Payment Terms</span>
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-signal/10 text-signal font-mono text-xs">
+                <span>Written Scope · 50/50 Milestone Terms</span>
               </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper border border-rule text-ink font-mono text-[11px]">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper border border-rule text-ink font-mono text-xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                 <span>On Time or 100% Free Guarantee</span>
               </div>
@@ -361,15 +361,13 @@ export default function Services({ onBook }: ServicesProps) {
         </Shell>
       </div>
 
-      {/* ── 01. Hero: Three Scopes. No Surprises. ────────────────────── */}
-      <section className="pt-12 sm:pt-20 pb-16 sm:pb-24 bg-paper relative overflow-hidden border-b border-rule">
-        <div className="absolute top-0 right-0 w-[550px] h-[550px] bg-signal/5 rounded-full blur-[140px] pointer-events-none -z-10" />
-
+      {/* ── 01. Hero: Four Scopes. No Surprises. ────────────────────── */}
+      <section className="pt-12 sm:pt-16 pb-16 sm:pb-24 bg-paper relative overflow-hidden border-b border-rule">
         <Shell>
           <Reveal>
             <div className="max-w-4xl">
               <span className="label text-signal font-semibold block mb-3">
-                PRODUCTIZED BOUTIQUE STUDIO · FIXED-PRICE PACKAGES
+                Direct founder studio · Clear sprint scopes
               </span>
 
               <h1 className="font-display text-4xl sm:text-6xl md:text-7xl text-ink font-normal tracking-tight leading-[1.05] mb-4">
@@ -377,7 +375,7 @@ export default function Services({ onBook }: ServicesProps) {
               </h1>
 
               <p className="font-display text-2xl sm:text-3xl text-signal font-normal mb-6">
-                A Clear Plan. A Fixed Price. A Website Built Around Your Business.
+                A Clear Plan. A Written Scope. A Website Built Around Your Business.
               </p>
 
               <p className="text-muted text-base sm:text-lg leading-relaxed max-w-3xl mb-8">

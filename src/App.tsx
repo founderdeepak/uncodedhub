@@ -370,7 +370,7 @@ export default function App() {
       </div>
 
       {/* ── Routes ─────────────────────────────────────────────── */}
-      <main id="main" className="flex-1 pt-[6.5rem]">
+      <main id="main" className="flex-1 pt-[4.25rem]">
         <Routes>
           <Route path="/" element={<Home onBook={goToBooking} />} />
           <Route

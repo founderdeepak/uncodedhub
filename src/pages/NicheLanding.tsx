@@ -319,7 +319,7 @@ export default function NicheLanding({ onBook }: NicheLandingProps) {
       </Helmet>
 
       {/* ── Breadcrumb & Announcement Bar ────────────────────────── */}
-      <div className="bg-paper border-b border-rule pt-20 sm:pt-24 pb-3">
+      <div className="bg-paper border-b border-rule py-3">
         <Shell>
           <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-muted">
