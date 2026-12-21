@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://uncodedhub.com/demos/doctor-specialist.html">
   <meta property="og:title" content="Dr. Alistair Vance, MS, FRCS | Robotic Joint Replacement & Sports Orthopaedic Surgeon">
   <meta property="og:description" content="Fellowship-trained robotic joint replacement super-specialist. Sub-millimeter Mako robotic accuracy, muscle-sparing recovery, and cashless hospital insurance support.">
-  <meta property="og:image" content="https://uncodedhub.comassets/demo-17-doctor-specialist/01_Hero_Showcase.webp">
+  <meta property="og:image" content="https://uncodedhub.com/assets/demo-17-doctor-specialist/01_Hero_Showcase.webp">
   <meta property="og:image:width" content="1920">
   <meta property="og:image:height" content="1080">
   <meta property="og:image:alt" content="Dr. Alistair Vance Robotic Joint Replacement Surgery Suite">
@@ -26,7 +26,7 @@
   <meta name="twitter:creator" content="@uncodedhub">
   <meta name="twitter:title" content="Dr. Alistair Vance | Robotic Joint Replacement & Sports Ortho">
   <meta name="twitter:description" content="Senior fellowship-trained robotic knee & anterior hip arthroplasty specialist in Bengaluru. Walk pain-free on Day 1.">
-  <meta name="twitter:image" content="https://uncodedhub.comassets/demo-17-doctor-specialist/01_Hero_Showcase.webp">
+  <meta name="twitter:image" content="https://uncodedhub.com/assets/demo-17-doctor-specialist/01_Hero_Showcase.webp">
 
   <!-- Schema.org JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -38,7 +38,7 @@
         "@id": "https://uncodedhub.com/demos/doctor-specialist.html#physician",
         "name": "Dr. Alistair Vance, MS (Ortho), MCh, FRCS (Tr & Orth)",
         "url": "https://uncodedhub.com/demos/doctor-specialist.html",
-        "image": "https://uncodedhub.comassets/demo-17-doctor-specialist/09_Artisan_Founder.webp",
+        "image": "https://uncodedhub.com/assets/demo-17-doctor-specialist/09_Artisan_Founder.webp",
         "medicalSpecialty": "Orthopedic",
         "description": "Fellowship-trained robotic knee & hip replacement and sports medicine surgeon with over 18 years experience and 4,200+ successful joint surgeries.",
         "telephone": "+91-80-2856-7788",
@@ -1207,7 +1207,7 @@
       top: 0;
       left: 0;
       width: 100vw;
-      height: 100vh;
+      height: 100svh;
       background: rgba(15, 23, 42, 0.75);
       backdrop-filter: blur(8px);
       z-index: 1000;
@@ -1402,7 +1402,7 @@
       font-weight: 600;
       cursor: pointer;
       text-align: center;
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
     .calc-chip:hover { border-color: var(--cerulean-primary, #00A3E0); }
     .calc-chip.active {
@@ -1422,7 +1422,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
     .calc-chip-tier:hover { border-color: var(--cerulean-primary, #00A3E0); }
     .calc-chip-tier.active {
@@ -1439,7 +1439,7 @@
       border-radius: 4px;
       font-size: 11px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
     .tc-btn.active, .tc-btn:hover {
       background: #00A3E0;
@@ -1969,13 +1969,70 @@
     }
 
 </style>
+
+  <style id="s-tier-motion">
+    html, body {
+      overflow-x: clip;
+    }
+    :focus-visible {
+      outline: 2px solid var(--accent, var(--accent-color, #CF386D));
+      outline-offset: 2px;
+    }
+    blockquote {
+      hanging-punctuation: first allow-end;
+    }
+    code, pre, .tabular-nums {
+      font-variant-numeric: tabular-nums slashed-zero;
+    }
+    button, .btn, [class*="btn-"], a[class*="cta"] {
+      white-space: nowrap;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      button, .btn, [class*="btn-"], a[class*="cta"] {
+        transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+      }
+      button:active, .btn:active, [class*="btn-"]:active, a[class*="cta"]:active {
+        transform: scale(0.97);
+      }
+      .uh-card-lift {
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .uh-card-lift:hover {
+        transform: translate3d(0, -3px, 0);
+      }
+    }
+    .uh-reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .uh-reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      will-change: auto;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .uh-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
 </head>
 <body>
 
   <!-- Top Uncoded Hub Specimen Banner -->
   <div style="background: #06152B; color: #F5F3EF; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size: 13px; padding: 10px 20px; border-bottom: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 99999; box-shadow: 0 4px 20px rgba(0,0,0,0.25);">
     <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-      <a href="/portfolio/" style="color: #FFFFFF; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12px; padding: 5px 12px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; transition: all 0.2s ease;">
+      <a href="/portfolio/" style="color: #FFFFFF; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12px; padding: 5px 12px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 4px; transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;">
         &larr; Back to Uncoded Hub Portfolio
       </a>
       <span style="color: rgba(245,243,239,0.4); display: inline-block;">|</span>
@@ -2970,5 +3027,48 @@
     })();
   </script>
   <script src="auto-slider.js"></script>
+
+  <script id="s-tier-motion-js">
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var sections = Array.prototype.slice.call(document.querySelectorAll('section, article, [class*="card"]'));
+      if (!sections.length || prefersReduced || !('IntersectionObserver' in window)) return;
+
+      var viewportH = window.innerHeight || 800;
+      var targets = [];
+      sections.forEach(function (el) {
+        var rect = el.getBoundingClientRect();
+        if (rect.top > viewportH * 0.92 && el.offsetHeight > 40) {
+          el.classList.add('uh-reveal');
+          targets.push(el);
+        }
+        if (el.matches('[class*="card"]')) {
+          el.classList.add('uh-card-lift');
+        }
+      });
+
+      if (!targets.length) return;
+
+      var observer = new IntersectionObserver(
+        function (entries) {
+          var batchIndex = 0;
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var delay = Math.min(batchIndex * 55, 220);
+            batchIndex++;
+            entry.target.style.transitionDelay = delay + 'ms';
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        },
+        { rootMargin: '0px 0px -40px 0px', threshold: 0.06 }
+      );
+
+      targets.forEach(function (el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+
 </body>
 </html>

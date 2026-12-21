@@ -208,7 +208,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
     }
 
     .tc-dot {
@@ -322,7 +322,7 @@
        ========================================================================== */
     .hero-section {
       position: relative;
-      min-height: 100vh;
+      min-height: 100svh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -436,7 +436,7 @@
       border: none;
       cursor: pointer;
       box-shadow: 0 4px 25px var(--accent-glow);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .btn-primary:hover {
@@ -460,7 +460,7 @@
       border-radius: 8px;
       border: 1px solid var(--border-strong);
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
     }
 
     .btn-secondary:hover {
@@ -518,7 +518,7 @@
     .scrollytelling-sticky {
       position: sticky;
       top: 0;
-      height: 100vh;
+      height: 100svh;
       width: 100%;
       display: flex;
       align-items: center;
@@ -711,7 +711,7 @@
       text-align: left;
       padding: 4px 6px;
       border-radius: 8px;
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
     .scrubber-node:hover {
@@ -724,7 +724,7 @@
       border-radius: 50%;
       border: 2px solid var(--text-dim);
       background: transparent;
-      transition: all 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
     }
 
     .scrubber-node.active .node-pip {
@@ -962,7 +962,7 @@
       text-align: left;
       cursor: pointer;
       color: var(--text-main);
-      transition: all 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
     }
 
     .veh-btn:hover {
@@ -1005,7 +1005,7 @@
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
     .pkg-choice:hover {
@@ -1576,7 +1576,7 @@
       box-shadow: 0 10px 30px rgba(0,0,0,0.6);
       cursor: pointer;
       position: relative;
-      transition: all 0.25s ease;
+      transition: transform 0.25s ease, opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
     }
 
     .lm-floating-btn:hover {
@@ -2234,6 +2234,63 @@
     }
 
 </style>
+
+  <style id="s-tier-motion">
+    html, body {
+      overflow-x: clip;
+    }
+    :focus-visible {
+      outline: 2px solid var(--accent, var(--accent-color, #CF386D));
+      outline-offset: 2px;
+    }
+    blockquote {
+      hanging-punctuation: first allow-end;
+    }
+    code, pre, .tabular-nums {
+      font-variant-numeric: tabular-nums slashed-zero;
+    }
+    button, .btn, [class*="btn-"], a[class*="cta"] {
+      white-space: nowrap;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      button, .btn, [class*="btn-"], a[class*="cta"] {
+        transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+      }
+      button:active, .btn:active, [class*="btn-"]:active, a[class*="cta"]:active {
+        transform: scale(0.97);
+      }
+      .uh-card-lift {
+        transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .uh-card-lift:hover {
+        transform: translate3d(0, -3px, 0);
+      }
+    }
+    .uh-reveal {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .uh-reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      will-change: auto;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .uh-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+
 </head>
 <body data-theme="carbon-rosso">
 
@@ -3037,5 +3094,48 @@
     }
   </script>
   <script src="auto-slider.js"></script>
+
+  <script id="s-tier-motion-js">
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var sections = Array.prototype.slice.call(document.querySelectorAll('section, article, [class*="card"]'));
+      if (!sections.length || prefersReduced || !('IntersectionObserver' in window)) return;
+
+      var viewportH = window.innerHeight || 800;
+      var targets = [];
+      sections.forEach(function (el) {
+        var rect = el.getBoundingClientRect();
+        if (rect.top > viewportH * 0.92 && el.offsetHeight > 40) {
+          el.classList.add('uh-reveal');
+          targets.push(el);
+        }
+        if (el.matches('[class*="card"]')) {
+          el.classList.add('uh-card-lift');
+        }
+      });
+
+      if (!targets.length) return;
+
+      var observer = new IntersectionObserver(
+        function (entries) {
+          var batchIndex = 0;
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var delay = Math.min(batchIndex * 55, 220);
+            batchIndex++;
+            entry.target.style.transitionDelay = delay + 'ms';
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          });
+        },
+        { rootMargin: '0px 0px -40px 0px', threshold: 0.06 }
+      );
+
+      targets.forEach(function (el) {
+        observer.observe(el);
+      });
+    })();
+  </script>
+
 </body>
 </html>
