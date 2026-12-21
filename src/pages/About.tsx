@@ -160,51 +160,61 @@ export default function About({ onBook }: AboutProps) {
 
       {/* ── Chapter 1: Powerful Opening & Central Purpose ────────────── */}
       <section className="pt-12 sm:pt-20 pb-16 sm:pb-24 bg-paper relative overflow-hidden border-b border-rule">
-        <div className="absolute top-0 right-0 w-[550px] h-[550px] bg-signal/5 rounded-full blur-[140px] pointer-events-none -z-10" />
-
         <Shell>
           <Reveal>
-            <div className="max-w-4xl">
-              <span className="label text-signal font-semibold block mb-4">
-                THE STUDIO · WHY WE BUILT UNCODED HUB
-              </span>
+            <div className="grid lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7">
+                <span className="label text-signal font-semibold block mb-4">
+                  The studio · Why we built Uncoded Hub
+                </span>
 
-              <h1 className="font-display text-4xl sm:text-6xl md:text-7xl text-ink font-normal tracking-tight leading-[1.05] mb-6">
-                Good businesses deserve better websites. <br />
-                <em className="italic text-signal font-normal">We built Uncoded Hub to make that happen.</em>
-              </h1>
+                <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-ink font-normal tracking-tight leading-[1.05] mb-6">
+                  Good businesses deserve better websites. <br />
+                  <span className="text-signal font-normal">We built Uncoded Hub to make that happen.</span>
+                </h1>
 
-              <p className="text-lead text-muted text-base sm:text-xl leading-relaxed max-w-3xl mb-8">
-                We're Deepak and Geetha, a brother-and-sister team running a small web design and development studio in Bengaluru, India. We combine thoughtful design and custom engineering to help ambitious businesses compete, grow, and earn the trust they deserve.
-              </p>
+                <p className="text-lead text-muted text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+                  We're Deepak and Geetha, a brother-and-sister team running a small web design and development studio in Bengaluru, India. We combine thoughtful design and custom engineering to help ambitious businesses compete, grow, and earn the trust they deserve.
+                </p>
 
-              <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={handleBooking}
-                  className="btn-primary !px-8 !py-4 text-sm rounded-full shadow-md cursor-pointer inline-flex items-center gap-2"
-                >
-                  <span>Book a Free Discovery Call</span>
-                  <span>→</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={handleBooking}
+                    className="btn-primary !px-8 !py-4 text-sm rounded-full shadow-md cursor-pointer inline-flex items-center gap-2 whitespace-nowrap"
+                  >
+                    <span>Book a Free Discovery Call</span>
+                    <span>→</span>
+                  </button>
 
-                <a
-                  href="#origin-story"
-                  className="px-6 py-4 rounded-full border border-rule-strong hover:border-signal text-ink font-mono text-xs uppercase tracking-wider transition-colors bg-paper-raised inline-flex items-center gap-2"
-                >
-                  <span>Read Our Story</span>
-                  <span>↓</span>
-                </a>
+                  <a
+                    href="#origin-story"
+                    className="px-6 py-4 rounded-full border border-rule-strong hover:border-signal text-ink font-mono text-xs transition-colors bg-paper-raised inline-flex items-center gap-2 whitespace-nowrap"
+                  >
+                    <span>Read Our Story</span>
+                    <span>↓</span>
+                  </a>
 
-                <a
-                  href="https://wa.me/918660819023?text=Hi%20Deepak%20and%20Geetha,%20I'd%20like%20to%20learn%20more%20about%20your%20studio."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs font-mono text-muted hover:text-signal transition-colors inline-flex items-center gap-1.5 px-3 py-2"
-                >
-                  <span>💬 WhatsApp: +91 86608 19023</span>
-                  <span>↗</span>
-                </a>
+                  <a
+                    href="https://wa.me/918660819023?text=Hi%20Deepak%20and%20Geetha,%20I'd%20like%20to%20learn%20more%20about%20your%20studio."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-mono text-muted hover:text-signal transition-colors inline-flex items-center gap-1.5 px-3 py-2"
+                  >
+                    <span>WhatsApp: +91 86608 19023</span>
+                    <span>↗</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-rule-strong shadow-[var(--shadow-lift)] bg-paper-sunken">
+                  <img
+                    src="/images/pages/about-founders-craft.webp"
+                    alt="Deepak and Geetha engineering and design craft desk"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
             </div>
           </Reveal>

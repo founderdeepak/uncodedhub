@@ -99,28 +99,33 @@ export default function Blogs() {
 
       {/* ── Editorial Hero ──────────────────────────────────────── */}
       <section className="pt-10 sm:pt-16 pb-16 bg-paper relative overflow-hidden border-b border-rule">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-signal/5 rounded-full blur-[140px] pointer-events-none -z-10" />
-
         <Shell>
           <Reveal>
-            <div className="grid lg:grid-cols-12 gap-8 lg:gap-14 items-end">
-              <div className="lg:col-span-8">
+            <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+              <div className="lg:col-span-7">
                 <p className="label text-signal mb-3">
                   {isNicheView ? `${NICHES[activeNiche]} · Knowledge hub` : 'Research & blueprints · 320+ guides'}
                 </p>
-                <h1 className="font-display text-4xl sm:text-6xl md:text-7xl text-ink font-normal tracking-tight leading-[1.05]">
+                <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-ink font-normal tracking-tight leading-[1.05] mb-5">
                   {isNicheView
                     ? `${NICHES[activeNiche]}: Master Guide & Tactical Series`
                     : 'Notes on what actually gets a business found online.'}
                 </h1>
-              </div>
-
-              <div className="lg:col-span-4">
-                <p className="text-muted text-sm sm:text-base leading-relaxed">
+                <p className="text-muted text-sm sm:text-base leading-relaxed max-w-xl">
                   {isNicheView
                     ? `The master architectural blueprint and ${clusterPosts.length} companion tactical guides engineered specifically for ${NICHES[activeNiche].toLowerCase()}.`
                     : 'Practical, field-tested blueprints on architecture, high-ticket conversion, and organic search. Written directly by Deepak & Geetha from active client builds.'}
                 </p>
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-rule-strong shadow-[var(--shadow-lift)] bg-paper-sunken">
+                  <img
+                    src="/images/pages/blog-playbook.webp"
+                    alt="Editorial architectural blueprints and research monographs"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
             </div>
           </Reveal>

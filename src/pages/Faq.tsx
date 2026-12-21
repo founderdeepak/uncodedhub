@@ -438,21 +438,34 @@ export default function Faq({ onBook }: { onBook?: () => void }) {
       <section className="relative pt-10 pb-12 sm:pt-16 sm:pb-20 border-b border-rule bg-paper">
         <Shell>
           <Reveal>
-            <div className="max-w-4xl">
-              <span className="label text-signal font-semibold block mb-3">
-                KNOWLEDGE BASE · RADICAL CLARITY
-              </span>
+            <div className="grid lg:grid-cols-12 gap-10 items-center">
+              <div className="lg:col-span-7">
+                <span className="label text-signal font-semibold block mb-3">
+                  Knowledge base · Radical clarity
+                </span>
 
-              <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-ink tracking-tight leading-[1.06] mb-4">
-                Frequently Asked Questions.
-              </h1>
+                <h1 className="font-display text-4xl sm:text-5xl md:text-6xl text-ink tracking-tight leading-[1.06] mb-4">
+                  Frequently Asked Questions.
+                </h1>
 
-              <div className="mt-4 text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
-                <p>
-                  No sales talk, no agency jargon. Plain answers on our seven-day sprint model, written scope, the contractual on-time guarantee, complete code ownership, and working directly with{' '}
-                  <strong className="text-ink font-semibold">Deepak &amp; Geetha</strong>.
-                </p>
+                <div className="mt-4 text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+                  <p>
+                    No sales talk, no agency jargon. Plain answers on our seven-day sprint model, written scope, the contractual on-time guarantee, complete code ownership, and working directly with{' '}
+                    <strong className="text-ink font-semibold">Deepak &amp; Geetha</strong>.
+                  </p>
+                </div>
               </div>
+
+              <div className="lg:col-span-5">
+                <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-rule-strong shadow-[var(--shadow-lift)] bg-paper-sunken">
+                  <img
+                    src="/images/pages/faq-clarity.webp"
+                    alt="Structured clarity and answers on 7-day web sprints"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
 
               {/* Live Search & Fast Filter Bar */}
               <div className="mt-8 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center max-w-2xl">
@@ -520,7 +533,6 @@ export default function Faq({ onBook }: { onBook?: () => void }) {
                   );
                 })}
               </div>
-            </div>
           </Reveal>
         </Shell>
       </section>

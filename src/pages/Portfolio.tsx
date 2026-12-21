@@ -640,42 +640,58 @@ export default function Work({ onBook }: { onBook: () => void }) {
       {/* ── CHAPTER 0: THE WORK EDIT — EDITORIAL PORTFOLIO HERO ── */}
       <section className="pt-10 md:pt-16 pb-14 border-b border-rule/60 relative overflow-hidden bg-paper">
         <div className="w-full max-w-[1640px] mx-auto px-4 sm:px-8 xl:px-12">
-          <Reveal>
-            <span className="text-xs font-mono uppercase tracking-wider text-signal font-medium block mb-3">
-              Independent Digital Design Studio · Bengaluru
-            </span>
+          <div className="grid lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7">
+              <Reveal>
+                <span className="text-xs font-mono text-signal font-medium block mb-3">
+                  Independent Digital Design Studio · Bengaluru
+                </span>
 
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[4rem] text-ink max-w-3xl leading-[1.06] tracking-tight font-normal [text-wrap:balance]">
-              50 businesses. 50 possibilities.
-            </h1>
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-[4rem] text-ink max-w-3xl leading-[1.06] tracking-tight font-normal [text-wrap:balance]">
+                  50 businesses. 50 possibilities.
+                </h1>
 
-            <p className="text-lead text-muted mt-4 max-w-2xl leading-relaxed text-base sm:text-lg [text-wrap:pretty]">
-              Explore 50 live website concepts created to show how thoughtful design, clear
-              messaging, and purposeful functionality can transform a business online.
-            </p>
-          </Reveal>
+                <p className="text-lead text-muted mt-4 max-w-2xl leading-relaxed text-base sm:text-lg [text-wrap:pretty]">
+                  Explore 50 live website concepts created to show how thoughtful design, clear
+                  messaging, and purposeful functionality can transform a business online.
+                </p>
+              </Reveal>
 
-          {/* Hero CTAs */}
-          <Reveal delay={100}>
-            <div className="flex items-center gap-4 mt-7 flex-wrap">
-              <button
-                type="button"
-                onClick={scrollToCollections}
-                className="btn-primary !py-3.5 !px-7 text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer rounded-full"
-              >
-                <span>Explore the collection</span>
-                <span aria-hidden="true">↓</span>
-              </button>
-              <button
-                type="button"
-                onClick={onBook}
-                className="text-xs sm:text-sm font-mono text-ink hover:text-signal inline-flex items-center gap-1.5 cursor-pointer py-2 px-3 transition-colors"
-              >
-                <span>Have a project? Let&apos;s talk</span>
-                <span aria-hidden="true">→</span>
-              </button>
+              {/* Hero CTAs */}
+              <Reveal delay={100}>
+                <div className="flex items-center gap-4 mt-7 flex-wrap">
+                  <button
+                    type="button"
+                    onClick={scrollToCollections}
+                    className="btn-primary !py-3.5 !px-7 text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer rounded-full whitespace-nowrap"
+                  >
+                    <span>Explore the collection</span>
+                    <span aria-hidden="true">↓</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onBook}
+                    className="text-xs sm:text-sm font-mono text-ink hover:text-signal inline-flex items-center gap-1.5 cursor-pointer py-2 px-3 transition-colors whitespace-nowrap"
+                  >
+                    <span>Have a project? Let&apos;s talk</span>
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </Reveal>
             </div>
-          </Reveal>
+
+            <div className="lg:col-span-5">
+              <Reveal delay={120}>
+                <div className="aspect-[16/10] rounded-2xl overflow-hidden border border-rule-strong shadow-[var(--shadow-lift)] bg-paper-sunken">
+                  <img
+                    src="/images/pages/portfolio-showcase.webp"
+                    alt="50 bespoke industry website specimens"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+              </Reveal>
+            </div>
+          </div>
 
           {/* Immediate Editorial Visual Proof (2 Side-by-Side Flagship Previews) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-10">
