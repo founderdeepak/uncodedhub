@@ -698,6 +698,20 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                         </div>
                       </div>
 
+                      {/* Optional Industry Visual (renders automatically when public/images/industries/<key>.webp exists) */}
+                      <div className="aspect-[16/10] rounded-xl overflow-hidden border border-rule bg-paper-sunken mb-5">
+                        <img
+                          src={`/images/industries/${key}.webp`}
+                          alt={`${NICHES[key]} custom web design`}
+                          loading="lazy"
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            const wrapper = e.currentTarget.parentElement;
+                            if (wrapper) wrapper.style.display = 'none';
+                          }}
+                        />
+                      </div>
+
                       {/* Title */}
                       <h3 className="font-display text-xl sm:text-2xl text-ink font-medium mb-2.5 group-hover:text-signal transition-colors">
                         <Link to={`/web-design/${key}/`}>{NICHES[key]}</Link>

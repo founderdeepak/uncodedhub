@@ -284,7 +284,7 @@ export default function Blogs() {
               <Reveal key={post.slug} delay={i * 30} as="article">
                 <Link
                   to={`/blog/${post.slug}/`}
-                  className="group block bg-paper-raised border border-rule-strong rounded-[24px] p-6 shadow-xs hover:border-ink/40 hover:shadow-md transition-all duration-300 h-full flex flex-col justify-between"
+                  className="group block bg-paper-raised border border-rule-strong rounded-[24px] p-6 shadow-[var(--shadow-tinted)] hover:border-signal/50 hover:shadow-[var(--shadow-lift)] transition-[transform,border-color,box-shadow] duration-300 h-full flex flex-col justify-between card-lift"
                 >
                   <div>
                     {/* Visual Tile */}
@@ -339,7 +339,7 @@ export default function Blogs() {
 
       {/* ── Cinematic Dark Chapter: Editorial Principles ────────── */}
       <section className="bg-ink text-paper py-24 sm:py-32 relative overflow-hidden border-y border-white/10">
-        <div className="absolute top-1/2 left-0 -translate-y-1/2 w-96 h-96 bg-signal/10 rounded-full blur-[140px] pointer-events-none -z-10" />
+        <div className="gold-hairline h-[2px] w-full absolute top-0 inset-x-0" aria-hidden="true" />
 
         <Shell>
           <Reveal>
@@ -351,7 +351,7 @@ export default function Blogs() {
                 The 4 principles behind our blueprints
               </h2>
               <p className="text-on-ink-muted text-sm sm:text-base leading-relaxed mt-6 max-w-xl">
-                Why we publish our entire technical playbook openly. No gatekept "contact for pricing" secrets, no superficial tips.
+                Why we publish our entire technical playbook openly. Zero gatekept secrets, zero superficial filler.
               </p>
             </div>
           </Reveal>
@@ -359,7 +359,7 @@ export default function Blogs() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {PRINCIPLES.map((p, i) => (
               <Reveal key={p.tag} delay={i * 80}>
-                <div className="bg-white/[0.04] p-8 rounded-[24px] border border-white/10 flex flex-col justify-between h-full hover:border-white/20 transition-all duration-300">
+                <div className="bg-white/[0.04] p-8 rounded-[24px] border border-white/10 flex flex-col justify-between h-full hover:border-butter/40 transition-colors duration-300">
                   <div>
                     <span className="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-[6px] bg-signal/20 text-signal-bright mb-4">
                       {p.tag}
@@ -416,7 +416,7 @@ export default function Blogs() {
                     Ready to build your bespoke site?
                   </h4>
                   <p className="text-on-ink-muted text-xs leading-relaxed mb-6">
-                    Book a free twenty-minute discovery call directly with Deepak & Geetha. You leave with an exact scope and fixed price.
+                    Book a free twenty-minute discovery call directly with Deepak & Geetha. You leave with a written project scope and launch date.
                   </p>
                 </div>
 

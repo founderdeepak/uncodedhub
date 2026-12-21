@@ -509,27 +509,39 @@ export default function Home({ onBook }: HomeProps) {
         <div className="gold-hairline h-[2px] w-full absolute top-0 inset-x-0" aria-hidden="true" />
         <Shell>
           <Reveal>
-            <div className="max-w-3xl mb-14">
-              <div className="text-xs font-mono text-signal-bright mb-3">Why We Built Uncoded Hub</div>
-              <h2 className="font-display text-3xl sm:text-5xl text-paper font-normal tracking-tight mb-6 [text-wrap:balance]">
-                Getting a good website shouldn&apos;t be this difficult.
-              </h2>
-              <div className="text-base sm:text-lg text-white/80 leading-relaxed space-y-4 font-normal [text-wrap:pretty]">
-                <p>
-                  You&apos;ve probably heard the stories. Projects that take months. Prices that
-                  keep changing. People who sell you the project but disappear when the actual work
-                  begins.
-                </p>
-                <p>
-                  <strong className="text-signal-bright font-medium">That&apos;s not how we work.</strong> You
-                  speak directly with the people building your website. Deepak handles the
-                  engineering. Geetha handles the design. Your scope and price are agreed before work
-                  begins. Your website belongs to you.
-                </p>
-                <p>
-                  No unnecessary hand-offs. No confusing process. Just two people taking
-                  responsibility for your project.
-                </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14">
+              <div className="lg:col-span-7">
+                <div className="text-xs font-mono text-signal-bright mb-3">Why We Built Uncoded Hub</div>
+                <h2 className="font-display text-3xl sm:text-5xl text-paper font-normal tracking-tight mb-6 [text-wrap:balance]">
+                  Getting a good website shouldn&apos;t be this difficult.
+                </h2>
+                <div className="text-base sm:text-lg text-white/80 leading-relaxed space-y-4 font-normal [text-wrap:pretty]">
+                  <p>
+                    You&apos;ve probably heard the stories. Projects that take months. Scopes that
+                    keep shifting. People who sell you the project but disappear when the actual work
+                    begins.
+                  </p>
+                  <p>
+                    <strong className="text-signal-bright font-medium">That&apos;s not how we work.</strong> You
+                    speak directly with the people building your website. Deepak handles the
+                    engineering. Geetha handles the design. Your scope and deliverables are agreed
+                    before work begins. Your website belongs to you.
+                  </p>
+                  <p>
+                    No unnecessary hand-offs. No confusing process. Just two people taking
+                    responsibility for your project.
+                  </p>
+                </div>
+              </div>
+              <div className="lg:col-span-5">
+                <div className="aspect-video rounded-2xl overflow-hidden border border-butter/30 shadow-[var(--shadow-lift)] bg-[#1a0d22]">
+                  <img
+                    src="/home-direct-craft.jpg"
+                    alt="Direct founder engineering and design studio desk"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
               </div>
             </div>
           </Reveal>
@@ -777,8 +789,8 @@ export default function Home({ onBook }: HomeProps) {
           <Reveal>
             <div className="relative p-8 sm:p-10 rounded-2xl bg-ink text-paper border border-butter/40 shadow-[var(--shadow-lift)] overflow-hidden">
               <div className="gold-hairline h-[2px] w-full absolute top-0 inset-x-0" aria-hidden="true" />
-              <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-                <div className="max-w-2xl">
+              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+                <div className="max-w-xl">
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-butter/40 bg-butter/15 text-xs font-mono text-butter mb-3">
                     <span className="w-1.5 h-1.5 rounded-full bg-butter" aria-hidden="true" />
                     <span>Contractual on-time guarantee</span>
@@ -792,6 +804,15 @@ export default function Home({ onBook }: HomeProps) {
                     you pay nothing for the build. No excuses. No hidden conditions. Just a promise
                     we stand behind.
                   </p>
+                </div>
+
+                <div className="w-full lg:w-56 aspect-video rounded-xl overflow-hidden border border-butter/35 shrink-0 bg-[#1a0d22]">
+                  <img
+                    src="/home-guarantee-7day.jpg"
+                    alt="Seven-day contractual launch guarantee studio visual"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
 
                 <div className="text-xs font-mono text-white/80 shrink-0 space-y-2.5 bg-[#1a0d22] p-5 rounded-xl border border-butter/35">

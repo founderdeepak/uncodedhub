@@ -79,27 +79,27 @@ const FAQ_ITEMS: FaqItem[] = [
     ],
   },
 
-  /* ── 02. Pricing & Guarantees ── */
+  /* ── 02. Scope & Guarantees ── */
   {
     id: 'pricing-cost',
     category: 'pricing',
-    categoryLabel: 'Pricing & Guarantee',
-    question: 'How much does a website cost, and are there any hidden fees?',
+    categoryLabel: 'Scope & Guarantee',
+    question: 'How do you scope a project, and are there any hidden fees?',
     answer: [
-      'We quote every project transparently on a fixed-scope basis rather than hourly billing—whether you need a focused landing page, a custom multi-page business website, an online store, or a speed-focused redesign.',
-      'During your free 20-minute discovery call, we review your exact requirements and provide one fixed written quote. That number never changes.',
-      'There are zero hidden agency fees, zero markup on hosting, and zero mandatory monthly retainers. You pay only the agreed project price.',
+      'We scope every project transparently on a fixed-deliverable basis rather than hourly billing—whether you need a focused landing page, a custom multi-page business website, an online store, or a speed-focused redesign.',
+      'During your free 20-minute discovery call, we review your exact requirements and lock a written scope sheet before work begins.',
+      'There are zero hidden agency fees, zero markup on hosting, and zero mandatory monthly retainers.',
     ],
     hasCta: true,
   },
   {
     id: 'pricing-guarantee',
     category: 'pricing',
-    categoryLabel: 'Pricing & Guarantee',
+    categoryLabel: 'Scope & Guarantee',
     question: 'How does the "On Time, or 100% Free" delivery guarantee work?',
     answer: [
       'Our guarantee is contractual, binding, and published in our Terms of Service.',
-      'Before we accept your deposit, we agree on a fixed launch date in writing. If Uncoded Hub misses the agreed launch milestone due to our own delay, you receive an immediate 100% full refund of your deposit, and you keep the complete codebase, design files, and platform assets free of charge.',
+      'Before we begin, we agree on a fixed launch date in writing. If Uncoded Hub misses the agreed launch milestone due to our own delay, you pay nothing for the build, and you keep the complete codebase, design files, and platform assets free of charge.',
       'We put our own revenue on the line because our single-threaded sprint model eliminates agency bottlenecks.',
     ],
     hasCta: true,
@@ -107,23 +107,23 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'pricing-payment-schedule',
     category: 'pricing',
-    categoryLabel: 'Pricing & Guarantee',
-    question: 'What is your payment milestone structure?',
+    categoryLabel: 'Scope & Guarantee',
+    question: 'What is your milestone structure?',
     answer: [
       'We work on a straightforward 50/50 milestone structure:',
-      '• 50% reservation deposit upon signing the scope sheet to lock your dedicated sprint slot on our calendar.',
+      '• 50% reservation milestone upon signing the scope sheet to lock your dedicated sprint slot on our calendar.',
       '• 50% final balance upon completion of staging review, prior to public DNS switchover and final repository transfer.',
-      'For Indian businesses, we provide a Karnataka GST tax invoice with full B2B Input Tax Credit (ITC). For international clients, we accept Stripe, Wise, and international cards.',
+      'For Indian businesses, we provide a Karnataka GST tax invoice with full B2B Input Tax Credit (ITC). For international clients, we support Stripe, Wise, and international cards.',
     ],
   },
   {
     id: 'pricing-international',
     category: 'pricing',
-    categoryLabel: 'Pricing & Guarantee',
+    categoryLabel: 'Scope & Guarantee',
     question: 'Do you work with businesses outside India?',
     answer: [
       'Yes. Approximately half of our clients are based in the United States, United Kingdom, Australia, United Arab Emirates, Europe, and Canada.',
-      'We provide country-specific currency pricing, time-zone friendly communication, and remote delivery with recorded video walkthroughs. You receive boutique agency quality with approximately 65% cost savings compared to domestic agencies in London or New York.',
+      'We provide time-zone friendly communication and remote delivery with recorded video walkthroughs, delivering boutique senior founder quality without bloated agency timelines.',
     ],
   },
 
@@ -146,8 +146,8 @@ const FAQ_ITEMS: FaqItem[] = [
     question: 'Why should I choose Uncoded Hub over a traditional agency or a freelancer?',
     answer: [
       'Freelancers on hourly rates have misaligned incentives: the slower they work, the more you pay, and they frequently disappear midway through a build.',
-      'Traditional agencies charge ₹2,00,000 to ₹6,00,000 ($5,000–$15,000+ abroad), take months to deliver, and hand your project off to junior staff.',
-      'Uncoded Hub gives you senior co-founder delivery, sub-second mobile speed, one fixed price agreed in writing, and a binding 7-day completion guarantee: on time, or 100% free.',
+      'Traditional agencies take months to deliver and hand your project off to junior staff.',
+      'Uncoded Hub gives you senior co-founder delivery, sub-second mobile speed, a clear written scope before work begins, and a binding 7-day completion guarantee: on time, or 100% free.',
     ],
   },
   {
@@ -210,7 +210,7 @@ const FAQ_ITEMS: FaqItem[] = [
     question: 'Where is the website hosted, and what are the ongoing server costs?',
     answer: [
       'Because our websites compile to clean static code, they can be hosted on modern global edge platforms like Cloudflare Pages or Vercel.',
-      'Ongoing hosting costs are virtually zero—typically ₹0 to $5/month directly to the provider. You retain direct billing control in your own account with zero agency markups.',
+      'Hosting is lightweight and straightforward on modern global edge platforms like Cloudflare Pages or Vercel, with direct billing control in your own account and zero agency markups.',
     ],
   },
   {
@@ -323,7 +323,7 @@ const FAQ_ITEMS: FaqItem[] = [
 const CATEGORIES = [
   { key: 'all', label: 'All Questions', count: FAQ_ITEMS.length },
   { key: 'sprint', label: 'Process & Timeline', count: 5 },
-  { key: 'pricing', label: 'Pricing & Guarantee', count: 4 },
+  { key: 'pricing', label: 'Scope & Guarantee', count: 4 },
   { key: 'team', label: 'Working with Us', count: 4 },
   { key: 'tech', label: 'Design & Performance', count: 5 },
   { key: 'ownership', label: 'Ownership & Support', count: 4 },
@@ -449,7 +449,7 @@ export default function Faq({ onBook }: { onBook?: () => void }) {
 
               <div className="mt-4 text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
                 <p>
-                  No sales talk, no agency jargon. Plain answers on our seven-day sprint model, fixed pricing, the contractual on-time guarantee, complete code ownership, and working directly with{' '}
+                  No sales talk, no agency jargon. Plain answers on our seven-day sprint model, written scope, the contractual on-time guarantee, complete code ownership, and working directly with{' '}
                   <strong className="text-ink font-semibold">Deepak &amp; Geetha</strong>.
                 </p>
               </div>
@@ -461,12 +461,13 @@ export default function Faq({ onBook }: { onBook?: () => void }) {
                     type="search"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search any question (e.g. pricing, guarantee, timeline, WordPress)..."
-                    className="w-full px-4 py-3 pl-10 rounded-[14px] bg-paper-raised border border-rule-strong text-ink text-sm placeholder:text-muted/60 focus:outline-none focus:border-signal transition-colors shadow-xs"
+                    placeholder="Search any question (e.g. guarantee, timeline, scope, ownership)..."
+                    className="w-full px-4 py-3 pl-10 rounded-[14px] bg-paper-raised border border-rule-strong text-ink text-sm placeholder:text-muted/60 focus:outline-none focus:border-signal transition-colors shadow-[var(--shadow-tinted)]"
                   />
-                  <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-muted text-xs pointer-events-none">
-                    🔍
-                  </span>
+                  <svg className="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                    <circle cx="9" cy="9" r="6" />
+                    <path d="M13.5 13.5L17 17" strokeLinecap="round" />
+                  </svg>
                   {searchQuery && (
                     <button
                       onClick={() => setSearchQuery('')}
@@ -501,7 +502,7 @@ export default function Faq({ onBook }: { onBook?: () => void }) {
                     <button
                       key={cat.key}
                       onClick={() => setSelectedCategory(cat.key)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all flex items-center gap-1.5 cursor-pointer ${
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-colors flex items-center gap-1.5 cursor-pointer ${
                         isActive
                           ? 'bg-ink text-paper shadow-xs font-semibold'
                           : 'bg-paper-sunken text-muted hover:text-ink border border-rule'
