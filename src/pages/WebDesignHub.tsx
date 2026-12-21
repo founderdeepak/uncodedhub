@@ -6,7 +6,6 @@ import { NICHES, NICHE_PILLAR_SLUGS } from '../lib/blog';
 import { NICHE_LANDING_DATA } from '../data/nicheLandingData';
 import { BANGALORE_LOCALITIES } from '../data/bangaloreLocalities';
 import { GLOBAL_MARKETS_DATA } from '../data/globalMarketsData';
-import { useGeoPricing } from '../lib/geoPricing';
 
 /* ═══════════════════════════════════════════════════════════════════
    UNCODED HUB — MASTER WEB DESIGN SALES PAGE & 7-DAY SPRINT HUB
@@ -99,59 +98,6 @@ const NICHE_CATEGORY_MAP: Record<string, string> = {
   'astrology-vastu': 'services-industrial-retail',
 };
 
-const INDUSTRY_ICONS: Record<string, string> = {
-  'interior-designers': '📐',
-  'real-estate': '🏛️',
-  'architects': '🏛️',
-  'construction-companies': '🏗️',
-  'home-renovation': '🔨',
-  'home-services': '💧',
-  'landscaping': '🌳',
-  'solar-companies': '☀️',
-  'hvac-contractors': '❄️',
-  'dental-clinics': '🦷',
-  'doctor-specialist': '🩺',
-  'clinic-polyclinic': '🏥',
-  'healthcare-diagnostics': '🔬',
-  'veterinary-clinics': '🐾',
-  'optometry-eyewear': '👓',
-  'restaurants': '🍽️',
-  'hotels-resorts': '🏨',
-  'bakeries-patisseries': '🥐',
-  'breweries-bars': '🍺',
-  'caterers': '🍱',
-  'spa-wellness': '🌿',
-  'yoga-meditation': '🧘',
-  'gym-fitness-club': '⚡',
-  'fitness-coach': '🏋️',
-  'salon-beauty': '✨',
-  'law-firms': '⚖️',
-  'accounting-firms': '📊',
-  'financial-advisors': '📈',
-  'business-portfolio': '💼',
-  'recruitment-agencies': '🤝',
-  'immigration-consultants': '✈️',
-  'marketing-agencies': '🚀',
-  'coworking-spaces': '🏢',
-  'coaches-consultants': '🎯',
-  'educational-academy': '🎓',
-  'wedding-photographers': '📷',
-  'event-planners': '🎉',
-  'creative-portfolio': '🎨',
-  'ecommerce-brands': '🛍️',
-  'jewellery-stores': '💎',
-  'cleaning-services': '✨',
-  'pest-control': '🛡️',
-  'packers-movers': '📦',
-  'automotive-garages': '🏎️',
-  'manufacturing-oems': '⚙️',
-  'logistics-transport': '🚛',
-  'security-surveillance': '📹',
-  'daycares-preschools': '🧸',
-  'driving-schools': '🚗',
-  'astrology-vastu': '🔮',
-};
-
 const SPRINT_DAYS = [
   {
     day: 'Day 01',
@@ -198,7 +144,7 @@ const SALES_FAQS = [
   },
   {
     q: 'Why do you offer two distinct buying paths for India and international clients?',
-    a: 'We serve ambitious businesses both in our home market (India) and globally (US, UK, Australia, UAE, Europe, Singapore). Indian clients need local INR pricing, WhatsApp communication, Indian payment rails (UPI/Razorpay/NetBanking), and Karnataka GST B2B tax invoices with full Input Tax Credit. International clients need country-specific pricing, time-zone friendly remote workflows, Stripe/Wise international billing, and remote delivery. However, the quality of our design thinking, custom code, and senior founder attention is 100% identical regardless of location.',
+    a: 'We serve ambitious businesses both in our home market (India) and globally (US, UK, Australia, UAE, Europe, Singapore). Indian clients get WhatsApp communication, Indian payment rails (UPI/Razorpay/NetBanking), and Karnataka GST B2B tax invoices with full Input Tax Credit. International clients get time-zone friendly remote workflows, Stripe/Wise international billing, and remote delivery. The quality of our design thinking, custom code, and senior founder attention is 100% identical regardless of location.',
   },
   {
     q: 'How does the contractual "On Time or 100% Free" guarantee work?',
@@ -210,11 +156,11 @@ const SALES_FAQS = [
   },
   {
     q: 'Do I actually own 100% of my website after launch?',
-    a: 'Yes, completely and unconditionally. Unlike agencies that trap you in proprietary CMS platforms or monthly hosting retainers, we hand over full GitHub source code, design assets, and credentials. Because our hand-coded React sites require no heavy databases or vulnerable PHP plugins, you can host your site for ₹0 to $5/month on global edge networks like Cloudflare or Vercel forever.',
+    a: 'Yes, completely and unconditionally. Unlike agencies that trap you in proprietary CMS platforms or monthly hosting retainers, we hand over full GitHub source code, design assets, and credentials. Because our hand-coded React sites require no heavy databases or vulnerable PHP plugins, you can host your site on fast global edge networks like Cloudflare or Vercel with zero vendor lock-in.',
   },
   {
     q: 'How does Uncoded Hub compare to hiring a traditional agency or an hourly freelancer?',
-    a: 'Freelancers on hourly rates ($40–$100/hr or ₹1,500–₹4,000/hr) have misaligned incentives: the slower they work, the more you pay, and they frequently abandon projects midway. Traditional agencies charge ₹2,00,000 to ₹6,00,000 ($5,000 to $15,000+ abroad), assign your project to junior interns, and lock you into ₹10,000/month maintenance retainers. Uncoded Hub gives you senior co-founder delivery, sub-second mobile speed, fixed milestone pricing, and a binding 7-day completion guarantee.',
+    a: 'Hourly freelancers have misaligned incentives: the slower they work, the more you pay, and projects frequently stall midway. Traditional agencies stretch timelines across months, assign your build to junior interns, and lock you into ongoing maintenance retainers. Uncoded Hub gives you senior co-founder delivery, sub-second mobile speed, a clear written scope before work begins, and a binding 7-day completion guarantee.',
   },
 ];
 
@@ -223,8 +169,6 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   const [activeMarketPath, setActiveMarketPath] = useState<'india' | 'international'>('india');
-
-  const { region, selectRegion, allRegions, isInternational } = useGeoPricing();
 
   const toggleFaq = (idx: number) => {
     setActiveFaq(activeFaq === idx ? null : idx);
@@ -294,7 +238,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
         url: 'https://uncodedhub.com/web-design/',
         name: 'Custom Web Design & 7-Day Sprints — Uncoded Hub',
         description:
-          'Uncoded Hub builds custom, high-performance websites for ambitious businesses in India and worldwide. 7-Day sprints, transparent pricing, 100% code ownership.',
+          'Uncoded Hub builds custom, high-performance websites for ambitious businesses in India and worldwide. 7-Day sprints, clear written scope, 100% code ownership.',
         isPartOf: {
           '@type': 'WebSite',
           '@id': 'https://uncodedhub.com/#website',
@@ -315,27 +259,21 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
         areaServed: ['IN', 'US', 'GB', 'AU', 'AE', 'CA', 'DE', 'SG'],
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: 'Custom Website Packages',
+          name: 'Custom Website Sprint Scopes',
           itemListElement: [
             {
               '@type': 'Offer',
               name: 'Essential Website',
-              price: '35000',
-              priceCurrency: 'INR',
               description: 'Custom responsive design, core pages, mobile-first performance, inquiry forms.',
             },
             {
               '@type': 'Offer',
               name: 'Growth Website (Recommended)',
-              price: '55000',
-              priceCurrency: 'INR',
               description: 'Complete digital flagship, interactive conversion feature, 3 visual aesthetic styles, 7-day guarantee.',
             },
             {
               '@type': 'Offer',
               name: 'Bespoke Digital Experience',
-              price: '85000',
-              priceCurrency: 'INR',
               description: 'Advanced custom application, dynamic database, client portal, multi-location routing.',
             },
           ],
@@ -532,7 +470,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                 Two ways to work with Uncoded Hub. One standard of quality.
               </h2>
               <p className="text-muted text-sm sm:text-base mt-4 leading-relaxed">
-                Whether you are an ambitious business in India or an established company overseas, you get the exact same senior design thinking, development quality, and personal attention from our team. Your location determines the currency, communication channel, and payment options—never the quality of the work.
+                Whether you are an ambitious business in India or an established company overseas, you get the exact same senior design thinking, development quality, and personal attention from our team. Your location determines the payment rails, communication channel, and time-zone workflow—never the quality of the work.
               </p>
             </div>
           </Reveal>
@@ -541,29 +479,26 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
             {/* Path 1: India Domestic */}
             <Reveal delay={50}>
               <div
-                onClick={() => {
-                  setActiveMarketPath('india');
-                  selectRegion('in');
-                }}
-                className={`p-8 sm:p-10 rounded-[28px] bg-paper border transition-all h-full flex flex-col justify-between cursor-pointer ${
+                onClick={() => setActiveMarketPath('india')}
+                className={`p-8 sm:p-10 rounded-[28px] bg-paper border transition-colors h-full flex flex-col justify-between cursor-pointer ${
                   activeMarketPath === 'india'
-                    ? 'border-2 border-signal shadow-lg ring-4 ring-signal/5'
-                    : 'border-rule hover:border-signal/50 shadow-xs'
+                    ? 'border-2 border-signal shadow-[var(--shadow-lift)] ring-4 ring-signal/5'
+                    : 'border-rule hover:border-signal/50 shadow-[var(--shadow-tinted)]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-2xl">🇮🇳</span>
-                    <span className="px-3 py-1 rounded-full bg-signal/10 text-signal font-mono text-xs font-semibold uppercase tracking-wider">
+                    <span className="font-mono text-xs font-semibold text-eggplant">01 · Domestic</span>
+                    <span className="px-3 py-1 rounded-full bg-signal/10 text-signal font-mono text-xs font-semibold">
                       India · Domestic
                     </span>
                   </div>
 
                   <h3 className="font-display text-2xl sm:text-3xl text-ink font-medium mb-2">
-                    India Projects (INR ₹)
+                    India Projects
                   </h3>
                   <p className="text-xs font-mono text-signal mb-4">
-                    Fixed milestone packages tailored to your project scope
+                    Focused 7-day sprint tailored to your project scope
                   </p>
 
                   <p className="text-muted text-xs sm:text-sm leading-relaxed mb-6">
@@ -573,7 +508,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                   <ul className="space-y-3 font-mono text-xs text-ink/90 mb-8 border-t border-rule pt-6">
                     <li className="flex items-start gap-2.5">
                       <span className="text-signal font-bold">✓</span>
-                      <span><strong>INR transparent pricing:</strong> Fixed quotes with zero surprise invoices</span>
+                      <span><strong>Written scope upfront:</strong> Clear deliverables locked before work begins</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="text-signal font-bold">✓</span>
@@ -596,11 +531,10 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
 
                 <div className="pt-4 border-t border-rule flex flex-col gap-3">
                   <a
-                    href="#pricing-tiers"
-                    onClick={() => selectRegion('in')}
+                    href="#sprint-scopes"
                     className="btn-primary !py-3 !px-5 text-center justify-center text-xs rounded-full shadow-xs"
                   >
-                    View Indian INR Packages →
+                    View Sprint Scopes →
                   </a>
                   <Link
                     to="/web-design/bangalore/"
@@ -615,29 +549,26 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
             {/* Path 2: International Global */}
             <Reveal delay={100}>
               <div
-                onClick={() => {
-                  setActiveMarketPath('international');
-                  selectRegion('us');
-                }}
-                className={`p-8 sm:p-10 rounded-[28px] bg-paper border transition-all h-full flex flex-col justify-between cursor-pointer ${
+                onClick={() => setActiveMarketPath('international')}
+                className={`p-8 sm:p-10 rounded-[28px] bg-paper border transition-colors h-full flex flex-col justify-between cursor-pointer ${
                   activeMarketPath === 'international'
-                    ? 'border-2 border-signal shadow-lg ring-4 ring-signal/5'
-                    : 'border-rule hover:border-signal/50 shadow-xs'
+                    ? 'border-2 border-signal shadow-[var(--shadow-lift)] ring-4 ring-signal/5'
+                    : 'border-rule hover:border-signal/50 shadow-[var(--shadow-tinted)]'
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-2xl">🌐</span>
-                    <span className="px-3 py-1 rounded-full bg-paper-sunken border border-rule text-ink font-mono text-xs font-semibold uppercase tracking-wider">
+                    <span className="font-mono text-xs font-semibold text-eggplant">02 · Global</span>
+                    <span className="px-3 py-1 rounded-full bg-paper-sunken border border-rule text-ink font-mono text-xs font-semibold">
                       International · Global
                     </span>
                   </div>
 
                   <h3 className="font-display text-2xl sm:text-3xl text-ink font-medium mb-2">
-                    Global Projects (USD / GBP / EUR / AUD)
+                    Global Projects
                   </h3>
                   <p className="text-xs font-mono text-signal mb-4">
-                    Country-specific packages from $490 to $1,150+ USD
+                    Remote 7-day sprint for US, UK, EU, UAE &amp; APAC teams
                   </p>
 
                   <p className="text-muted text-xs sm:text-sm leading-relaxed mb-6">
@@ -647,7 +578,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                   <ul className="space-y-3 font-mono text-xs text-ink/90 mb-8 border-t border-rule pt-6">
                     <li className="flex items-start gap-2.5">
                       <span className="text-signal font-bold">✓</span>
-                      <span><strong>Country-specific pricing:</strong> Localized currency rates tailored to your economy</span>
+                      <span><strong>Clear written scope:</strong> Deliverables and milestones locked on your discovery call</span>
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="text-signal font-bold">✓</span>
@@ -663,18 +594,17 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                     </li>
                     <li className="flex items-start gap-2.5">
                       <span className="text-signal font-bold">✓</span>
-                      <span><strong>Agency-grade quality, 65% savings:</strong> Compare with $5,000–$15,000 London or NYC fees</span>
+                      <span><strong>Direct founder execution:</strong> Senior engineering and design without agency bloat</span>
                     </li>
                   </ul>
                 </div>
 
                 <div className="pt-4 border-t border-rule flex flex-col gap-3">
                   <a
-                    href="#pricing-tiers"
-                    onClick={() => selectRegion('us')}
+                    href="#sprint-scopes"
                     className="btn-primary !py-3 !px-5 text-center justify-center text-xs rounded-full shadow-xs"
                   >
-                    View Global Packages →
+                    View Sprint Scopes →
                   </a>
                   <Link
                     to="/markets/"
@@ -735,7 +665,10 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-9 pr-4 py-2 text-xs bg-paper border border-rule rounded-full focus:outline-none focus:border-signal text-ink placeholder:text-muted"
               />
-              <span className="absolute left-3 top-2.5 text-muted text-xs">🔍</span>
+              <svg className="w-3.5 h-3.5 text-muted absolute left-3 top-3 pointer-events-none" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                <circle cx="9" cy="9" r="6" />
+                <path d="M13.5 13.5L17 17" strokeLinecap="round" />
+              </svg>
             </div>
           </div>
 
@@ -744,23 +677,23 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
             {filteredNiches.map((key, idx) => {
               const config = NICHE_LANDING_DATA[key];
               const pillarSlug = NICHE_PILLAR_SLUGS[key];
-              const icon = INDUSTRY_ICONS[key] || '⚡';
+              const numBadge = String(idx + 1).padStart(2, '0');
 
               return (
                 <Reveal key={key} delay={Math.min(idx * 20, 200)}>
-                  <div className="p-7 rounded-[24px] bg-paper-raised border border-rule hover:border-signal/50 hover:shadow-lg transition-all flex flex-col justify-between h-full group">
+                  <div className="p-7 rounded-[24px] bg-paper-raised border border-rule hover:border-signal/50 shadow-[var(--shadow-tinted)] transition-colors flex flex-col justify-between h-full group">
                     <div>
                       {/* Meta header */}
                       <div className="flex items-center justify-between mb-4">
-                        <span className="w-10 h-10 rounded-xl bg-paper-sunken border border-rule flex items-center justify-center text-lg">
-                          {icon}
+                        <span className="w-10 h-10 rounded-xl bg-paper-sunken border border-rule flex items-center justify-center font-mono text-xs font-semibold text-eggplant">
+                          {numBadge}
                         </span>
                         <div className="flex items-center gap-1.5">
-                          <span className="px-2 py-0.5 rounded-full bg-paper border border-rule text-muted font-mono text-[9px] uppercase tracking-wider">
-                            3 Themes
+                          <span className="px-2.5 py-0.5 rounded-full bg-paper border border-rule text-muted font-mono text-xs">
+                            Live demo
                           </span>
-                          <span className="px-2.5 py-1 rounded-full bg-signal/10 text-signal font-mono text-[10px] font-semibold uppercase tracking-wider">
-                            7-Day Sprint
+                          <span className="px-2.5 py-0.5 rounded-full bg-signal/10 text-signal font-mono text-xs font-semibold">
+                            7-day sprint
                           </span>
                         </div>
                       </div>
@@ -906,61 +839,29 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
         </Shell>
       </section>
 
-      {/* ── 05. Three Structured Offer Tiers (Dual Pricing) ───────────── */}
-      <section className="py-20 sm:py-28 bg-paper border-b border-rule scroll-mt-24" id="pricing-tiers">
+      {/* ── 05. Three Structured Sprint Scopes (Zero Pricing) ───────────── */}
+      <section className="py-20 sm:py-28 bg-paper border-b border-rule scroll-mt-24" id="sprint-scopes">
         <Shell>
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-16">
-              <span className="card-tag mb-3">TRANSPARENT PRICING · NO HIDDEN FEES</span>
+              <span className="card-tag mb-3">Clear sprint scopes · Zero guesswork</span>
               <h2 className="font-display text-3xl sm:text-5xl text-ink font-normal tracking-tight">
-                Three ways to build. Zero guesswork.
+                Three ways to build. Scoped on your call.
               </h2>
               <p className="text-muted text-sm sm:text-base mt-4 leading-relaxed">
-                Choose the scope that matches your business stage. Every package is delivered directly by senior founders Deepak &amp; Geetha with 100% source code ownership.
+                Choose the sprint scope that matches your business stage. Every build is delivered directly by senior founders Deepak &amp; Geetha with 100% source code ownership.
               </p>
-
-              {/* Dynamic Currency Switcher */}
-              <div className="mt-8 inline-flex items-center gap-3 p-1.5 sm:px-4 sm:py-2 rounded-full bg-paper-raised border border-rule-strong shadow-xs">
-                <span className="text-xs font-mono text-muted flex items-center gap-1.5">
-                  <span className="text-base">{region.flag}</span>
-                  <span className="hidden sm:inline">Pricing currency:</span>
-                </span>
-                <select
-                  aria-label="Select pricing currency"
-                  value={region.code}
-                  onChange={(e) => {
-                    selectRegion(e.target.value);
-                    setActiveMarketPath(e.target.value === 'in' ? 'india' : 'international');
-                  }}
-                  className="bg-transparent font-mono text-xs text-ink font-semibold border-none outline-none cursor-pointer"
-                >
-                  {allRegions.map((r) => (
-                    <option key={r.code} value={r.code}>
-                      {r.flag} {r.name} ({r.currencyCode})
-                    </option>
-                  ))}
-                </select>
-                {isInternational ? (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-signal/10 text-signal font-bold uppercase">
-                    Global Delivery
-                  </span>
-                ) : (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-signal/10 text-signal font-bold uppercase">
-                    Domestic India
-                  </span>
-                )}
-              </div>
             </div>
           </Reveal>
 
-          {/* 3 Packaged Tiers */}
+          {/* 3 Sprint Scopes */}
           <div className="grid lg:grid-cols-3 gap-8 mb-16">
             {/* Tier 01: Essential Website */}
             <Reveal delay={50}>
-              <div className="p-8 sm:p-10 rounded-[28px] bg-paper-raised border border-rule hover:border-signal/50 shadow-xs h-full flex flex-col justify-between transition-all">
+              <div className="p-8 sm:p-10 rounded-[28px] bg-paper-raised border border-rule hover:border-signal/50 shadow-[var(--shadow-tinted)] h-full flex flex-col justify-between transition-colors">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-wider text-muted font-semibold block mb-2">
-                    Tier 01 · Launchpad
+                  <span className="font-mono text-xs text-muted font-semibold block mb-2">
+                    Scope 01 · Launchpad
                   </span>
                   <h3 className="font-display text-2xl sm:text-3xl text-ink font-medium mb-3">
                     Essential Website
@@ -970,15 +871,9 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                   </p>
 
                   <div className="mb-6 pb-6 border-b border-rule">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-display text-3xl sm:text-4xl font-bold text-ink">
-                        Custom Fixed Quote
-                      </span>
-                      <span className="text-xs font-mono text-muted">/ scoped upfront</span>
-                    </div>
-                    <div className="flex items-center justify-between text-xs font-mono text-signal mt-1">
-                      <span>{isInternational ? `${region.currencyCode} · Remote Delivery` : 'INR · GST Eligible'}</span>
-                      <span className="text-muted">⏱ 3–5 Working Days</span>
+                    <div className="flex items-center justify-between text-xs font-mono text-signal">
+                      <span>3–5 working days</span>
+                      <span className="text-muted">Written scope upfront</span>
                     </div>
                   </div>
 
@@ -1022,14 +917,14 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
 
             {/* Tier 02: Growth Website (Signature / Recommended) */}
             <Reveal delay={100}>
-              <div className="p-8 sm:p-10 rounded-[28px] bg-paper-raised border-2 border-signal relative shadow-xl h-full flex flex-col justify-between transition-all">
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-signal text-paper font-mono text-[11px] font-bold uppercase tracking-wider shadow-sm">
-                  ★ Recommended · Signature Sprint
+              <div className="p-8 sm:p-10 rounded-[28px] bg-paper-raised border-2 border-signal relative shadow-[var(--shadow-lift)] h-full flex flex-col justify-between transition-colors">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-signal text-paper font-mono text-xs font-bold shadow-sm whitespace-nowrap">
+                  Recommended · Signature Sprint
                 </div>
 
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-wider text-signal font-semibold block mb-2">
-                    Tier 02 · Full Business Platform
+                  <span className="font-mono text-xs text-signal font-semibold block mb-2">
+                    Scope 02 · Full Business Platform
                   </span>
                   <h3 className="font-display text-2xl sm:text-3xl text-ink font-medium mb-3">
                     Growth Website
@@ -1039,15 +934,9 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                   </p>
 
                   <div className="mb-6 pb-6 border-b border-rule">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-display text-3xl sm:text-4xl font-bold text-ink">
-                        Custom Fixed Quote
-                      </span>
-                      <span className="text-xs font-mono text-muted">/ scoped upfront</span>
-                    </div>
-                    <div className="flex items-center justify-between text-xs font-mono text-signal mt-1">
-                      <span>{isInternational ? `${region.currencyCode} · Direct Founder Sprint` : 'INR · Direct Founder Sprint (GST Eligible)'}</span>
-                      <span className="text-muted">⏱ 7 Days (On Time or Free)</span>
+                    <div className="flex items-center justify-between text-xs font-mono text-signal">
+                      <span>7 working days (on time or free)</span>
+                      <span className="text-muted">Written scope upfront</span>
                     </div>
                   </div>
 
@@ -1095,10 +984,10 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
 
             {/* Tier 03: Bespoke Digital Experience */}
             <Reveal delay={150}>
-              <div className="p-8 sm:p-10 rounded-[28px] bg-paper-raised border border-rule hover:border-signal/50 shadow-xs h-full flex flex-col justify-between transition-all">
+              <div className="p-8 sm:p-10 rounded-[28px] bg-paper-raised border border-rule hover:border-signal/50 shadow-[var(--shadow-tinted)] h-full flex flex-col justify-between transition-colors">
                 <div>
-                  <span className="font-mono text-xs uppercase tracking-wider text-muted font-semibold block mb-2">
-                    Tier 03 · Application / Multi-Location
+                  <span className="font-mono text-xs text-muted font-semibold block mb-2">
+                    Scope 03 · Application / Multi-Location
                   </span>
                   <h3 className="font-display text-2xl sm:text-3xl text-ink font-medium mb-3">
                     Bespoke Digital Experience
@@ -1108,15 +997,9 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                   </p>
 
                   <div className="mb-6 pb-6 border-b border-rule">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-display text-3xl sm:text-4xl font-bold text-ink">
-                        Custom Fixed Quote
-                      </span>
-                      <span className="text-xs font-mono text-muted">/ scoped upfront</span>
-                    </div>
-                    <div className="flex items-center justify-between text-xs font-mono text-signal mt-1">
-                      <span>{isInternational ? `${region.currencyCode} · Custom Architecture` : 'INR · Custom Architecture (GST Eligible)'}</span>
-                      <span className="text-muted">⏱ 10–14 Working Days</span>
+                    <div className="flex items-center justify-between text-xs font-mono text-signal">
+                      <span>10–14 working days</span>
+                      <span className="text-muted">Custom architecture</span>
                     </div>
                   </div>
 
@@ -1348,7 +1231,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                 Frequently Asked Questions
               </h2>
               <p className="text-muted text-sm sm:text-base mt-4 leading-relaxed">
-                Everything you need to know about our 7-day sprint model, dual-market pricing, on-time guarantee, and code ownership.
+                Everything you need to know about our 7-day sprint model, India and global workflows, on-time guarantee, and code ownership.
               </p>
             </div>
           </Reveal>

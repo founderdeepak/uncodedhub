@@ -242,7 +242,7 @@ export default function App() {
                             to="/services/"
                             className="text-[11px] font-mono uppercase tracking-wider text-muted hover:text-signal transition-colors font-semibold flex items-center gap-1"
                           >
-                            <span>All Services &amp; Fixed Pricing</span>
+                            <span>All Services &amp; Sprint Scopes</span>
                             <span>→</span>
                           </Link>
                         </div>

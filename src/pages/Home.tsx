@@ -7,11 +7,6 @@ import { Reveal, Shell } from '../components/primitives';
 import { LeadMagnetForm } from '../components/ui/LeadMagnetForm';
 import { AmbientShader } from '../components/AmbientShader';
 import { HairlineStudioMark } from '../components/HairlineStudioMark';
-import {
-  IconQuill,
-  IconBolt,
-  IconCompass,
-} from '../components/Glyphs';
 import { PROJECTS, Project } from '../data/projects';
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -626,67 +621,76 @@ export default function Home({ onBook }: HomeProps) {
             </div>
           </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Reveal delay={0.05}>
-              <div className="p-7 rounded-2xl bg-paper-sunken border border-rule h-full flex flex-col justify-between">
-                <div>
-                  <div className="w-11 h-11 rounded-xl bg-paper border border-rule text-signal flex items-center justify-center mb-6">
-                    <IconQuill className="w-5 h-5 text-signal" />
-                  </div>
-                  <h3 className="font-display text-xl text-ink font-medium mb-3">
-                    Your message, made clear
-                  </h3>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed [text-wrap:pretty]">
-                    We help explain what your business does, who you help, and why customers should
-                    choose you. Clear headlines, persuasive positioning, and zero confusing buzzwords.
-                  </p>
+          <div className="gsap-card-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="gsap-card-item p-6 sm:p-7 rounded-2xl bg-paper-sunken border border-rule shadow-[var(--shadow-tinted)] h-full flex flex-col justify-between card-lift">
+              <div>
+                <div className="aspect-[16/10] rounded-xl overflow-hidden border border-rule bg-paper mb-6">
+                  <img
+                    src="/what-you-get-clarity.jpg"
+                    alt="Clear positioning and conversion wireframe craft"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <div className="mt-8 pt-5 border-t border-rule text-xs font-mono text-ink-soft">
-                  Positioning · Value proposition · Actionable CTAs
-                </div>
+                <h3 className="font-display text-xl text-ink font-medium mb-3">
+                  Your message, made clear
+                </h3>
+                <p className="text-xs sm:text-sm text-muted leading-relaxed [text-wrap:pretty]">
+                  We help explain what your business does, who you help, and why customers should
+                  choose you. Clear headlines, persuasive positioning, and zero confusing buzzwords.
+                </p>
               </div>
-            </Reveal>
+              <div className="mt-8 pt-5 border-t border-rule text-xs font-mono text-ink-soft">
+                Positioning · Value proposition · Actionable CTAs
+              </div>
+            </div>
 
-            <Reveal delay={0.1}>
-              <div className="p-7 rounded-2xl bg-paper-sunken border border-rule h-full flex flex-col justify-between">
-                <div>
-                  <div className="w-11 h-11 rounded-xl bg-paper border border-rule text-signal flex items-center justify-center mb-6">
-                    <IconBolt className="w-5 h-5 text-signal" />
-                  </div>
-                  <h3 className="font-display text-xl text-ink font-medium mb-3">
-                    A fast, well-built website
-                  </h3>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed [text-wrap:pretty]">
-                    We build custom websites that work smoothly across phones, tablets, and
-                    computers. Hand-coded modern React with crisp WebP images that load in
-                    under a second without bloated plugins.
-                  </p>
+            <div className="gsap-card-item p-6 sm:p-7 rounded-2xl bg-paper-sunken border border-rule shadow-[var(--shadow-tinted)] h-full flex flex-col justify-between card-lift">
+              <div>
+                <div className="aspect-[16/10] rounded-xl overflow-hidden border border-rule bg-paper mb-6">
+                  <img
+                    src="/what-you-get-speed.jpg"
+                    alt="Sub-second hand-coded performance gauge"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <div className="mt-8 pt-5 border-t border-rule text-xs font-mono text-ink-soft">
-                  Mobile-first · Sub-second speed · Accessible UX
-                </div>
+                <h3 className="font-display text-xl text-ink font-medium mb-3">
+                  A fast, well-built website
+                </h3>
+                <p className="text-xs sm:text-sm text-muted leading-relaxed [text-wrap:pretty]">
+                  We build custom websites that work smoothly across phones, tablets, and
+                  computers. Hand-coded modern React with crisp WebP images that load in
+                  under a second without bloated plugins.
+                </p>
               </div>
-            </Reveal>
+              <div className="mt-8 pt-5 border-t border-rule text-xs font-mono text-ink-soft">
+                Mobile-first · Sub-second speed · Accessible UX
+              </div>
+            </div>
 
-            <Reveal delay={0.15}>
-              <div className="p-7 rounded-2xl bg-paper-sunken border border-rule h-full flex flex-col justify-between">
-                <div>
-                  <div className="w-11 h-11 rounded-xl bg-paper border border-rule text-signal flex items-center justify-center mb-6">
-                    <IconCompass className="w-5 h-5 text-signal" />
-                  </div>
-                  <h3 className="font-display text-xl text-ink font-medium mb-3">
-                    A clear process from start to finish
-                  </h3>
-                  <p className="text-xs sm:text-sm text-muted leading-relaxed [text-wrap:pretty]">
-                    You know the price, scope, timeline, and who is responsible for the work before
-                    we begin. No surprise invoices, no scope creep, and no missed deadlines.
-                  </p>
+            <div className="gsap-card-item p-6 sm:p-7 rounded-2xl bg-paper-sunken border border-rule shadow-[var(--shadow-tinted)] h-full flex flex-col justify-between card-lift">
+              <div>
+                <div className="aspect-[16/10] rounded-xl overflow-hidden border border-rule bg-paper mb-6">
+                  <img
+                    src="/what-you-get-process.jpg"
+                    alt="Structured 7-day launch timeline cards"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <div className="mt-8 pt-5 border-t border-rule text-xs font-mono text-ink-soft">
-                  Fixed pricing · Agreed scope · 7-day milestone
-                </div>
+                <h3 className="font-display text-xl text-ink font-medium mb-3">
+                  A clear process from start to finish
+                </h3>
+                <p className="text-xs sm:text-sm text-muted leading-relaxed [text-wrap:pretty]">
+                  You know the deliverables, timeline, and who is responsible for the work before
+                  we begin. No surprise invoices, no scope creep, and no missed deadlines.
+                </p>
               </div>
-            </Reveal>
+              <div className="mt-8 pt-5 border-t border-rule text-xs font-mono text-ink-soft">
+                Clear scope · Written agreement · 7-day milestone
+              </div>
+            </div>
           </div>
         </Shell>
       </section>

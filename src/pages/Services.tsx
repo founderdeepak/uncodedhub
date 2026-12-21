@@ -584,8 +584,6 @@ export default function Services({ onBook }: ServicesProps) {
           {/* Four Packages Cards - Expanded Full Width */}
           <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6 xl:gap-8 mb-16">
             {SERVICE_PACKAGES.map((pkg, idx) => {
-              const displayPrice = isInternational ? pkg.priceUsd : pkg.priceInr;
-
               return (
                 <Reveal key={pkg.id} delay={idx * 50}>
                   <div
@@ -616,13 +614,8 @@ export default function Services({ onBook }: ServicesProps) {
                       </p>
 
                       <div className="mb-5 pb-5 border-b border-rule">
-                        <div className="flex items-baseline gap-1.5">
-                          <span className="font-display text-2xl sm:text-3xl font-bold text-ink">
-                            {displayPrice}
-                          </span>
-                        </div>
-                        <span className="text-[10px] font-mono text-muted block mt-1">
-                          Exact fixed price confirmed in writing on discovery call
+                        <span className="text-xs font-mono text-signal font-medium block">
+                          Written scope locked on your discovery call
                         </span>
                       </div>
 
