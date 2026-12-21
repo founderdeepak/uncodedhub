@@ -1,5 +1,8 @@
 import { useState, useEffect, useCallback, lazy, Suspense } from 'react';
 import { Routes, Route, Link, NavLink, useNavigate, useLocation } from 'react-router-dom';
+import Lenis from 'lenis';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Logo } from './components/Logo';
 import SiteFooter from './components/SiteFooter';
 import { ScrollToTop } from './components/ui/ScrollToTop';
@@ -92,6 +95,33 @@ export default function App() {
   const navigate = useNavigate();
   const location = useLocation();
 
+  /* Smooth inertia scrolling with Lenis synchronized to GSAP ScrollTrigger */
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis({
+      duration: 1.05,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    lenis.on('scroll', ScrollTrigger.update);
+
+    const update = (time: number) => {
+      lenis.raf(time * 1000);
+    };
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(update);
+      lenis.destroy();
+    };
+  }, []);
+
   /* The header acquires a hairline and updates the scroll progress bar. */
   useEffect(() => {
     const onScroll = () => {
@@ -146,7 +176,7 @@ export default function App() {
   }, [navigate]);
 
   return (
-    <div className="min-h-screen bg-paper text-ink flex flex-col">
+    <div className="min-h-[100svh] bg-paper text-ink flex flex-col">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200] focus:bg-ink focus:text-paper focus:px-5 focus:py-3 focus:rounded-[3px]"

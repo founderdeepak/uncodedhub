@@ -497,7 +497,7 @@ export default function Services({ onBook }: ServicesProps) {
           <div className="grid sm:grid-cols-2 gap-6">
             {PROJECT_PATHWAYS.map((p, idx) => (
               <Reveal key={p.situation} delay={idx * 40}>
-                <div className="p-7 rounded-[24px] bg-paper border border-rule hover:border-signal/50 transition-all shadow-xs flex flex-col justify-between h-full">
+                <div className="p-7 rounded-[24px] bg-paper border border-rule hover:border-signal/50 transition-colors shadow-[var(--shadow-tinted)] flex flex-col justify-between h-full">
                   <div>
                     <div className="flex items-center justify-between mb-3">
                       <span className="px-2.5 py-1 rounded-full bg-signal/10 text-signal font-mono text-[10px] uppercase font-bold tracking-wider">
@@ -774,7 +774,7 @@ export default function Services({ onBook }: ServicesProps) {
       </section>
 
       {/* ── 04. Our 5-Step Process (From Discovery to Launch) ─────────── */}
-      <section className="py-20 sm:py-28 bg-[#0E0C0A] text-paper relative overflow-hidden border-t border-white/10" id="our-process">
+      <section className="py-20 sm:py-28 bg-ink text-paper relative overflow-hidden border-t border-white/10" id="our-process">
         <div className="absolute top-1/2 right-0 -translate-y-1/2 w-96 h-96 bg-signal/10 rounded-full blur-[140px] pointer-events-none -z-10" />
 
         <Shell>
@@ -1173,7 +1173,7 @@ export default function Services({ onBook }: ServicesProps) {
               return (
                 <div
                   key={idx}
-                  className="p-6 rounded-[20px] bg-paper-sunken border border-rule transition-all shadow-xs"
+                  className="p-6 rounded-[20px] bg-paper-sunken border border-rule transition-colors shadow-[var(--shadow-tinted)]"
                 >
                   <button
                     type="button"

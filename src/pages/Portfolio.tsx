@@ -262,7 +262,7 @@ function FlagshipCaseStudyCard({
   const signatureTheme = project.themes[0];
 
   return (
-    <div className="bg-paper-raised border border-rule-strong border-t-2 border-t-[#c59b27] rounded-xl sm:rounded-[24px] overflow-hidden shadow-sm hover:border-signal/50 transition-all duration-300 flex flex-col h-full">
+    <div className="bg-paper-raised border border-rule-strong border-t-2 border-t-signal rounded-xl sm:rounded-[24px] overflow-hidden shadow-[var(--shadow-tinted)] hover:border-signal/50 transition-colors duration-300 flex flex-col h-full">
       {/* Top Browser Frame Preview */}
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-ink border-b border-rule group shrink-0">
         <div className="flex items-center justify-between px-2.5 sm:px-3.5 py-1.5 sm:py-2 bg-ink text-paper text-[9px] sm:text-[10px] font-mono border-b border-white/10 select-none gap-2">
@@ -275,7 +275,7 @@ function FlagshipCaseStudyCard({
             <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
             <span className="truncate">{project.id}.uncodedhub.com</span>
           </div>
-          <span className="text-[9px] sm:text-[10px] text-[#e5c158] font-mono shrink-0">#{project.num}</span>
+          <span className="text-xs text-butter font-mono shrink-0">#{project.num}</span>
         </div>
 
         <img
@@ -328,7 +328,7 @@ function FlagshipCaseStudyCard({
               {challenge}
             </p>
             <p>
-              <strong className="text-[#8a6510] font-medium">Outcome: </strong>
+              <strong className="text-signal font-medium">Outcome: </strong>
               {whySpecial}
             </p>
           </div>
@@ -391,7 +391,7 @@ function SpecimenCard({
   return (
     <div
       id={`specimen-${project.id}`}
-      className="bg-paper-raised p-3 sm:p-6 lg:p-7 border border-rule-strong hover:border-signal/50 card-lift flex flex-col justify-between rounded-xl sm:rounded-2xl group shadow-xs transition-all duration-300 relative"
+      className="bg-paper-raised p-3 sm:p-6 lg:p-7 border border-rule-strong hover:border-signal/50 card-lift flex flex-col justify-between rounded-xl sm:rounded-2xl group shadow-[var(--shadow-tinted)] transition-[transform,border-color] duration-300 relative"
     >
       <div>
         {/* Studio Window Chrome Header */}
@@ -989,7 +989,7 @@ export default function Work({ onBook }: { onBook: () => void }) {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {SPECIMEN_STANDARDS.map((s, idx) => (
               <Reveal key={s.n} delay={idx * 70}>
-                <div className="p-6 sm:p-8 rounded-[20px] bg-[#14161c] border border-white/10 flex flex-col justify-between h-full">
+                <div className="p-6 sm:p-8 rounded-[20px] bg-[#1a0d22] border border-white/10 flex flex-col justify-between h-full">
                   <div>
                     <div className="flex items-center justify-between gap-2 mb-4">
                       <span className="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-[6px] bg-signal/20 text-signal-bright">

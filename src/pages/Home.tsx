@@ -1,8 +1,12 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Reveal, Shell } from '../components/primitives';
 import { LeadMagnetForm } from '../components/ui/LeadMagnetForm';
+import { AmbientShader } from '../components/AmbientShader';
+import { HairlineStudioMark } from '../components/HairlineStudioMark';
 import {
   IconQuill,
   IconBolt,
@@ -189,8 +193,33 @@ export default function Home({ onBook }: HomeProps) {
     ],
   };
 
+  const heroRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      gsap.from('.gsap-sprint-card', {
+        y: 22,
+        opacity: 0,
+        duration: 0.65,
+        ease: 'power3.out',
+        stagger: 0.08,
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: '.gsap-sprint-grid',
+          start: 'top 84%',
+          once: true,
+        },
+      });
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <>
+    <div ref={heroRef}>
       <Helmet>
         <title>Uncoded Hub — Custom Websites Built for Businesses That Think Bigger</title>
         <meta
@@ -210,11 +239,12 @@ export default function Home({ onBook }: HomeProps) {
 
       {/* ── 01. Hero Section (Melius-Inspired 3D Perspective Showcase) ── */}
       <section id="hero" className="pt-6 sm:pt-8 pb-14 sm:pb-20 bg-paper relative overflow-hidden border-b border-rule">
-        <Shell>
+        <AmbientShader className="opacity-90" />
+        <Shell className="relative z-10">
           <Reveal>
             <div className="flex flex-col items-center text-center">
-              <div className="inline-flex items-center justify-center gap-2 px-3.5 py-1 rounded-full border border-[#c59b27]/40 bg-[#d4af37]/10 text-xs font-mono text-[#8a6510] mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#c59b27]" aria-hidden="true" />
+              <div className="inline-flex items-center justify-center gap-2 px-3.5 py-1 rounded-full border border-butter/65 bg-butter/25 text-xs font-mono text-eggplant mb-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-signal" aria-hidden="true" />
                 <span>Direct founder sprint · 7 working days · Deepak &amp; Geetha</span>
               </div>
 
@@ -280,7 +310,7 @@ export default function Home({ onBook }: HomeProps) {
                 <button
                   type="button"
                   onClick={handleBooking}
-                  className="btn-hero-cta group cursor-pointer"
+                  className="btn-hero-cta group cursor-pointer whitespace-nowrap"
                 >
                   <span className="flex items-center gap-2.5">
                     <span className="w-2 h-2 rounded-full bg-paper/90" aria-hidden="true" />
@@ -294,19 +324,19 @@ export default function Home({ onBook }: HomeProps) {
                 {/* Direct Founder Trust Indicators */}
                 <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[0.8125rem] text-muted">
                   <span className="flex items-center gap-1.5">
-                    <svg className="w-3.5 h-3.5 text-signal shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                    <svg className="w-3.5 h-3.5 text-signal shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                       <path fillRule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clipRule="evenodd" />
                     </svg>
                     <span>Direct call with Deepak &amp; Geetha</span>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <svg className="w-3.5 h-3.5 text-signal shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                    <svg className="w-3.5 h-3.5 text-signal shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                       <path fillRule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clipRule="evenodd" />
                     </svg>
                     <span>No sales pitch · Pure diagnosis</span>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <svg className="w-3.5 h-3.5 text-signal shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                    <svg className="w-3.5 h-3.5 text-signal shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                       <path fillRule="evenodd" d="M12.416 3.376a.75.75 0 0 1 .208 1.04l-5 7.5a.75.75 0 0 1-1.154.114l-3-3a.75.75 0 0 1 1.06-1.06l2.353 2.353 4.493-6.74a.75.75 0 0 1 1.04-.207Z" clipRule="evenodd" />
                     </svg>
                     <span>On time or 100% free</span>
@@ -395,21 +425,21 @@ export default function Home({ onBook }: HomeProps) {
                       href={demo.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block relative aspect-[16/10] rounded-xl overflow-hidden bg-paper-sunken border border-rule group-hover:border-ink/35 transition-colors mb-5"
+                      className="block relative aspect-[16/10] rounded-xl overflow-hidden bg-paper-sunken border border-rule group-hover:border-signal/60 shadow-[var(--shadow-tinted)] transition-colors mb-5"
                     >
                       <img
                         src={thumbnail}
                         alt={demo.client}
                         loading="lazy"
-                        className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
+                        className="w-full h-full object-cover object-top"
                       />
                     </a>
 
                     <div className="flex items-center justify-between gap-3 mb-2">
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-signal">
-                        {demo.sector} · Live Concept
+                      <span className="text-xs font-mono text-signal">
+                        {demo.sector} · Live concept
                       </span>
-                      <span className="text-[11px] font-mono text-muted">
+                      <span className="text-xs font-mono text-muted">
                         {demo.conversionEngine}
                       </span>
                     </div>
@@ -596,7 +626,7 @@ export default function Home({ onBook }: HomeProps) {
                   </h3>
                   <p className="text-xs sm:text-sm text-muted leading-relaxed [text-wrap:pretty]">
                     We build custom websites that work smoothly across phones, tablets, and
-                    computers. Hand-coded modern React with next-generation WebP images that load in
+                    computers. Hand-coded modern React with crisp WebP images that load in
                     under a second without bloated plugins.
                   </p>
                 </div>
@@ -633,22 +663,26 @@ export default function Home({ onBook }: HomeProps) {
       <section className="py-20 sm:py-28 bg-paper-sunken border-b border-rule">
         <Shell>
           <Reveal>
-            <div className="max-w-2xl mb-14">
-              <div className="text-xs font-mono text-signal mb-2">The Sprint Protocol</div>
-              <h2 className="font-display text-3xl sm:text-5xl text-ink font-normal tracking-tight mb-3 [text-wrap:balance]">
-                Your new website, day by day.
-              </h2>
-              <p className="text-muted text-sm sm:text-base leading-relaxed [text-wrap:pretty]">
-                The seven-working-day timeline applies to projects that fit the agreed scope and
-                start conditions. Here is the exact schedule we commit to in writing.
-              </p>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-14">
+              <div className="lg:col-span-7 max-w-2xl">
+                <div className="text-xs font-mono text-signal mb-2">The sprint protocol</div>
+                <h2 className="font-display text-3xl sm:text-5xl text-ink font-normal tracking-tight mb-3 [text-wrap:balance]">
+                  Your new website, day by day.
+                </h2>
+                <p className="text-muted text-sm sm:text-base leading-relaxed [text-wrap:pretty]">
+                  The seven-working-day timeline applies to projects that fit the agreed scope and
+                  start conditions. Here is the exact schedule we commit to in writing.
+                </p>
+              </div>
+              <div className="lg:col-span-5 flex justify-center lg:justify-end">
+                <HairlineStudioMark />
+              </div>
             </div>
           </Reveal>
 
           {/* Rule 15: Concrete sprint schedule with deliverables instead of Stage 01/02/03 clones */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-            <Reveal delay={0.05}>
-              <div className="p-7 rounded-2xl bg-paper border border-rule h-full flex flex-col justify-between shadow-xs">
+          <div className="gsap-sprint-grid grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div className="gsap-sprint-card p-7 rounded-2xl bg-paper border border-rule h-full flex flex-col justify-between shadow-[var(--shadow-tinted)]">
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-mono font-semibold text-signal">Day 1</span>
@@ -665,10 +699,8 @@ export default function Home({ onBook }: HomeProps) {
                   Deliverable: Scope sign-off &amp; IA blueprint
                 </div>
               </div>
-            </Reveal>
 
-            <Reveal delay={0.1}>
-              <div className="p-7 rounded-2xl bg-paper border border-rule h-full flex flex-col justify-between shadow-xs">
+              <div className="gsap-sprint-card p-7 rounded-2xl bg-paper border border-rule h-full flex flex-col justify-between shadow-[var(--shadow-tinted)]">
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-mono font-semibold text-signal">Days 2–5</span>
@@ -685,10 +717,8 @@ export default function Home({ onBook }: HomeProps) {
                   Deliverable: Daily progress video check-ins
                 </div>
               </div>
-            </Reveal>
 
-            <Reveal delay={0.15}>
-              <div className="p-7 rounded-2xl bg-paper border border-rule h-full flex flex-col justify-between shadow-xs">
+              <div className="gsap-sprint-card p-7 rounded-2xl bg-paper border border-rule h-full flex flex-col justify-between shadow-[var(--shadow-tinted)]">
                 <div>
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-mono font-semibold text-signal">Days 6–7</span>
@@ -705,18 +735,17 @@ export default function Home({ onBook }: HomeProps) {
                   Deliverable: 100% asset handover &amp; live URL
                 </div>
               </div>
-            </Reveal>
           </div>
 
-          {/* Contractual Guarantee Callout (Solid Obsidian Card + Subtle Brushed Gold Framing) */}
+          {/* Contractual Guarantee Callout (Solid Eggplant Card + Butter/Raspberry Framing) */}
           <Reveal>
-            <div className="relative p-8 sm:p-10 rounded-2xl bg-ink text-paper border border-[#d4af37]/45 shadow-sm overflow-hidden">
+            <div className="relative p-8 sm:p-10 rounded-2xl bg-ink text-paper border border-butter/40 shadow-[var(--shadow-lift)] overflow-hidden">
               <div className="gold-hairline h-[2px] w-full absolute top-0 inset-x-0" aria-hidden="true" />
               <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
                 <div className="max-w-2xl">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#d4af37]/40 bg-[#d4af37]/15 text-[11px] font-mono text-[#e5c158] mb-3 tracking-wide uppercase">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#e5c158]" aria-hidden="true" />
-                    <span>Contractual On-Time Guarantee</span>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-butter/40 bg-butter/15 text-xs font-mono text-butter mb-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-butter" aria-hidden="true" />
+                    <span>Contractual on-time guarantee</span>
                   </div>
                   <h3 className="font-display text-2xl sm:text-3xl text-paper font-normal mb-3 [text-wrap:balance]">
                     On time, or your entire build is free.
@@ -729,13 +758,13 @@ export default function Home({ onBook }: HomeProps) {
                   </p>
                 </div>
 
-                <div className="text-xs font-mono text-white/80 shrink-0 space-y-2.5 bg-[#14161c] p-5 rounded-xl border border-[#d4af37]/40">
+                <div className="text-xs font-mono text-white/80 shrink-0 space-y-2.5 bg-[#1a0d22] p-5 rounded-xl border border-butter/35">
                   <div className="flex items-center gap-2">
-                    <span className="text-[#e5c158] font-bold">✓</span>
+                    <span className="text-butter font-bold">✓</span>
                     <span>Written contractual guarantee</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[#e5c158] font-bold">✓</span>
+                    <span className="text-butter font-bold">✓</span>
                     <span>Fixed launch milestone</span>
                   </div>
                   <Link to="/terms/" className="text-signal-bright hover:underline block pt-2 font-medium border-t border-white/10">
@@ -798,7 +827,7 @@ export default function Home({ onBook }: HomeProps) {
 
               {/* Founder Photos Side (Rule 7: matched radius + brushed gold framing) */}
               <div className="lg:col-span-5 grid grid-cols-2 gap-4">
-                <div className="p-3.5 rounded-2xl bg-paper border border-rule border-t-2 border-t-[#c59b27] shadow-xs text-center">
+                <div className="p-3.5 rounded-2xl bg-paper border border-rule border-t-2 border-t-signal shadow-[var(--shadow-tinted)] text-center">
                   <div className="aspect-[4/5] rounded-xl overflow-hidden mb-3 bg-ink/5">
                     <img
                       src="/deepak.webp"
@@ -808,10 +837,10 @@ export default function Home({ onBook }: HomeProps) {
                     />
                   </div>
                   <h3 className="font-display text-base text-ink font-medium">Deepak Ravi</h3>
-                  <span className="text-[11px] font-mono text-[#8a6510] block">Engineering &amp; Code</span>
+                  <span className="text-xs text-signal block">Engineering &amp; Code</span>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-paper border border-rule border-t-2 border-t-[#c59b27] shadow-xs text-center">
+                <div className="p-3.5 rounded-2xl bg-paper border border-rule border-t-2 border-t-signal shadow-[var(--shadow-tinted)] text-center">
                   <div className="aspect-[4/5] rounded-xl overflow-hidden mb-3 bg-ink/5">
                     <img
                       src="/geetha.webp"
@@ -821,7 +850,7 @@ export default function Home({ onBook }: HomeProps) {
                     />
                   </div>
                   <h3 className="font-display text-base text-ink font-medium">Geetha</h3>
-                  <span className="text-[11px] font-mono text-[#8a6510] block">Design &amp; Layout</span>
+                  <span className="text-xs text-signal block">Design &amp; Layout</span>
                 </div>
               </div>
             </div>
@@ -933,7 +962,7 @@ export default function Home({ onBook }: HomeProps) {
                 <button
                   type="button"
                   onClick={handleBooking}
-                  className="btn-hero-cta group cursor-pointer"
+                  className="btn-hero-cta group cursor-pointer whitespace-nowrap"
                 >
                   <span className="flex items-center gap-2.5">
                     <span className="w-2 h-2 rounded-full bg-paper/90" aria-hidden="true" />
@@ -987,6 +1016,6 @@ export default function Home({ onBook }: HomeProps) {
           </Reveal>
         </Shell>
       </section>
-    </>
+    </div>
   );
 }

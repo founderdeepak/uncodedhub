@@ -220,7 +220,7 @@ export default function Contact() {
               },
             ].map((c, i) => (
               <Reveal key={c.k} delay={i * 80}>
-                <div className="bg-paper-raised p-8 rounded-[24px] border border-rule-strong shadow-xs h-full flex flex-col justify-between hover:border-ink/30 transition-all duration-300">
+                <div className="bg-paper-raised p-8 rounded-[24px] border border-rule-strong shadow-[var(--shadow-tinted)] h-full flex flex-col justify-between hover:border-ink/30 transition-colors duration-300">
                   <div>
                     <span className="card-tag mb-4">
                       {c.k} · {c.pill}
@@ -352,7 +352,7 @@ export default function Contact() {
                     href={s.href}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="group bg-paper-raised p-5 rounded-[20px] border border-rule-strong shadow-xs flex flex-col justify-between hover:border-ink/40 hover:shadow-sm transition-all duration-200 h-full"
+                    className="group bg-paper-raised p-5 rounded-[20px] border border-rule-strong shadow-[var(--shadow-tinted)] flex flex-col justify-between hover:border-ink/40 hover:shadow-[var(--shadow-lift)] transition-[transform,border-color] duration-200 h-full"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2.5">
@@ -400,7 +400,7 @@ export default function Contact() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {PROTOCOL.map((p, i) => (
               <Reveal key={p.step} delay={i * 90}>
-                <div className="bg-white/[0.04] p-8 rounded-[24px] border border-white/10 flex flex-col justify-between h-full hover:border-white/20 transition-all duration-300">
+                <div className="bg-white/[0.04] p-8 rounded-[24px] border border-white/10 flex flex-col justify-between h-full hover:border-white/20 transition-colors duration-300">
                   <div>
                     <span className="inline-block text-[11px] font-semibold px-2.5 py-1 rounded-[6px] bg-signal/20 text-signal-bright mb-4">
                       {p.tag}

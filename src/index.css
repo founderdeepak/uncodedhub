@@ -1,3 +1,4 @@
+/* hallmark: uncoded-hub • butter #F7D37B, raspberry #CF386D, eggplant #3D1C4F */
 @import "tailwindcss" source("./");
 
 /* ═══════════════════════════════════════════════════════════════════
@@ -60,41 +61,56 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Inter", -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif;
 
-  /* ── Ground & ink ────────────────────────────────────────────────
-     Warm paper, warm near-black. Nothing here is pure #FFF or #000 —
-     pure values are the fastest way to look machine-made. */
-  --color-paper: #f5f3ef;
-  --color-paper-raised: #fbfaf8;
-  --color-paper-sunk: #edeae4;
-  --color-ink: #14130f;
-  --color-ink-soft: #38352e;
-  --color-muted: #5f5b53;
-  --color-rule: #ddd8ce;
-  --color-rule-strong: #c4bdb0;
+  /* ── Ground & ink (Warm Ivory + Eggplant-tinted neutrals) ───────── */
+  --color-paper: #faf8f5;
+  --color-paper-raised: #fdfbf9;
+  --color-paper-sunk: #f1ecf2;
+  --color-ink: #1e1326;
+  --color-ink-soft: #3a2947;
+  --color-muted: #5a4d63;
+  --color-rule: #e4dce8;
+  --color-rule-strong: #c9bbd1;
+  --color-table-head: #ede6f0;
+  --color-table-stripe: #faf7fb;
+  --color-table-hover: #f3ecf6;
+  --color-diagram-bg: #f4eff7;
+  --color-code-bg: #241030;
+  --color-code-fg: #f7f2fa;
+  --color-card-dark: #241030;
+  --color-card-label-bg: rgba(36, 16, 48, 0.92);
+  --color-border-subtle: rgba(250, 248, 245, 0.12);
+  --color-border-dark: rgba(61, 28, 79, 0.16);
+  --color-gold-line: rgba(247, 211, 123, 0.55);
+  --color-gold-border: rgba(247, 211, 123, 0.42);
+  --color-gold-tint-hi: rgba(247, 211, 123, 0.18);
+  --color-gold-tint-lo: rgba(207, 56, 109, 0.06);
+  --color-ring-soft: rgba(207, 56, 109, 0.18);
+  --color-ring-hover: rgba(207, 56, 109, 0.26);
 
-  /* ── Reversed (for full-bleed ink sections) ──────────────────── */
-  --color-ink-raised: #1e1c17;
-  --color-on-ink: #f5f3ef;
-  --color-on-ink-muted: #b8b3a8;
-  --color-rule-on-ink: #302d26;
+  /* ── Reversed (Deep Eggplant studio sections) ─────────────────── */
+  --color-ink-raised: #3d1c4f;
+  --color-on-ink: #faf8f5;
+  --color-on-ink-muted: #d6c8df;
+  --color-rule-on-ink: rgba(247, 211, 123, 0.24);
 
-  /* ── Signal ──────────────────────────────────────────────────────
-     Raspberry, per the brand's chosen swatch (#E30B58). Tuned to #C7074B
-     so small 11px text (.label eyebrows like "THE PROCESS", "THE GUARANTEE",
-     "STANDARDS") clears the 4.5:1 WCAG AA floor on BOTH the standard
-     paper ground (#F5F3EF -> 5.33:1) and the darker sunk ground
-     (#EDEAE4 -> 4.91:1). Visually indistinguishable from the brand hue,
-     ensuring the site's stated AA guarantee is strictly met everywhere.
-     signal-bright is a lighter tint for the same hue on ink
-     backgrounds (6.4:1 there). */
-  --color-signal: #c7074b;
-  --color-signal-bright: #ff5c96;
-  --color-signal-wash: #fbe8ef;
+  /* ── Primary Triad: Butter • Raspberry • Eggplant ─────────────── */
+  --color-butter: #f7d37b;
+  --color-signal: #cf386d;
+  --color-eggplant: #3d1c4f;
+  --color-signal-bright: #f7d37b;
+  --color-signal-wash: #fcebf1;
 
-  /* ── Brushed Gold (3-5% prestige framing accent) ───────────────── */
-  --color-gold: #9a7220;
-  --color-gold-bright: #d4af37;
-  --color-gold-wash: rgba(212, 175, 55, 0.12);
+  /* ── Brushed Gold / Butter framing accent ─────────────────────── */
+  --color-gold: #c99a32;
+  --color-gold-bright: #f7d37b;
+  --color-gold-wash: rgba(247, 211, 123, 0.16);
+
+  /* ── Eased Gradients & Eggplant-Tinted Layered Shadows ────────── */
+  --grad-brand: linear-gradient(135deg, #f7d37b 0%, #e78a6e 24%, #cf386d 52%, #8a2960 78%, #3d1c4f 100%);
+  --grad-wash: radial-gradient(120% 90% at 85% 10%, rgba(247, 211, 123, 0.20) 0%, rgba(207, 56, 109, 0.08) 48%, rgba(61, 28, 79, 0) 100%);
+  --grad-eggplant: linear-gradient(160deg, #3d1c4f 0%, #321642 45%, #241030 100%);
+  --shadow-tinted: 0 2px 6px rgba(61, 28, 79, 0.06), 0 14px 34px -8px rgba(61, 28, 79, 0.14);
+  --shadow-lift: 0 4px 12px rgba(61, 28, 79, 0.08), 0 20px 44px -10px rgba(207, 56, 109, 0.18);
 
   /* ── Fluid type scale ────────────────────────────────────────────
      One ladder, roughly 1.4–1.6× between steps, used everywhere. The
@@ -135,6 +151,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 /* The header is fixed, so anything scrolled to by id would otherwise
@@ -147,6 +164,19 @@ body {
   @apply bg-paper text-ink font-sans antialiased;
   font-feature-settings: "kern", "liga", "calt";
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+h1, h2 {
+  text-wrap: balance;
+}
+
+code, pre, kbd {
+  font-variant-numeric: tabular-nums slashed-zero;
+}
+
+blockquote {
+  hanging-punctuation: first allow-end;
 }
 
 ::selection {
@@ -193,10 +223,10 @@ body {
 .card-tag {
   display: inline-block;
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
   line-height: 1.2;
-  color: var(--color-signal);
+  color: var(--color-eggplant);
   background: var(--color-signal-wash);
   padding: 0.25rem 0.625rem;
   border-radius: 0.375rem;
@@ -227,9 +257,12 @@ body {
   border: 1px solid transparent;
   cursor: pointer;
   text-align: center;
+  white-space: nowrap;
+  backface-visibility: hidden;
   transition: background-color 0.2s var(--ease-out-quint),
               color 0.2s var(--ease-out-quint),
               border-color 0.2s var(--ease-out-quint),
+              box-shadow 0.22s var(--ease-out-quint),
               transform 0.16s var(--ease-out-quint);
 }
 /* Tactile 0.97 press scale + hover-only lift (no sticky hover on touchscreens) */
@@ -572,9 +605,8 @@ body {
   max-width: 100%;
   overflow-x: auto;
   border-radius: 14px;
-  border: 1px solid var(--color-rule-strong, #DEDAD1);
-  background: var(--color-paper-raised, #FFFFFF);
-  box-shadow: 0 4px 20px -4px rgba(23, 22, 26, 0.05);
+  background: var(--color-paper-raised);
+  box-shadow: var(--shadow-tinted);
   -webkit-overflow-scrolling: touch;
 }
 
@@ -588,8 +620,8 @@ body {
 }
 
 .prose-article thead {
-  background: #EFECE6;
-  border-bottom: 2px solid var(--color-rule-strong, #DEDAD1);
+  background: var(--color-table-head);
+  border-bottom: 2px solid var(--color-rule-strong);
 }
 
 .prose-article th {
@@ -599,7 +631,7 @@ body {
   font-weight: 600;
   color: var(--color-ink);
   letter-spacing: -0.01em;
-  border-right: 1px solid var(--color-rule, #E6E2D8);
+  border-right: 1px solid var(--color-rule);
   white-space: nowrap;
 }
 
@@ -610,8 +642,8 @@ body {
 .prose-article td {
   padding: 0.875rem 1.25rem;
   color: var(--color-ink-soft);
-  border-bottom: 1px solid var(--color-rule, #E6E2D8);
-  border-right: 1px solid var(--color-rule, #E6E2D8);
+  border-bottom: 1px solid var(--color-rule);
+  border-right: 1px solid var(--color-rule);
   vertical-align: top;
   font-size: 0.875rem;
 }
@@ -621,11 +653,11 @@ body {
 }
 
 .prose-article tbody tr:nth-child(even) {
-  background: #FAF8F5;
+  background: var(--color-table-stripe);
 }
 
 .prose-article tbody tr:hover {
-  background: #F3EFE7;
+  background: var(--color-table-hover);
 }
 
 .prose-article tbody tr:last-child td {
@@ -664,9 +696,9 @@ body {
   width: 1.125rem;
   height: 1.125rem;
   border-radius: 4px;
-  border: 1.5px solid var(--color-rule-strong, #DEDAD1);
-  background: var(--color-paper, #FBF9F4);
-  color: var(--color-signal, #C21E56);
+  border: 1.5px solid var(--color-rule-strong);
+  background: var(--color-paper);
+  color: var(--color-signal);
   font-size: 0.6875rem;
   font-weight: 700;
   flex-shrink: 0;
@@ -681,9 +713,9 @@ body {
   max-width: 100%;
   overflow-x: auto;
   border-radius: 14px;
-  background: #F3F0EA;
+  background: var(--color-diagram-bg);
   border: 1px solid var(--color-rule);
-  box-shadow: 0 4px 24px -4px rgba(23, 22, 26, 0.06);
+  box-shadow: var(--shadow-tinted);
   -webkit-overflow-scrolling: touch;
 }
 
@@ -695,8 +727,8 @@ body {
 }
 
 .prose-article pre.code-block {
-  background: #17161A;
-  color: #F3F0EA;
+  background: var(--color-code-bg);
+  color: var(--color-code-fg);
   padding: 1.25rem 1.5rem;
   border-radius: 10px;
   overflow-x: auto;
@@ -704,7 +736,7 @@ body {
   font-size: 0.8125rem;
   line-height: 1.65;
   margin: 2rem 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--color-border-subtle);
 }
 
 .prose-article pre.code-block code {
@@ -727,9 +759,14 @@ body {
    ═══════════════════════════════════════════════════════════════════ */
 
 .reveal {
+  opacity: 1;
+  transform: none;
+}
+.js .reveal {
   opacity: 0;
   transform: translateY(14px);
 }
+.js .reveal-in,
 .reveal-in {
   opacity: 1;
   transform: none;
@@ -774,36 +811,31 @@ body {
   font-weight: 600;
   font-size: 1.0625rem;
   line-height: 1.2;
+  white-space: nowrap;
   padding: 0.625rem 0.625rem 0.625rem 1.75rem;
   border-radius: 9999px;
-  background: linear-gradient(180deg, #d80953 0%, var(--color-signal) 100%);
-  color: var(--color-paper);
-  border: 1px solid #9e043a;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
-    0 0 0 4px rgba(199, 7, 75, 0.14),
-    0 14px 32px -6px rgba(199, 7, 75, 0.42);
+  background: var(--grad-brand);
+  color: var(--color-on-ink);
+  border: none;
+  box-shadow: var(--shadow-lift);
   cursor: pointer;
+  backface-visibility: hidden;
   transition:
-    background 0.28s var(--ease-out-quint),
-    border-color 0.28s var(--ease-out-quint),
     box-shadow 0.28s var(--ease-out-quint),
     transform 0.22s var(--ease-out-quint);
 }
 
 @media (hover: hover) {
   .btn-hero-cta:hover {
-    background: linear-gradient(180deg, #1d1d1b 0%, var(--color-ink) 100%);
-    border-color: var(--color-ink);
+    background: var(--grad-eggplant);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      0 0 0 5px rgba(199, 7, 75, 0.22),
-      0 18px 38px -6px rgba(17, 17, 16, 0.36);
+      0 0 0 4px var(--color-ring-hover),
+      var(--shadow-lift);
     transform: translateY(-2px);
   }
   .btn-hero-cta:hover .btn-hero-cta-badge {
-    background: var(--color-signal);
-    color: var(--color-paper);
+    background: var(--color-butter);
+    color: var(--color-eggplant);
     transform: translateX(2px);
   }
 }
@@ -858,9 +890,10 @@ body {
   flex-shrink: 0;
   border-radius: 6px;
   overflow: hidden;
-  background: #111318;
-  border: 1px solid rgba(17, 17, 16, 0.14);
-  box-shadow: 0 18px 40px -12px rgba(17, 17, 16, 0.28);
+  background: var(--color-card-dark);
+  color: var(--color-on-ink);
+  border: 1px solid var(--color-border-dark);
+  box-shadow: var(--shadow-tinted);
   transform-style: preserve-3d;
   transition:
     transform 0.35s var(--ease-out-quint),
@@ -882,10 +915,10 @@ body {
   inset-x: 0;
   bottom: 0;
   padding: 0.45rem 0.55rem;
-  background: linear-gradient(to top, rgba(9, 11, 14, 0.92), rgba(9, 11, 14, 0));
-  color: #ffffff;
+  background: var(--color-card-label-bg);
+  color: var(--color-on-ink);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.02em;
   opacity: 0;
   transform: translateY(4px);
@@ -898,7 +931,7 @@ body {
 @media (hover: hover) {
   .melius-card:hover {
     z-index: 20 !important;
-    box-shadow: 0 26px 56px -12px rgba(17, 17, 16, 0.44);
+    box-shadow: var(--shadow-lift);
   }
   .melius-card:hover .melius-card-label {
     opacity: 1;
@@ -947,44 +980,47 @@ main > section:not(:first-child):not(.on-ink) {
   contain-intrinsic-size: auto 700px;
 }
 
-/* 3-Second Specimen Theme Progress Animation */
+/* 3-Second Specimen Theme Progress Animation (GPU transform-only) */
 @keyframes specimenProgressAnim {
-  from { width: 0%; }
-  to { width: 100%; }
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .animate-specimen-progress {
+  transform-origin: left center;
   animation: specimenProgressAnim 3s linear infinite;
 }
 
-/* 2-Second Theme Progress Animation */
+/* 2-Second Theme Progress Animation (GPU transform-only) */
 @keyframes themeProgress2sAnim {
-  from { width: 0%; }
-  to { width: 100%; }
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .animate-theme-progress-2s {
+  transform-origin: left center;
   animation: themeProgress2sAnim 2s linear forwards;
 }
 
-/* 6-Second Demo Progress Animation */
+/* 6-Second Demo Progress Animation (GPU transform-only) */
 @keyframes demoProgress6sAnim {
-  from { width: 0%; }
-  to { width: 100%; }
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .animate-demo-progress-6s {
+  transform-origin: left center;
   animation: demoProgress6sAnim 6s linear forwards;
 }
 
-/* Subtle brushed-gold prestige framing (non-CTA accents) */
+/* Subtle butter/gold prestige framing (non-CTA accents) */
 .gold-hairline {
-  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 55, 0.45) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, var(--color-gold-line) 50%, transparent 100%);
 }
 
 .gold-seal {
-  border-color: rgba(212, 175, 55, 0.38);
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.14) 0%, rgba(212, 175, 55, 0.04) 100%);
+  border-color: var(--color-gold-border);
+  background: linear-gradient(135deg, var(--color-gold-tint-hi) 0%, var(--color-gold-tint-lo) 100%);
 }
 
 

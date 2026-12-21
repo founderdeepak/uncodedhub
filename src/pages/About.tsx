@@ -466,7 +466,7 @@ export default function About({ onBook }: AboutProps) {
           <div className="grid md:grid-cols-2 gap-6 mb-12">
             {COMMITMENTS.map((c, i) => (
               <Reveal key={c.num} delay={i * 50}>
-                <div className="bg-paper-raised p-8 rounded-[24px] border border-rule hover:border-signal/50 shadow-xs flex flex-col justify-between h-full transition-all">
+                <div className="bg-paper-raised p-8 rounded-[24px] border border-rule hover:border-signal/50 shadow-[var(--shadow-tinted)] flex flex-col justify-between h-full transition-colors">
                   <div>
                     <div className="flex items-center justify-between mb-4">
                       <span className="card-tag">{c.badge}</span>
@@ -528,7 +528,7 @@ export default function About({ onBook }: AboutProps) {
         <div
           aria-hidden="true"
           className="absolute inset-0"
-          style={{ background: 'linear-gradient(180deg, #fdf8ee 0%, #faf3e0 50%, #fdf8ee 100%)' }}
+          style={{ background: 'var(--grad-wash)' }}
         />
         {/* Subtle warm center glow */}
         <div
@@ -586,7 +586,7 @@ export default function About({ onBook }: AboutProps) {
               <p
                 className="font-display text-[1.25rem] sm:text-[1.55rem] md:text-[1.75rem] font-normal leading-[1.65] max-w-2xl mx-auto mb-8 font-serif"
                 style={{
-                  background: 'linear-gradient(135deg, #7a5a10 0%, #b8902a 35%, #9a7220 65%, #5c4010 100%)',
+                  background: 'var(--grad-brand)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',
