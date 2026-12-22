@@ -638,64 +638,10 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                 A website built around the way your business works.
               </h2>
               <p className="text-muted text-sm sm:text-base mt-4 leading-relaxed">
-                Browse by category in the live showcases below, or jump into any of the 50 industry grids to inspect the live interactive demo.
+                Filter by category or search below to explore any of our 50 live industry builds.
               </p>
             </div>
           </Reveal>
-
-          {/* Compressed Auto-Sliding Category Showcases (5–6 slides across, continuous opposite-direction motion) */}
-          <div className="space-y-5 mb-14">
-            {CATEGORIES.filter((c) => c.id !== 'all').map((cat, cIdx) => {
-              const catKeys = (Object.keys(NICHE_CATEGORY_MAP) as (keyof typeof NICHES)[]).filter(
-                (k) => NICHE_CATEGORY_MAP[k] === cat.id
-              );
-              const doubled = [...catKeys, ...catKeys, ...catKeys];
-              return (
-                <div key={cat.id} className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <h3 className="font-display text-lg sm:text-xl text-ink font-medium">
-                      {cat.label}
-                    </h3>
-                    <span className="text-xs font-mono text-muted">
-                      {catKeys.length} industries
-                    </span>
-                  </div>
-                  <div className="industry-marquee-wrap">
-                    <div
-                      className={`industry-marquee-track ${cIdx % 2 === 1 ? 'industry-marquee-reverse' : ''}`}
-                      style={{
-                        animationDuration: `${28 + cIdx * 4}s`,
-                      }}
-                    >
-                      {doubled.map((key, idx) => (
-                        <Link
-                          key={`${cat.id}-${key}-${idx}`}
-                          to={`/web-design/${key}/`}
-                          aria-label={NICHES[key]}
-                          className="group relative w-[200px] sm:w-[235px] lg:w-[255px] shrink-0 block"
-                        >
-                          <div className="relative aspect-[16/10] rounded-xl overflow-hidden border border-rule group-hover:border-signal/60 shadow-[var(--shadow-tinted)] bg-paper-sunken transition-colors">
-                            <img
-                              src={`/images/industries/${key}.webp`}
-                              alt={NICHES[key]}
-                              loading="eager"
-                              decoding="async"
-                              className="w-full h-full object-cover"
-                            />
-                            <div className="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-ink/90 via-ink/45 to-transparent">
-                              <span className="text-xs font-sans font-medium text-paper block truncate">
-                                {NICHES[key]}
-                              </span>
-                            </div>
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
 
           {/* Filter & Search Bar */}
           <div className="p-4 rounded-2xl bg-paper-sunken border border-rule mb-10 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
