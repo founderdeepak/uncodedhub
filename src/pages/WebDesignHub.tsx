@@ -629,7 +629,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
       </section>
 
       {/* ── 03. 50 Industries: Auto-Sliding Categories + 4-Col Grid ───── */}
-      <section className="py-16 sm:py-24 bg-paper" id="fifty-industries">
+      <section className="py-16 sm:py-24 bg-paper" id="fifty-industries" style={{ contentVisibility: 'visible' }}>
         <div className="w-full max-w-[1600px] mx-auto px-5 sm:px-8 xl:px-12">
           <Reveal>
             <div className="max-w-3xl mb-12">
@@ -678,7 +678,8 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                             <img
                               src={`/images/industries/${key}.webp`}
                               alt={NICHES[key]}
-                              loading="lazy"
+                              loading="eager"
+                              decoding="async"
                               className="w-full h-full object-cover"
                             />
                             <div className="absolute inset-x-0 bottom-0 px-3 py-2 bg-gradient-to-t from-ink/90 via-ink/45 to-transparent">
