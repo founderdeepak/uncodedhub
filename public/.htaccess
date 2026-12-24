@@ -47,7 +47,17 @@
   RewriteCond %{QUERY_STRING} ^book=true$ [NC]
   RewriteRule ^contact/?$ https://uncodedhub.com/contact/? [L,R=301]
 
-  # 5b. Clean Demo Specimen Routing (maps /demos/<slug>/ internally to /demos/<slug>.html)
+  # 5b. Clean Demo Specimen Routing & Legacy Mismatched Slug Redirects
+  RewriteRule ^demos/interior-designers/?$ https://uncodedhub.com/demos/interior-design.html [L,R=301]
+  RewriteRule ^demos/dental-clinics/?$ https://uncodedhub.com/demos/dental-clinic.html [L,R=301]
+  RewriteRule ^demos/wedding-photographers/?$ https://uncodedhub.com/demos/wedding-photography.html [L,R=301]
+  RewriteRule ^demos/coaches-consultants/?$ https://uncodedhub.com/demos/executive-coaching.html [L,R=301]
+  RewriteRule ^demos/restaurants/?$ https://uncodedhub.com/demos/restaurant.html [L,R=301]
+  RewriteRule ^demos/law-firms/?$ https://uncodedhub.com/demos/law-firm.html [L,R=301]
+  RewriteRule ^demos/accounting-firms/?$ https://uncodedhub.com/demos/accounting-firm.html [L,R=301]
+  RewriteRule ^demos/construction-companies/?$ https://uncodedhub.com/demos/construction.html [L,R=301]
+  RewriteRule ^demos/astrology-vastu/?$ https://uncodedhub.com/demos/astrology.html [L,R=301]
+
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^demos/([a-zA-Z0-9_\-]+)/?$ /demos/$1.html [L]
 

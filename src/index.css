@@ -1104,4 +1104,42 @@ main > section:not(:first-child):not(.on-ink) {
   }
 }
 
+/* Founder: GOD — GPU-only ambient aura & emblem orbit */
+@keyframes godAuraPulse {
+  0%, 100% {
+    transform: translate3d(-50%, -50%, 0) scale(0.96);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(-50%, -50%, 0) scale(1.06);
+    opacity: 0.72;
+  }
+}
+
+@keyframes godEmblemFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(180deg);
+  }
+}
+
+.founder-god-aura {
+  animation: godAuraPulse 5.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.founder-god-emblem {
+  animation: godEmblemFloat 18s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .founder-god-aura,
+  .founder-god-emblem {
+    animation: none;
+  }
+}
+
 

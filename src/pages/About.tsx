@@ -267,7 +267,7 @@ export default function About({ onBook }: AboutProps) {
                 </div>
               </div>
               <p className="label text-muted mt-4 text-center text-xs font-mono">
-                Deepak &amp; Geetha · Co-Founders, Uncoded Hub
+                Founder: GOD · Co-Founders: Deepak &amp; Geetha
               </p>
             </Reveal>
 
@@ -325,6 +325,65 @@ export default function About({ onBook }: AboutProps) {
               <p className="text-on-ink-muted text-sm sm:text-base leading-relaxed">
                 We're a small team by choice, and that shapes everything about how we work. Instead of passing your project between ten different junior departments, we divide our responsibilities by our natural strengths:
               </p>
+            </div>
+          </Reveal>
+
+          <Reveal>
+            {/* Founder: GOD — Signature Studio USP Banner */}
+            <div className="relative mb-10 rounded-[28px] p-[1.5px] overflow-hidden"
+              style={{
+                background: 'linear-gradient(135deg, rgba(247,211,123,0.75) 0%, rgba(207,56,109,0.55) 50%, rgba(61,28,79,0.65) 100%)',
+                boxShadow: '0 24px 60px -16px rgba(61, 28, 79, 0.55), 0 10px 28px -10px rgba(207, 56, 109, 0.22)',
+              }}
+            >
+              <div className="relative rounded-[26.5px] bg-[#1A0E24] px-6 py-8 sm:px-10 sm:py-10 overflow-hidden">
+                {/* Ambient Butter/Raspberry Halo */}
+                <div
+                  aria-hidden="true"
+                  className="founder-god-aura absolute top-1/2 left-1/2 w-[420px] h-[240px] rounded-full pointer-events-none blur-[80px]"
+                  style={{
+                    background: 'radial-gradient(circle, rgba(247,211,123,0.28) 0%, rgba(207,56,109,0.18) 55%, transparent 100%)',
+                  }}
+                />
+
+                <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                  <div className="flex items-start sm:items-center gap-5">
+                    <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-butter/10 border border-butter/40 flex items-center justify-center shrink-0">
+                      <svg
+                        className="founder-god-emblem w-9 h-9 text-butter"
+                        viewBox="0 0 32 32"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.5"
+                        aria-hidden="true"
+                      >
+                        <path d="M16 2v6M16 24v6M2 16h6M24 16h6M6.1 6.1l4.2 4.2M21.7 21.7l4.2 4.2M25.9 6.1l-4.2 4.2M10.3 21.7l-4.2 4.2" strokeLinecap="round" />
+                        <circle cx="16" cy="16" r="4.5" fill="currentColor" fillOpacity="0.22" />
+                      </svg>
+                    </div>
+                    <div>
+                      <span className="inline-block font-mono text-xs font-semibold text-butter tracking-wide mb-1.5">
+                        Founder · Guided Above All
+                      </span>
+                      <h3 className="font-display text-3xl sm:text-4xl text-paper font-normal leading-tight">
+                        Founder: <span className="text-butter font-semibold">GOD</span>
+                      </h3>
+                      <p className="text-on-ink-muted text-sm sm:text-[15px] leading-relaxed mt-2 max-w-2xl">
+                        Deepak &amp; Geetha serve as Co-Founders and stewards—<strong className="text-paper">our Founder is GOD</strong>. Every deadline kept, every honest conversation, and every website crafted here is rooted in grace, integrity, and genuine service.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="shrink-0 flex md:flex-col items-start md:items-end gap-2 font-mono text-xs text-butter/90 border-t md:border-t-0 md:border-l border-white/10 pt-4 md:pt-0 md:pl-6 w-full md:w-auto">
+                    <span className="px-3 py-1 rounded-full bg-butter/10 border border-butter/30 text-butter font-semibold whitespace-nowrap">
+                      Grace · Integrity · Craft
+                    </span>
+                    <span className="text-white/60 text-xs whitespace-nowrap">
+                      Co-Founders: Deepak &amp; Geetha
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
           </Reveal>
 

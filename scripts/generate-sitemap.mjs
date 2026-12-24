@@ -14,34 +14,22 @@ const publicDir = path.join(root, 'public');
 
 const allRoutes = getAllRoutes().filter((r) => r.loc !== '/404');
 
-// Exactly 17 Core Industry Demonstration Specimens to be indexed
-const CORE_17_DEMOS = new Set([
-  'business-portfolio.html',
-  'clinic-polyclinic.html',
-  'creative-portfolio.html',
-  'dental-clinic.html',
-  'doctor-specialist.html',
-  'educational-academy.html',
-  'executive-coaching.html',
-  'fitness-coach.html',
-  'gym-fitness-club.html',
-  'healthcare-diagnostics.html',
-  'home-renovation.html',
-  'interior-design.html',
-  'real-estate.html',
-  'salon-beauty.html',
-  'spa-wellness.html',
-  'wedding-photography.html',
-  'yoga-meditation.html',
+// Index all 50 canonical industry demonstration specimens (excluding test/unreferenced files)
+const EXCLUDED_DEMOS = new Set([
+  'razorpay-test.html',
+  'ayyanar-sirpa-kalai.html',
+  'garments-ecommerce.html',
 ]);
 
 const demoDir = path.join(publicDir, 'demos');
 try {
-  const demoFiles = readdirSync(demoDir).filter((f) => CORE_17_DEMOS.has(f));
+  const demoFiles = readdirSync(demoDir)
+    .filter((f) => f.endsWith('.html') && !EXCLUDED_DEMOS.has(f))
+    .sort();
   for (const file of demoFiles) {
     allRoutes.push({
       loc: `/demos/${file}`,
-      lastmod: '2026-10-23',
+      lastmod: '2026-12-24',
     });
   }
 } catch {}

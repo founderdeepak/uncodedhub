@@ -225,7 +225,7 @@ export default function Contact() {
               },
             ].map((c, i) => (
               <Reveal key={c.k} delay={i * 80}>
-                <div className="bg-paper-raised p-8 rounded-[24px] border border-rule-strong shadow-[var(--shadow-tinted)] h-full flex flex-col justify-between hover:border-ink/30 transition-colors duration-300">
+                <div className="bg-paper-raised p-6 lg:p-7 rounded-[24px] border border-rule-strong shadow-[var(--shadow-tinted)] h-full flex flex-col justify-between hover:border-ink/30 transition-colors duration-300">
                   <div>
                     <span className="card-tag mb-4">
                       {c.k} · {c.pill}
@@ -236,17 +236,17 @@ export default function Contact() {
                         href={c.href}
                         target={c.href.startsWith('http') ? '_blank' : undefined}
                         rel="noreferrer noopener"
-                        className="block font-display text-2xl sm:text-3xl text-ink font-medium mt-1 hover:text-signal transition-colors break-words"
+                        className="block font-display text-[20px] xl:text-[22px] leading-[1.22] text-ink font-medium mt-1 hover:text-signal transition-colors"
                       >
                         {c.v}
                       </a>
                     ) : (
-                      <p className="font-display text-2xl sm:text-3xl text-ink font-medium mt-1 break-words">
+                      <p className="font-display text-[20px] xl:text-[22px] leading-[1.22] text-ink font-medium mt-1">
                         {c.v}
                       </p>
                     )}
 
-                    <p className="text-muted leading-relaxed mt-4 text-xs sm:text-sm">
+                    <p className="text-muted leading-relaxed mt-4 text-[14px] sm:text-[15px]">
                       {c.note}
                     </p>
                   </div>

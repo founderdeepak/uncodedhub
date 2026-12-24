@@ -6,7 +6,6 @@ import { PROJECTS } from '../data/projects';
 import { getAllPosts, NICHES, NICHE_PILLAR_SLUGS } from '../lib/blog';
 import { getNicheLandingData, NICHE_LANDING_DATA } from '../data/nicheLandingData';
 import { BANGALORE_LOCALITIES } from '../data/bangaloreLocalities';
-import { useGeoPricing } from '../lib/geoPricing';
 
 interface NicheLandingProps {
   onBook?: () => void;
@@ -129,7 +128,6 @@ const NICHE_TOPIC_CLUSTERS: Record<string, { topic1: string; topic2: string }> =
 export default function NicheLanding({ onBook }: NicheLandingProps) {
   const { niche: routeSlug } = useParams<{ niche: string }>();
   const navigate = useNavigate();
-  const { region, selectRegion, allRegions, isInternational } = useGeoPricing();
 
   // Scroll to top when changing niche
   useEffect(() => {
@@ -306,14 +304,14 @@ export default function NicheLanding({ onBook }: NicheLandingProps) {
         <meta property="og:description" content={config.metaDescription} />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:type" content="website" />
-        <meta property="og:image" content={`https://uncodedhub.com/og/niche-${config.key}.jpg`} />
+        <meta property="og:image" content={`https://uncodedhub.com/images/industries/${config.key}.webp`} />
         <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content={`${NICHES[config.key]} 7-Day Web Design Platform — Uncoded Hub`} />
+        <meta property="og:image:height" content="900" />
+        <meta property="og:image:alt" content={`${config.keywords[0] || `${NICHES[config.key]} website design`} — Uncoded Hub`} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={config.metaTitle} />
         <meta name="twitter:description" content={config.metaDescription} />
-        <meta name="twitter:image" content={`https://uncodedhub.com/og/niche-${config.key}.jpg`} />
+        <meta name="twitter:image" content={`https://uncodedhub.com/images/industries/${config.key}.webp`} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
       </Helmet>
@@ -348,55 +346,81 @@ export default function NicheLanding({ onBook }: NicheLandingProps) {
 
         <Shell>
           <Reveal>
-            <div className="max-w-4xl">
-              <p className="label text-signal mb-4">{config.heroBadge}</p>
-              <h1 className="font-display text-4xl sm:text-6xl md:text-7xl text-ink font-normal tracking-tight leading-[1.05] mb-6">
-                {config.headline}
-              </h1>
-              <p className="text-muted text-base sm:text-xl leading-relaxed max-w-3xl mb-10">
-                {config.subheadline}
-              </p>
+            <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+              <div className="lg:col-span-7">
+                <p className="label text-signal mb-4">{config.heroBadge}</p>
+                <h1 className="font-display text-4xl sm:text-5xl xl:text-6xl text-ink font-normal tracking-tight leading-[1.06] mb-6">
+                  {config.headline}
+                </h1>
+                <p className="text-muted text-base sm:text-lg leading-relaxed max-w-2xl mb-8">
+                  {config.subheadline}
+                </p>
 
-              {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-4 mb-14">
-                <button
-                  type="button"
-                  onClick={handleBooking}
-                  className="px-7 py-4 rounded-full bg-ink text-paper font-mono text-xs tracking-wider uppercase hover:bg-signal hover:text-paper transition-all shadow-md cursor-pointer flex items-center gap-3 font-semibold"
-                >
-                  <span>Book 20-Min Discovery Sprint</span>
-                  <span>→</span>
-                </button>
+                {/* Action Buttons */}
+                <div className="flex flex-wrap items-center gap-3.5 mb-10">
+                  <button
+                    type="button"
+                    onClick={handleBooking}
+                    className="px-6 py-3.5 rounded-full bg-ink text-paper font-mono text-xs tracking-wider uppercase hover:bg-signal hover:text-paper transition-colors shadow-md cursor-pointer inline-flex items-center gap-2.5 font-semibold whitespace-nowrap"
+                  >
+                    <span>Book 20-Min Discovery Sprint</span>
+                    <span>→</span>
+                  </button>
 
-                <a
-                  href="#demo-specimen"
-                  className="px-7 py-4 rounded-full bg-paper-raised border border-rule-strong text-ink font-mono text-xs tracking-wider uppercase hover:border-ink transition-all cursor-pointer flex items-center gap-2"
-                >
-                  <span>Inspect Live Demo Preview</span>
-                  <span>↓</span>
-                </a>
+                  <a
+                    href="#demo-specimen"
+                    className="px-6 py-3.5 rounded-full bg-paper-raised border border-rule-strong text-ink font-mono text-xs tracking-wider uppercase hover:border-ink transition-colors cursor-pointer inline-flex items-center gap-2 whitespace-nowrap"
+                  >
+                    <span>Inspect Live Demo Preview</span>
+                    <span>↓</span>
+                  </a>
 
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-5 py-4 rounded-full text-muted hover:text-ink font-mono text-xs transition-colors flex items-center gap-1.5"
-                >
-                  <span>Open Fullscreen Demo</span>
-                  <span className="text-xs">↗</span>
-                </a>
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-3.5 rounded-full text-muted hover:text-ink font-mono text-xs transition-colors inline-flex items-center gap-1.5 whitespace-nowrap"
+                  >
+                    <span>Open Fullscreen Demo</span>
+                    <span className="text-xs">↗</span>
+                  </a>
+                </div>
+
+                {/* Stats Bar */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-7 border-t border-rule">
+                  {config.stats.map((stat, i) => (
+                    <div key={i} className="flex flex-col">
+                      <span className="font-display text-2xl sm:text-3xl font-semibold text-ink">
+                        {stat.value}
+                      </span>
+                      <span className="text-xs font-mono text-muted mt-1">{stat.label}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              {/* Stats Bar */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-8 border-t border-rule">
-                {config.stats.map((stat, i) => (
-                  <div key={i} className="flex flex-col">
-                    <span className="font-display text-2xl sm:text-3xl font-semibold text-ink">
-                      {stat.value}
-                    </span>
-                    <span className="text-xs font-mono text-muted mt-1">{stat.label}</span>
+              <div className="lg:col-span-5">
+                <figure className="rounded-[24px] overflow-hidden bg-paper-raised border border-rule-strong shadow-[var(--shadow-tinted)]">
+                  <div className="aspect-[4/3] overflow-hidden bg-paper-sunken">
+                    <img
+                      src={`/images/industries/${config.key}.webp`}
+                      alt={`${config.keywords[0] || `${NICHES[config.key]} website design`} — bespoke ${NICHES[config.key].toLowerCase()} digital flagship engineered by Uncoded Hub`}
+                      width={800}
+                      height={600}
+                      loading="eager"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                ))}
+                  <figcaption className="px-5 py-3.5 border-t border-rule bg-paper-raised flex items-center justify-between gap-3">
+                    <span className="text-xs font-mono text-ink font-medium capitalize">
+                      {config.keywords[0] || `${NICHES[config.key]} Website Design`}
+                    </span>
+                    <span className="text-xs font-mono text-signal whitespace-nowrap">
+                      7-Day Sprint
+                    </span>
+                  </figcaption>
+                </figure>
               </div>
             </div>
           </Reveal>
@@ -890,10 +914,10 @@ export default function NicheLanding({ onBook }: NicheLandingProps) {
                     <span className="block text-xs font-mono text-muted mt-1">Hidden maintenance expenses</span>
                   </td>
                   <td className="p-5 sm:p-6 font-mono font-bold text-signal bg-signal/5 border-x border-rule">
-                    ₹0 / month (Hosted on global edge)
+                    Zero monthly retainer (Edge hosted)
                   </td>
-                  <td className="p-5 sm:p-6 font-mono text-muted">₹5,000 – ₹15,000 / mo maintenance</td>
-                  <td className="p-5 sm:p-6 font-mono text-muted">₹1,500 – ₹3,500 / mo subscription</td>
+                  <td className="p-5 sm:p-6 font-mono text-muted">Ongoing agency retainers</td>
+                  <td className="p-5 sm:p-6 font-mono text-muted">Recurring platform subscriptions</td>
                 </tr>
                 <tr>
                   <td className="p-5 sm:p-6 font-medium text-ink">
@@ -923,53 +947,28 @@ export default function NicheLanding({ onBook }: NicheLandingProps) {
         </Shell>
       </section>
 
-      {/* ── Transparent 3-Tier Investment Packages ────────────────── */}
+      {/* ── 3-Tier Sprint Scopes (Custom Quotation) ────────────────── */}
       <section className="py-20 sm:py-28 bg-paper-sunken border-b border-rule" id="pricing-packages">
         <Shell>
           <Reveal>
             <div className="text-center max-w-3xl mx-auto mb-16">
-              <p className="label text-signal mb-3">Transparent Commercial Pricing · {NICHES[config.key]} Packages</p>
+              <p className="label text-signal mb-3">Production Sprint Scopes · {NICHES[config.key]}</p>
               <h2 className="font-display text-3xl sm:text-5xl text-ink font-normal tracking-tight mb-4">
-                Website design cost &amp; packages for {NICHES[config.key].toLowerCase()} businesses.
+                Tailored website scopes for {NICHES[config.key].toLowerCase()} businesses.
               </h2>
               <p className="text-muted text-sm sm:text-base leading-relaxed">
-                Whether researching <strong>website design cost for small business</strong> in the {NICHES[config.key].toLowerCase()} space, comparing <strong>professional website design packages</strong>, or budgeting for a <strong>website redesign cost</strong>, we offer 100% upfront pricing clarity. Every package includes our contractual 7-day delivery guarantee, zero monthly retainers, and 100% source code ownership.
+                Every {NICHES[config.key].toLowerCase()} build is scoped to your exact business goals—whether you need a rapid single-page flagship, a full multi-page authority platform, or a bespoke multi-location system. Every scope includes our contractual 7-day delivery guarantee, zero monthly retainers, and 100% source code ownership.
               </p>
-
-              {/* Dynamic Currency & Region Switcher */}
-              <div className="mt-8 inline-flex items-center gap-3 p-1.5 sm:px-4 sm:py-2 rounded-full bg-paper border border-rule-strong shadow-xs">
-                <span className="text-xs font-mono text-muted flex items-center gap-1.5">
-                  <span className="text-base">{region.flag}</span>
-                  <span className="hidden sm:inline">Pricing localized for:</span>
-                </span>
-                <select
-                  aria-label="Select pricing currency"
-                  value={region.code}
-                  onChange={(e) => selectRegion(e.target.value)}
-                  className="bg-transparent font-mono text-xs text-ink font-semibold border-none outline-none cursor-pointer"
-                >
-                  {allRegions.map((r) => (
-                    <option key={r.code} value={r.code}>
-                      {r.flag} {r.name} ({r.currencyCode})
-                    </option>
-                  ))}
-                </select>
-                {isInternational && (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-signal/10 text-signal font-bold uppercase">
-                    International Sprint
-                  </span>
-                )}
-              </div>
             </div>
           </Reveal>
 
           <div className="grid lg:grid-cols-3 gap-8 mb-16">
             {/* Tier 1: Starter Launchpad */}
             <Reveal delay={0.05}>
-              <div className="p-8 sm:p-10 rounded-[28px] bg-paper border border-rule h-full flex flex-col justify-between hover:border-signal/50 transition-all shadow-xs">
+              <div className="p-8 sm:p-10 rounded-[28px] bg-paper border border-rule h-full flex flex-col justify-between hover:border-signal/50 transition-colors shadow-xs">
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-mono text-xs uppercase tracking-wider text-muted font-semibold">Tier 01 · Affordable Package</span>
+                    <span className="font-mono text-xs uppercase tracking-wider text-muted font-semibold">Scope 01 · Rapid Launch</span>
                     <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-paper-sunken border border-rule text-muted">3-Day Sprint</span>
                   </div>
                   <h3 className="font-display text-2xl text-ink font-medium mb-2">Starter Launchpad</h3>
@@ -978,11 +977,10 @@ export default function NicheLanding({ onBook }: NicheLandingProps) {
                   </p>
                   <div className="mb-6 pb-6 border-b border-rule">
                     <div className="flex items-baseline gap-2">
-                      <span className="font-display text-4xl sm:text-5xl font-bold text-ink">{region.pricing.starter}</span>
-                      <span className="text-xs font-mono text-muted">/ one-time</span>
+                      <span className="font-display text-2xl sm:text-3xl font-bold text-ink">Fixed Scope Quote</span>
                     </div>
                     <span className="text-xs font-mono text-signal mt-1 block">
-                      {isInternational ? `${region.currencyCode} · Direct Founder Sprint` : '≈ $490 USD · Zero ongoing fees'}
+                      One-time build · Zero ongoing retainers
                     </span>
                   </div>
                   <ul className="space-y-3 text-xs sm:text-sm text-ink/90 font-mono mb-8">
@@ -1035,11 +1033,10 @@ export default function NicheLanding({ onBook }: NicheLandingProps) {
                   </p>
                   <div className="mb-6 pb-6 border-b border-rule">
                     <div className="flex items-baseline gap-2">
-                      <span className="font-display text-4xl sm:text-5xl font-bold text-ink">{region.pricing.growth}</span>
-                      <span className="text-xs font-mono text-muted">/ one-time</span>
+                      <span className="font-display text-2xl sm:text-3xl font-bold text-ink">Custom Fixed Quote</span>
                     </div>
                     <span className="text-xs font-mono text-signal mt-1 block">
-                      {isInternational ? `${region.currencyCode} · Contractual 7-day guarantee` : '≈ $750 USD · Zero ongoing fees'}
+                      Contractual 7-day delivery guarantee
                     </span>
                   </div>
                   <ul className="space-y-3 text-xs sm:text-sm text-ink/90 font-mono mb-8">
@@ -1097,11 +1094,10 @@ export default function NicheLanding({ onBook }: NicheLandingProps) {
                   </p>
                   <div className="mb-6 pb-6 border-b border-rule">
                     <div className="flex items-baseline gap-2">
-                      <span className="font-display text-4xl sm:text-5xl font-bold text-ink">{region.pricing.bespoke}</span>
-                      <span className="text-xs font-mono text-muted">/ bespoke</span>
+                      <span className="font-display text-2xl sm:text-3xl font-bold text-ink">Bespoke Milestone Scope</span>
                     </div>
                     <span className="text-xs font-mono text-signal mt-1 block">
-                      {isInternational ? `${region.currencyCode} · Milestone scope` : '≈ $1,150+ USD · Milestone scope'}
+                      Dedicated founder sprint architecture
                     </span>
                   </div>
                   <ul className="space-y-3 text-xs sm:text-sm text-ink/90 font-mono mb-8">
@@ -1171,27 +1167,27 @@ export default function NicheLanding({ onBook }: NicheLandingProps) {
                     <tr>
                       <td className="p-3.5 font-semibold text-ink">Freelancer Hourly Rate</td>
                       <td className="p-3.5 font-mono text-muted">
-                        {isInternational ? `$45 – $100 / hr (${region.currencyCode})` : '₹1,500 – ₹4,000 / hr'}
+                        Open-ended hourly billing
                       </td>
                       <td className="p-3.5 text-muted">Unpredictable (No hard completion cap)</td>
                       <td className="p-3.5 text-red-600 font-medium">Slower work equals higher fees</td>
                     </tr>
                     <tr>
                       <td className="p-3.5 font-semibold text-ink">
-                        {isInternational ? `Traditional ${region.name} Agency` : 'Traditional Digital Agency'}
+                        Traditional Digital Agency
                       </td>
-                      <td className="p-3.5 font-mono text-muted">{region.hourlyVsSprint.localAgencyRate}</td>
-                      <td className="p-3.5 text-muted">{region.hourlyVsSprint.localTimeline}</td>
+                      <td className="p-3.5 font-mono text-muted">Multi-month agency retainers</td>
+                      <td className="p-3.5 text-muted">6–12 weeks of handoffs</td>
                       <td className="p-3.5 text-amber-600 font-medium">Over-engineered to justify retainers</td>
                     </tr>
                     <tr className="bg-signal/5">
                       <td className="p-3.5 font-bold text-signal">⚡ Uncoded Hub 7-Day Sprint</td>
                       <td className="p-3.5 font-mono font-bold text-signal">
-                        {region.hourlyVsSprint.uncodedHubRate} (Fixed Price)
+                        Fixed-Scope Quotation (Agreed upfront)
                       </td>
                       <td className="p-3.5 font-bold text-signal">Contractual 7 Days (Late = 100% Free)</td>
                       <td className="p-3.5 text-emerald-700 font-semibold">
-                        100% Aligned: {region.hourlyVsSprint.savings}
+                        100% Aligned: Zero hourly bloat or surprise add-ons
                       </td>
                     </tr>
                   </tbody>

@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Reveal, Shell } from '../components/primitives';
 import { NICHES } from '../lib/blog';
 import { NICHE_LANDING_DATA } from '../data/nicheLandingData';
+import { PROJECTS } from '../data/projects';
 import { BANGALORE_LOCALITIES } from '../data/bangaloreLocalities';
 import { GLOBAL_MARKETS_DATA } from '../data/globalMarketsData';
 
@@ -681,6 +682,12 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
           {/* 50 Niches Grid — Clean 4 Columns (Image + Title + Action) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {filteredNiches.map((key, idx) => {
+              const nicheData = NICHE_LANDING_DATA[key];
+              const matchedProject =
+                (nicheData ? PROJECTS.find((p) => p.id === nicheData.projectId) : undefined) ||
+                PROJECTS.find((p) => p.nicheSlug === `/web-design/${key}/`);
+              const demoUrl = matchedProject?.url || `/demos/${key}.html`;
+
               return (
                 <Reveal key={key} delay={Math.min(idx * 15, 160)}>
                   <div className="p-4 rounded-2xl bg-paper-raised border border-rule hover:border-signal/50 shadow-[var(--shadow-tinted)] transition-colors flex flex-col justify-between h-full group card-lift">
@@ -710,7 +717,7 @@ export default function WebDesignHub({ onBook }: WebDesignHubProps) {
                         Explore sprint →
                       </Link>
                       <a
-                        href={`/demos/${key}/`}
+                        href={demoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-signal hover:underline"

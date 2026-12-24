@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Reveal, Shell } from '../components/primitives';
 import { LeadMagnetForm } from '../components/ui/LeadMagnetForm';
 import { AmbientShader } from '../components/AmbientShader';
+import { HeroCardSwap } from '../components/HeroCardSwap';
 import { HairlineStudioMark } from '../components/HairlineStudioMark';
 import { PROJECTS, Project } from '../data/projects';
 
@@ -34,64 +35,6 @@ const FEATURED_DEMO_IDS = [
   'dental-clinic',
   'architects',
   'real-estate',
-];
-
-const HERO_TUNNEL_CARDS = [
-  {
-    posClass: 'melius-pos-m4',
-    title: 'Architecture Studios',
-    img: '/showcase/hero-tunnel/01-architects-v2.webp',
-    url: '/demos/architects.html',
-  },
-  {
-    posClass: 'melius-pos-m3',
-    title: 'Interior Designers',
-    img: '/showcase/hero-tunnel/02-interior-v2.webp',
-    url: '/demos/interior-design.html',
-  },
-  {
-    posClass: 'melius-pos-m2',
-    title: 'Dental & Implant Clinics',
-    img: '/showcase/hero-tunnel/03-dental-v2.webp',
-    url: '/demos/dental-clinic.html',
-  },
-  {
-    posClass: 'melius-pos-m1',
-    title: 'Specialist Doctors',
-    img: '/showcase/hero-tunnel/04-doctors-v2.webp',
-    url: '/demos/doctor-specialist.html',
-  },
-  {
-    posClass: 'melius-pos-0',
-    title: 'Luxury Real Estate',
-    img: '/showcase/hero-tunnel/05-realestate-v2.webp',
-    url: '/demos/real-estate.html',
-    eager: true,
-  },
-  {
-    posClass: 'melius-pos-p1',
-    title: 'Executive Coaching',
-    img: '/showcase/hero-tunnel/06-coaching-v2.webp',
-    url: '/demos/executive-coaching.html',
-  },
-  {
-    posClass: 'melius-pos-p2',
-    title: 'Law Firms & Legal',
-    img: '/showcase/hero-tunnel/07-law-v2.webp',
-    url: '/demos/law-firm.html',
-  },
-  {
-    posClass: 'melius-pos-p3',
-    title: 'Fine Jewellery & D2C',
-    img: '/showcase/hero-tunnel/08-jewellery-v2.webp',
-    url: '/demos/jewellery-stores.html',
-  },
-  {
-    posClass: 'melius-pos-p4',
-    title: 'Boutique Hotels & Resorts',
-    img: '/showcase/hero-tunnel/09-hotels-v2.webp',
-    url: '/demos/hotels-resorts.html',
-  },
 ];
 
 const HOMEPAGE_FAQS = [
@@ -131,7 +74,6 @@ const HOMEPAGE_FAQS = [
 
 export default function Home({ onBook }: HomeProps) {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
-  const [tunnelOffset, setTunnelOffset] = useState(0);
 
   const handleBooking = () => {
     if (onBook) {
@@ -286,43 +228,8 @@ export default function Home({ onBook }: HomeProps) {
           </Reveal>
         </Shell>
 
-        {/* Full-Bleed 3D Concave Perspective Gallery Tunnel */}
-        <div
-          className="melius-tunnel-wrap my-0.5 sm:my-1"
-          onMouseMove={(e) => {
-            const pct = (e.clientX / window.innerWidth - 0.5) * -28;
-            setTunnelOffset(Math.round(pct * 10) / 10);
-          }}
-          onMouseLeave={() => setTunnelOffset(0)}
-        >
-          <div
-            className="melius-tunnel-track"
-            style={{ transform: `translate3d(${tunnelOffset}px, 0, 0)` }}
-          >
-            {HERO_TUNNEL_CARDS.map((card) => {
-              const isExternalDemo = card.url.startsWith('/demos/');
-              return (
-                <a
-                  key={card.title}
-                  href={card.url}
-                  target={isExternalDemo ? '_blank' : undefined}
-                  rel={isExternalDemo ? 'noopener noreferrer' : undefined}
-                  className={`melius-card ${card.posClass}`}
-                  aria-label={`Open ${card.title}`}
-                >
-                  <img
-                    src={card.img}
-                    alt={card.title}
-                    loading="eager"
-                    fetchPriority={card.eager ? 'high' : 'auto'}
-                    decoding="async"
-                  />
-                  <span className="melius-card-label">{card.title} ↗</span>
-                </a>
-              );
-            })}
-          </div>
-        </div>
+        {/* Elite 3D Perspective Card-Swap Deck */}
+        <HeroCardSwap />
 
         <Shell className="relative z-10">
           <Reveal>
